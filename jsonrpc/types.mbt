@@ -12,10 +12,11 @@ fn[T : Debug] write_debug_value(value : T, logger : &Logger) -> Unit {
 
 ///|
 /// Request ID - can be string or number
+#derive(Eq, Debug)
 pub(all) enum RequestId {
-  Number(Int)
+  Number(Int32)
   String(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for RequestId with fn output(self, logger) {
@@ -32,6 +33,12 @@ pub impl Show for RequestId with fn output(self, logger) {
     }
   }
 }
+
+///|
+pub extend RequestId with @json.ToJson::{to_json}
+
+///|
+pub extend RequestId with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for RequestId with fn to_json(self) {
@@ -52,11 +59,12 @@ pub impl @json.FromJson for RequestId with fn from_json(json) {
 
 ///|
 /// JSON-RPC Request
+#derive(Debug)
 pub struct Request {
   id : RequestId?
   method_name : String
   params : @json.JsonValue?
-} derive(Debug)
+}
 
 ///|
 pub impl Show for Request with fn output(self, logger) {
@@ -72,16 +80,22 @@ pub impl Show for Request with fn output(self, logger) {
 ///|
 pub fn Request::new(
   method_name : String,
-  params? : @json.JsonValue? = None,
-  id? : RequestId? = None,
+  params~ : @json.JsonValue? = None,
+  id~ : RequestId? = None,
 ) -> Request {
-  Request::{ id, method_name, params }
+  Request::{ id, method_name, params, }
 }
 
 ///|
 pub fn Request::is_notification(self : Request) -> Bool {
   self.id is None
 }
+
+///|
+pub extend Request with @json.ToJson::{to_json}
+
+///|
+pub extend Request with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Request with fn to_json(self) {
@@ -114,16 +128,17 @@ pub impl @json.FromJson for Request with fn from_json(json) {
     _ => None
   }
   let params = obj.get("params")
-  Request::{ id, method_name, params }
+  Request::{ id, method_name, params, }
 }
 
 ///|
 /// JSON-RPC Error
+#derive(Debug)
 pub struct ResponseError {
-  code : Int
+  code : Int32
   message : String
   data : @json.JsonValue?
-} derive(Debug)
+}
 
 ///|
 pub impl Show for ResponseError with fn output(self, logger) {
@@ -138,38 +153,44 @@ pub impl Show for ResponseError with fn output(self, logger) {
 
 ///|
 /// Standard error codes
-pub fn error_parse_error() -> Int {
+pub fn error_parse_error() -> Int32 {
   -32700
 }
 
 ///|
-pub fn error_invalid_request() -> Int {
+pub fn error_invalid_request() -> Int32 {
   -32600
 }
 
 ///|
-pub fn error_method_not_found() -> Int {
+pub fn error_method_not_found() -> Int32 {
   -32601
 }
 
 ///|
-pub fn error_invalid_params() -> Int {
+pub fn error_invalid_params() -> Int32 {
   -32602
 }
 
 ///|
-pub fn error_internal_error() -> Int {
+pub fn error_internal_error() -> Int32 {
   -32603
 }
 
 ///|
 pub fn ResponseError::new(
-  code : Int,
+  code : Int32,
   message : String,
-  data? : @json.JsonValue? = None,
+  data~ : @json.JsonValue? = None,
 ) -> ResponseError {
-  ResponseError::{ code, message, data }
+  ResponseError::{ code, message, data, }
 }
+
+///|
+pub extend ResponseError with @json.ToJson::{to_json}
+
+///|
+pub extend ResponseError with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ResponseError with fn to_json(self) {
@@ -198,16 +219,17 @@ pub impl @json.FromJson for ResponseError with fn from_json(json) {
     _ => raise @json.JsonError("missing or invalid message")
   }
   let data = obj.get("data")
-  ResponseError::{ code, message, data }
+  ResponseError::{ code, message, data, }
 }
 
 ///|
 /// JSON-RPC Response
+#derive(Debug)
 pub struct Response {
   id : RequestId?
   result : @json.JsonValue?
   error : ResponseError?
-} derive(Debug)
+}
 
 ///|
 pub impl Show for Response with fn output(self, logger) {
@@ -222,18 +244,24 @@ pub impl Show for Response with fn output(self, logger) {
 
 ///|
 pub fn Response::ok(id : RequestId?, result : @json.JsonValue) -> Response {
-  Response::{ id, result: Some(result), error: None }
+  Response::{ id, result: Some(result), error: None, }
 }
 
 ///|
 pub fn Response::err(id : RequestId?, error : ResponseError) -> Response {
-  Response::{ id, result: None, error: Some(error) }
+  Response::{ id, result: None, error: Some(error), }
 }
 
 ///|
 pub fn Response::is_success(self : Response) -> Bool {
   self.error is None
 }
+
+///|
+pub extend Response with @json.ToJson::{to_json}
+
+///|
+pub extend Response with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Response with fn to_json(self) {
@@ -269,7 +297,7 @@ pub impl @json.FromJson for Response with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ResponseError::from_json(v))
     _ => None
   }
-  Response::{ id, result, error }
+  Response::{ id, result, error, }
 }
 
 ///|
@@ -294,6 +322,12 @@ pub impl Show for Message with fn output(self, logger) {
     }
   }
 }
+
+///|
+pub extend Message with @json.ToJson::{to_json}
+
+///|
+pub extend Message with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Message with fn to_json(self) {

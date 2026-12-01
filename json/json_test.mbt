@@ -1,44 +1,47 @@
 ///|
 /// JSON module tests
 test "parse null" {
-  let result = parse("null")
-  assert_eq(result, JsonValue::Null)
+  let result = @json.parse("null")
+  assert_eq(result, @json.JsonValue::Null)
 }
 
 ///|
 test "parse bool" {
-  assert_eq(parse("true"), JsonValue::Bool(true))
-  assert_eq(parse("false"), JsonValue::Bool(false))
+  assert_eq(@json.parse("true"), @json.JsonValue::Bool(true))
+  assert_eq(@json.parse("false"), @json.JsonValue::Bool(false))
 }
 
 ///|
 test "parse number" {
-  assert_eq(parse("42"), JsonValue::Number(42.0))
-  assert_eq(parse("-3.14"), JsonValue::Number(-3.14))
+  assert_eq(@json.parse("42"), @json.JsonValue::Number(42.0))
+  assert_eq(@json.parse("-3.14"), @json.JsonValue::Number(-3.14))
 }
 
 ///|
 test "parse string" {
-  assert_eq(parse("\"hello\""), JsonValue::String("hello"))
-  assert_eq(parse("\"hello\\nworld\""), JsonValue::String("hello\nworld"))
+  assert_eq(@json.parse("\"hello\""), @json.JsonValue::String("hello"))
+  assert_eq(
+    @json.parse("\"hello\\nworld\""),
+    @json.JsonValue::String("hello\nworld"),
+  )
 }
 
 ///|
 test "parse array" {
-  let result = parse("[1, 2, 3]")
+  let result = @json.parse("[1, 2, 3]")
   match result {
-    JsonValue::Array(arr) => assert_eq(arr.length(), 3)
+    @json.JsonValue::Array(arr) => assert_eq(arr.length(), 3)
     _ => fail("expected array")
   }
 }
 
 ///|
 test "parse object" {
-  let result = parse("{\"a\": 1, \"b\": 2}")
+  let result = @json.parse("{\"a\": 1, \"b\": 2}")
   match result {
-    JsonValue::Object(obj) => {
+    @json.JsonValue::Object(obj) => {
       assert_eq(obj.length(), 2)
-      assert_eq(obj.get("a"), Some(JsonValue::Number(1.0)))
+      assert_eq(obj.get("a"), Some(@json.JsonValue::Number(1.0)))
     }
     _ => fail("expected object")
   }
@@ -46,50 +49,53 @@ test "parse object" {
 
 ///|
 test "stringify null" {
-  assert_eq(stringify(JsonValue::Null), "null")
+  assert_eq(@json.stringify(@json.JsonValue::Null), "null")
 }
 
 ///|
 test "stringify bool" {
-  assert_eq(stringify(JsonValue::Bool(true)), "true")
-  assert_eq(stringify(JsonValue::Bool(false)), "false")
+  assert_eq(@json.stringify(@json.JsonValue::Bool(true)), "true")
+  assert_eq(@json.stringify(@json.JsonValue::Bool(false)), "false")
 }
 
 ///|
 test "stringify number" {
-  assert_eq(stringify(JsonValue::Number(42.0)), "42")
+  assert_eq(@json.stringify(@json.JsonValue::Number(42.0)), "42")
 }
 
 ///|
 test "stringify string" {
-  assert_eq(stringify(JsonValue::String("hello")), "\"hello\"")
+  assert_eq(@json.stringify(@json.JsonValue::String("hello")), "\"hello\"")
 }
 
 ///|
 test "stringify array" {
-  let arr = JsonValue::Array([JsonValue::Number(1.0), JsonValue::Number(2.0)])
-  assert_eq(stringify(arr), "[1,2]")
+  let arr = @json.JsonValue::Array([
+    @json.JsonValue::Number(1.0),
+    @json.JsonValue::Number(2.0),
+  ])
+  assert_eq(@json.stringify(arr), "[1,2]")
 }
 
 ///|
 test "roundtrip" {
   let original = "{\"name\":\"test\",\"value\":123}"
-  let parsed = parse(original)
-  let stringified = stringify(parsed)
-  let reparsed = parse(stringified)
+  let parsed = @json.parse(original)
+  let stringified = @json.stringify(parsed)
+  let reparsed = @json.parse(stringified)
   assert_eq(parsed, reparsed)
 }
 
 ///|
 test "parse nested object" {
-  let result = parse("{\"outer\":{\"inner\":{\"value\":42}}}")
+  let result = @json.parse("{\"outer\":{\"inner\":{\"value\":42}}}")
   match result {
-    JsonValue::Object(obj) =>
+    @json.JsonValue::Object(obj) =>
       match obj.get("outer") {
-        Some(JsonValue::Object(outer)) =>
+        Some(@json.JsonValue::Object(outer)) =>
           match outer.get("inner") {
-            Some(JsonValue::Object(inner)) =>
-              assert_eq(inner.get("value"), Some(JsonValue::Number(42.0)))
+            Some(@json.JsonValue::Object(inner)) =>
+              assert_eq(inner.get("value"), Some(@json.JsonValue::Number(42.0)))
             _ => fail("expected inner object")
           }
         _ => fail("expected outer object")
@@ -100,12 +106,12 @@ test "parse nested object" {
 
 ///|
 test "parse nested array" {
-  let result = parse("[[1,2],[3,4]]")
+  let result = @json.parse("[[1,2],[3,4]]")
   match result {
-    JsonValue::Array(arr) => {
+    @json.JsonValue::Array(arr) => {
       assert_eq(arr.length(), 2)
       match arr[0] {
-        JsonValue::Array(inner) => assert_eq(inner.length(), 2)
+        @json.JsonValue::Array(inner) => assert_eq(inner.length(), 2)
         _ => fail("expected inner array")
       }
     }
@@ -115,59 +121,59 @@ test "parse nested array" {
 
 ///|
 test "parse escape sequences" {
-  assert_eq(parse("\"\\t\""), JsonValue::String("\t"))
-  assert_eq(parse("\"\\r\""), JsonValue::String("\r"))
-  assert_eq(parse("\"\\\\\""), JsonValue::String("\\"))
-  assert_eq(parse("\"\\\"\""), JsonValue::String("\""))
+  assert_eq(@json.parse("\"\\t\""), @json.JsonValue::String("\t"))
+  assert_eq(@json.parse("\"\\r\""), @json.JsonValue::String("\r"))
+  assert_eq(@json.parse("\"\\\\\""), @json.JsonValue::String("\\"))
+  assert_eq(@json.parse("\"\\\"\""), @json.JsonValue::String("\""))
 }
 
 ///|
 test "parse whitespace handling" {
-  let result = parse("  {  \"a\"  :  1  }  ")
+  let result = @json.parse("  {  \"a\"  :  1  }  ")
   match result {
-    JsonValue::Object(obj) =>
-      assert_eq(obj.get("a"), Some(JsonValue::Number(1.0)))
+    @json.JsonValue::Object(obj) =>
+      assert_eq(obj.get("a"), Some(@json.JsonValue::Number(1.0)))
     _ => fail("expected object")
   }
 }
 
 ///|
 test "stringify object" {
-  let obj : Map[String, JsonValue] = Map([])
-  obj.set("name", JsonValue::String("test"))
-  obj.set("value", JsonValue::Number(42.0))
-  let result = stringify(JsonValue::Object(obj))
+  let obj : Map[String, @json.JsonValue] = Map([])
+  obj.set("name", @json.JsonValue::String("test"))
+  obj.set("value", @json.JsonValue::Number(42.0))
+  let result = @json.stringify(@json.JsonValue::Object(obj))
   assert_true(result.contains("\"name\":\"test\""))
   assert_true(result.contains("\"value\":42"))
 }
 
 ///|
 test "stringify nested" {
-  let inner = JsonValue::Array([JsonValue::Number(1.0)])
-  let outer = JsonValue::Array([inner])
-  assert_eq(stringify(outer), "[[1]]")
+  let inner = @json.JsonValue::Array([@json.JsonValue::Number(1.0)])
+  let outer = @json.JsonValue::Array([inner])
+  assert_eq(@json.stringify(outer), "[[1]]")
 }
 
 ///|
 test "stringify escape" {
-  assert_eq(stringify(JsonValue::String("a\nb")), "\"a\\nb\"")
-  assert_eq(stringify(JsonValue::String("a\tb")), "\"a\\tb\"")
+  assert_eq(@json.stringify(@json.JsonValue::String("a\nb")), "\"a\\nb\"")
+  assert_eq(@json.stringify(@json.JsonValue::String("a\tb")), "\"a\\tb\"")
 }
 
 ///|
 test "parse empty array" {
-  let result = parse("[]")
+  let result = @json.parse("[]")
   match result {
-    JsonValue::Array(arr) => assert_eq(arr.length(), 0)
+    @json.JsonValue::Array(arr) => assert_eq(arr.length(), 0)
     _ => fail("expected empty array")
   }
 }
 
 ///|
 test "parse empty object" {
-  let result = parse("{}")
+  let result = @json.parse("{}")
   match result {
-    JsonValue::Object(obj) => assert_eq(obj.length(), 0)
+    @json.JsonValue::Object(obj) => assert_eq(obj.length(), 0)
     _ => fail("expected empty object")
   }
 }

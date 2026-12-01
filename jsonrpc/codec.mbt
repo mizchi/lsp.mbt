@@ -38,7 +38,7 @@ pub fn encode_request(request : Request) -> String {
 /// Parse result from decode
 pub struct DecodeResult {
   message : Message
-  consumed : Int // bytes consumed from input
+  consumed : Int32 // bytes consumed from input
 }
 
 ///|
@@ -49,7 +49,7 @@ pub struct Decoder {
 
 ///|
 pub fn Decoder::new() -> Decoder {
-  Decoder::{ buffer: "" }
+  Decoder::{ buffer: "", }
 }
 
 ///|
@@ -82,12 +82,12 @@ pub fn Decoder::decode(self : Decoder) -> DecodeResult? raise @json.JsonError {
   // Remove consumed data from buffer
   self.buffer = self.buffer[content_end:self.buffer.length()].to_owned()
 
-  Some(DecodeResult::{ message, consumed: content_end })
+  Some(DecodeResult::{ message, consumed: content_end, })
 }
 
 ///|
 /// Find the position of \r\n\r\n (header end)
-fn find_header_end(s : String) -> Int {
+fn find_header_end(s : String) -> Int32 {
   for i = 0; i < s.length() - 3; i = i + 1 {
     if char_at(s, i) == '\r' &&
       char_at(s, i + 1) == '\n' &&
@@ -100,13 +100,13 @@ fn find_header_end(s : String) -> Int {
 }
 
 ///|
-fn char_at(s : String, i : Int) -> Char {
+fn char_at(s : String, i : Int32) -> Char {
   s[i].to_int().unsafe_to_char()
 }
 
 ///|
 /// Parse Content-Length from header string
-fn parse_content_length(header : String) -> Int {
+fn parse_content_length(header : String) -> Int32 {
   // Look for "Content-Length: "
   let prefix = "Content-Length: "
   let prefix_len = prefix.length()

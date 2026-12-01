@@ -12,7 +12,7 @@ pub struct MethodDef[Params, Result] {
 pub fn[Params, Result] MethodDef::new(
   name : String,
 ) -> MethodDef[Params, Result] {
-  MethodDef::{ name, phantom_params: None, phantom_result: None }
+  MethodDef::{ name, phantom_params: None, phantom_result: None, }
 }
 
 ///|

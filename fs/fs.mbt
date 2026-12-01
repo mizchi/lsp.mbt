@@ -4,10 +4,11 @@
 
 ///|
 /// File entry type
+#derive(Eq, Debug)
 pub(all) enum EntryKind {
   File
   Directory
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for EntryKind with fn output(self, logger) {
@@ -19,28 +20,30 @@ pub impl Show for EntryKind with fn output(self, logger) {
 
 ///|
 /// Directory entry
+#derive(Eq, Debug)
 pub(all) struct DirEntry {
   name : String
   kind : EntryKind
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for DirEntry with fn output(self, logger) {
   logger.write_string("{name: ")
   logger.write_string(self.name)
   logger.write_string(", kind: ")
-  self.kind.output(logger)
+  logger.write_object(self.kind)
   logger.write_string("}")
 }
 
 ///|
 /// Filesystem operation result
+#derive(Eq, Debug)
 pub(all) enum FsResult[T] {
   Ok(T)
   NotFound(String)
   PermissionDenied(String)
   IoError(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl[T : Show] Show for FsResult[T] with fn output(self, logger) {
@@ -133,14 +136,14 @@ pub struct MemoryFs {
 
 ///|
 pub fn MemoryFs::new() -> MemoryFs {
-  MemoryFs::{ root: Map([]) }
+  MemoryFs::{ root: Map([]), }
 }
 
 ///|
 /// Parse path into components
 fn parse_path(path : String) -> Array[String] {
   let parts : Array[String] = []
-  let current = StringBuilder::new()
+  let current = StringBuilder::StringBuilder()
   for c in path {
     if c == '/' {
       let s = current.to_string()
@@ -299,7 +302,7 @@ pub impl FileSystem for MemoryFs with fn read_dir(self, path) {
           FsNode::FileNode(_) => EntryKind::File
           FsNode::DirNode(_) => EntryKind::Directory
         }
-        entries.push(DirEntry::{ name, kind })
+        entries.push(DirEntry::{ name, kind, })
       })
       FsResult::Ok(entries)
     }
@@ -376,4 +379,17 @@ pub impl FileSystem for MemoryFs with fn remove_dir(self, path) {
       }
     None => FsResult::NotFound(path)
   }
+}
+
+///|
+pub extend MemoryFs with FileSystem::{
+  read_file,
+  write_file,
+  exists,
+  is_file,
+  is_directory,
+  read_dir,
+  create_dir,
+  remove_file,
+  remove_dir,
 }

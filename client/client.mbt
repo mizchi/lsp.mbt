@@ -4,7 +4,7 @@
 /// Client configuration
 pub(all) struct ClientConfig {
   root_uri : String
-  process_id : Int
+  process_id : Int32
 }
 
 ///|
@@ -24,8 +24,8 @@ struct NotificationHandler {
 pub struct Client {
   config : ClientConfig
   decoder : @jsonrpc.Decoder
-  mut next_id : Int
-  pending : Map[Int, ResponseHandler]
+  mut next_id : Int32
+  pending : Map[Int32, ResponseHandler]
   notification_handlers : Map[String, NotificationHandler]
   mut initialized : Bool
 }
@@ -44,7 +44,7 @@ pub fn Client::new(config : ClientConfig) -> Client {
 
 ///|
 /// Get next request ID
-fn Client::get_next_id(self : Client) -> Int {
+fn Client::get_next_id(self : Client) -> Int32 {
   let id = self.next_id
   self.next_id = self.next_id + 1
   id
@@ -83,7 +83,7 @@ fn build_capabilities() -> @json.JsonValue {
 
 ///|
 /// Create initialize request
-pub fn Client::create_initialize_request(self : Client) -> (Int, String) {
+pub fn Client::create_initialize_request(self : Client) -> (Int32, String) {
   let id = self.get_next_id()
   let params : Map[String, @json.JsonValue] = Map([])
   params.set(
@@ -119,7 +119,7 @@ pub fn Client::create_did_open_notification(
   _self : Client,
   uri : String,
   language_id : String,
-  version : Int,
+  version : Int32,
   text : String,
 ) -> String {
   let text_document : Map[String, @json.JsonValue] = Map([])
@@ -159,7 +159,7 @@ pub fn Client::create_did_close_notification(
 
 ///|
 /// Create shutdown request
-pub fn Client::create_shutdown_request(self : Client) -> (Int, String) {
+pub fn Client::create_shutdown_request(self : Client) -> (Int32, String) {
   let id = self.get_next_id()
   let request = @jsonrpc.Request::new(
     "shutdown",
@@ -184,7 +184,7 @@ pub fn Client::create_exit_notification(_self : Client) -> String {
 /// Register a pending request handler
 pub fn Client::register_pending(
   self : Client,
-  id : Int,
+  id : Int32,
   handler : (@jsonrpc.Response) -> Unit,
 ) -> Unit {
   self.pending.set(id, ResponseHandler::{ handler, })
@@ -285,7 +285,7 @@ pub fn[T : Transport] Client::open_document(
   transport : T,
   uri : String,
   language_id : String,
-  version : Int,
+  version : Int32,
   text : String,
 ) -> Unit {
   let encoded = self.create_did_open_notification(

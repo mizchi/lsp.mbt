@@ -12,12 +12,19 @@ fn[T : Debug] write_debug_value(value : T, logger : &Logger) -> Unit {
 
 ///|
 /// Document URI (typically file:// URL)
-pub struct DocumentUri(String) derive(Eq, Debug)
+#derive(Eq, Debug)
+pub struct DocumentUri(String)
 
 ///|
 pub impl Show for DocumentUri with fn output(self, logger) {
   logger.write_string(self.0)
 }
+
+///|
+pub extend DocumentUri with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentUri with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentUri with fn to_json(self) {
@@ -34,10 +41,11 @@ pub impl @json.FromJson for DocumentUri with fn from_json(json) {
 
 ///|
 /// Position in a text document (0-based line and character)
+#derive(Eq, Debug)
 pub struct Position {
-  line : UInt
-  character : UInt
-} derive(Eq, Debug)
+  line : UInt32
+  character : UInt32
+}
 
 ///|
 pub impl Show for Position with fn output(self, logger) {
@@ -49,9 +57,15 @@ pub impl Show for Position with fn output(self, logger) {
 }
 
 ///|
-pub fn Position::new(line : UInt, character : UInt) -> Position {
-  Position::{ line, character }
+pub fn Position::new(line : UInt32, character : UInt32) -> Position {
+  Position::{ line, character, }
 }
+
+///|
+pub extend Position with @json.ToJson::{to_json}
+
+///|
+pub extend Position with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Position with fn to_json(self) {
@@ -78,15 +92,16 @@ pub impl @json.FromJson for Position with fn from_json(json) {
     Some(@json.JsonValue::Number(n)) => n.to_int().reinterpret_as_uint()
     _ => raise @json.JsonError("missing or invalid character")
   }
-  Position::{ line, character }
+  Position::{ line, character, }
 }
 
 ///|
 /// A range in a text document
+#derive(Eq, Debug)
 pub struct Range {
   start : Position
   end : Position
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for Range with fn output(self, logger) {
@@ -99,8 +114,14 @@ pub impl Show for Range with fn output(self, logger) {
 
 ///|
 pub fn Range::new(start : Position, end : Position) -> Range {
-  Range::{ start, end }
+  Range::{ start, end, }
 }
+
+///|
+pub extend Range with @json.ToJson::{to_json}
+
+///|
+pub extend Range with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Range with fn to_json(self) {
@@ -124,15 +145,16 @@ pub impl @json.FromJson for Range with fn from_json(json) {
     Some(v) => Position::from_json(v)
     None => raise @json.JsonError("missing end")
   }
-  Range::{ start, end }
+  Range::{ start, end, }
 }
 
 ///|
 /// Represents a location inside a resource
+#derive(Eq, Debug)
 pub struct Location {
   uri : DocumentUri
   range : Range
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for Location with fn output(self, logger) {
@@ -145,8 +167,14 @@ pub impl Show for Location with fn output(self, logger) {
 
 ///|
 pub fn Location::new(uri : DocumentUri, range : Range) -> Location {
-  Location::{ uri, range }
+  Location::{ uri, range, }
 }
+
+///|
+pub extend Location with @json.ToJson::{to_json}
+
+///|
+pub extend Location with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Location with fn to_json(self) {
@@ -170,14 +198,15 @@ pub impl @json.FromJson for Location with fn from_json(json) {
     Some(v) => Range::from_json(v)
     None => raise @json.JsonError("missing range")
   }
-  Location::{ uri, range }
+  Location::{ uri, range, }
 }
 
 ///|
 /// Text document identifier
+#derive(Eq, Debug)
 pub struct TextDocumentIdentifier {
   uri : DocumentUri
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for TextDocumentIdentifier with fn output(self, logger) {
@@ -185,6 +214,12 @@ pub impl Show for TextDocumentIdentifier with fn output(self, logger) {
   write_show_value(self.uri, logger)
   logger.write_string("}")
 }
+
+///|
+pub extend TextDocumentIdentifier with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentIdentifier with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentIdentifier with fn to_json(self) {
@@ -211,7 +246,7 @@ pub impl @json.FromJson for TextDocumentIdentifier with fn from_json(json) {
 pub struct TextDocumentItem {
   uri : DocumentUri
   language_id : String
-  version : Int
+  version : Int32
   text : String
 }
 
@@ -227,6 +262,12 @@ pub impl Show for TextDocumentItem with fn output(self, logger) {
   write_show_value(self.text, logger)
   logger.write_string("}")
 }
+
+///|
+pub extend TextDocumentItem with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentItem with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentItem with fn to_json(self) {
@@ -260,15 +301,16 @@ pub impl @json.FromJson for TextDocumentItem with fn from_json(json) {
     Some(@json.JsonValue::String(s)) => s
     _ => raise @json.JsonError("missing or invalid text")
   }
-  TextDocumentItem::{ uri, language_id, version, text }
+  TextDocumentItem::{ uri, language_id, version, text, }
 }
 
 ///|
 /// Versioned text document identifier
+#derive(Eq, Debug)
 pub struct VersionedTextDocumentIdentifier {
   uri : DocumentUri
-  version : Int
-} derive(Eq, Debug)
+  version : Int32
+}
 
 ///|
 pub impl Show for VersionedTextDocumentIdentifier with fn output(self, logger) {
@@ -278,6 +320,12 @@ pub impl Show for VersionedTextDocumentIdentifier with fn output(self, logger) {
   write_show_value(self.version, logger)
   logger.write_string("}")
 }
+
+///|
+pub extend VersionedTextDocumentIdentifier with @json.ToJson::{to_json}
+
+///|
+pub extend VersionedTextDocumentIdentifier with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for VersionedTextDocumentIdentifier with fn to_json(self) {
@@ -306,15 +354,16 @@ pub impl @json.FromJson for VersionedTextDocumentIdentifier with fn from_json(
     Some(@json.JsonValue::Number(n)) => n.to_int()
     _ => raise @json.JsonError("missing or invalid version")
   }
-  VersionedTextDocumentIdentifier::{ uri, version }
+  VersionedTextDocumentIdentifier::{ uri, version, }
 }
 
 ///|
 /// Text document position params
+#derive(Eq, Debug)
 pub struct TextDocumentPositionParams {
   text_document : TextDocumentIdentifier
   position : Position
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for TextDocumentPositionParams with fn output(self, logger) {
@@ -324,6 +373,12 @@ pub impl Show for TextDocumentPositionParams with fn output(self, logger) {
   write_show_value(self.position, logger)
   logger.write_string("}")
 }
+
+///|
+pub extend TextDocumentPositionParams with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentPositionParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentPositionParams with fn to_json(self) {
@@ -347,5 +402,5 @@ pub impl @json.FromJson for TextDocumentPositionParams with fn from_json(json) {
     Some(v) => Position::from_json(v)
     None => raise @json.JsonError("missing position")
   }
-  TextDocumentPositionParams::{ text_document, position }
+  TextDocumentPositionParams::{ text_document, position, }
 }

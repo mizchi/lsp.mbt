@@ -37,6 +37,12 @@ pub(all) enum SemanticTokenTypes {
 }
 
 ///|
+pub extend SemanticTokenTypes with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokenTypes with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SemanticTokenTypes with fn to_json(self) {
   let s = match self {
     Namespace => "namespace"
@@ -118,6 +124,12 @@ pub(all) enum SemanticTokenModifiers {
 }
 
 ///|
+pub extend SemanticTokenModifiers with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokenModifiers with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SemanticTokenModifiers with fn to_json(self) {
   let s = match self {
     Declaration => "declaration"
@@ -165,6 +177,12 @@ pub(all) enum DocumentDiagnosticReportKind {
 }
 
 ///|
+pub extend DocumentDiagnosticReportKind with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentDiagnosticReportKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentDiagnosticReportKind with fn to_json(self) {
   let s = match self {
     Full => "full"
@@ -199,6 +217,12 @@ pub(all) enum ErrorCodes {
   ServerNotInitialized // -32002
   UnknownErrorCode // -32001
 }
+
+///|
+pub extend ErrorCodes with @json.ToJson::{to_json}
+
+///|
+pub extend ErrorCodes with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ErrorCodes with fn to_json(self) {
@@ -245,6 +269,12 @@ pub(all) enum LSPErrorCodes {
 }
 
 ///|
+pub extend LSPErrorCodes with @json.ToJson::{to_json}
+
+///|
+pub extend LSPErrorCodes with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for LSPErrorCodes with fn to_json(self) {
   let n = match self {
     RequestFailed => -32803
@@ -280,6 +310,12 @@ pub(all) enum FoldingRangeKind {
   /// Folding range for a region (e.g. `#region`)
   Region
 }
+
+///|
+pub extend FoldingRangeKind with @json.ToJson::{to_json}
+
+///|
+pub extend FoldingRangeKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FoldingRangeKind with fn to_json(self) {
@@ -335,6 +371,12 @@ pub(all) enum SymbolKind {
   Operator // 25
   TypeParameter // 26
 }
+
+///|
+pub extend SymbolKind with @json.ToJson::{to_json}
+
+///|
+pub extend SymbolKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SymbolKind with fn to_json(self) {
@@ -414,6 +456,12 @@ pub(all) enum SymbolTag {
 }
 
 ///|
+pub extend SymbolTag with @json.ToJson::{to_json}
+
+///|
+pub extend SymbolTag with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SymbolTag with fn to_json(self) {
   let n = match self {
     Deprecated => 1
@@ -447,6 +495,12 @@ pub(all) enum UniquenessLevel {
   /// The moniker is globally unique
   Global
 }
+
+///|
+pub extend UniquenessLevel with @json.ToJson::{to_json}
+
+///|
+pub extend UniquenessLevel with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for UniquenessLevel with fn to_json(self) {
@@ -488,6 +542,12 @@ pub(all) enum MonikerKind {
 }
 
 ///|
+pub extend MonikerKind with @json.ToJson::{to_json}
+
+///|
+pub extend MonikerKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for MonikerKind with fn to_json(self) {
   let s = match self {
     Import => "import"
@@ -519,6 +579,12 @@ pub(all) enum InlayHintKind {
   /// An inlay hint that is for a parameter.
   Parameter // 2
 }
+
+///|
+pub extend InlayHintKind with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHintKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlayHintKind with fn to_json(self) {
@@ -556,6 +622,12 @@ pub(all) enum MessageType {
   /// A debug message.
   Debug // 5
 }
+
+///|
+pub extend MessageType with @json.ToJson::{to_json}
+
+///|
+pub extend MessageType with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MessageType with fn to_json(self) {
@@ -597,6 +669,12 @@ pub(all) enum TextDocumentSyncKind {
 }
 
 ///|
+pub extend TextDocumentSyncKind with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentSyncKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TextDocumentSyncKind with fn to_json(self) {
   let n = match self {
     None => 0
@@ -630,6 +708,12 @@ pub(all) enum TextDocumentSaveReason {
   /// When the editor lost focus.
   FocusOut // 3
 }
+
+///|
+pub extend TextDocumentSaveReason with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentSaveReason with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentSaveReason with fn to_json(self) {
@@ -684,6 +768,12 @@ pub(all) enum CompletionItemKind {
   Operator // 24
   TypeParameter // 25
 }
+
+///|
+pub extend CompletionItemKind with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionItemKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionItemKind with fn to_json(self) {
@@ -761,6 +851,12 @@ pub(all) enum CompletionItemTag {
 }
 
 ///|
+pub extend CompletionItemTag with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionItemTag with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CompletionItemTag with fn to_json(self) {
   let n = match self {
     Deprecated => 1
@@ -788,6 +884,12 @@ pub(all) enum InsertTextFormat {
   /// The primary text to be inserted is treated as a snippet.
   Snippet // 2
 }
+
+///|
+pub extend InsertTextFormat with @json.ToJson::{to_json}
+
+///|
+pub extend InsertTextFormat with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InsertTextFormat with fn to_json(self) {
@@ -821,6 +923,12 @@ pub(all) enum InsertTextMode {
 }
 
 ///|
+pub extend InsertTextMode with @json.ToJson::{to_json}
+
+///|
+pub extend InsertTextMode with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InsertTextMode with fn to_json(self) {
   let n = match self {
     AsIs => 1
@@ -852,6 +960,12 @@ pub(all) enum DocumentHighlightKind {
   /// Write-access of a symbol, like writing to a variable.
   Write // 3
 }
+
+///|
+pub extend DocumentHighlightKind with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentHighlightKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentHighlightKind with fn to_json(self) {
@@ -905,6 +1019,12 @@ pub(all) enum CodeActionKind {
 }
 
 ///|
+pub extend CodeActionKind with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeActionKind with fn to_json(self) {
   let s = match self {
     Empty => ""
@@ -952,6 +1072,12 @@ pub(all) enum CodeActionTag {
 }
 
 ///|
+pub extend CodeActionTag with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionTag with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeActionTag with fn to_json(self) {
   let n = match self {
     LLMGenerated => 1
@@ -980,6 +1106,12 @@ pub(all) enum TraceValue {
   /// Verbose message tracing.
   Verbose
 }
+
+///|
+pub extend TraceValue with @json.ToJson::{to_json}
+
+///|
+pub extend TraceValue with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TraceValue with fn to_json(self) {
@@ -1013,6 +1145,12 @@ pub(all) enum MarkupKind {
   /// Markdown is supported as a content format
   Markdown
 }
+
+///|
+pub extend MarkupKind with @json.ToJson::{to_json}
+
+///|
+pub extend MarkupKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MarkupKind with fn to_json(self) {
@@ -1104,6 +1242,12 @@ pub(all) enum LanguageKind {
   XSL
   YAML
 }
+
+///|
+pub extend LanguageKind with @json.ToJson::{to_json}
+
+///|
+pub extend LanguageKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for LanguageKind with fn to_json(self) {
@@ -1254,6 +1398,12 @@ pub(all) enum InlineCompletionTriggerKind {
 }
 
 ///|
+pub extend InlineCompletionTriggerKind with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionTriggerKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlineCompletionTriggerKind with fn to_json(self) {
   let n = match self {
     Invoked => 1
@@ -1286,6 +1436,12 @@ pub(all) enum PositionEncodingKind {
   /// Character offsets count UTF-32 code units.
   UTF32
 }
+
+///|
+pub extend PositionEncodingKind with @json.ToJson::{to_json}
+
+///|
+pub extend PositionEncodingKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for PositionEncodingKind with fn to_json(self) {
@@ -1323,6 +1479,12 @@ pub(all) enum FileChangeType {
 }
 
 ///|
+pub extend FileChangeType with @json.ToJson::{to_json}
+
+///|
+pub extend FileChangeType with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for FileChangeType with fn to_json(self) {
   let n = match self {
     Created => 1
@@ -1355,6 +1517,12 @@ pub(all) enum WatchKind {
   /// Interested in delete events
   Delete // 4
 }
+
+///|
+pub extend WatchKind with @json.ToJson::{to_json}
+
+///|
+pub extend WatchKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WatchKind with fn to_json(self) {
@@ -1392,6 +1560,12 @@ pub(all) enum CompletionTriggerKind {
 }
 
 ///|
+pub extend CompletionTriggerKind with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionTriggerKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CompletionTriggerKind with fn to_json(self) {
   let n = match self {
     Invoked => 1
@@ -1423,6 +1597,12 @@ pub(all) enum ApplyKind {
   /// The value from the item will be merged with the default.
   Merge // 2
 }
+
+///|
+pub extend ApplyKind with @json.ToJson::{to_json}
+
+///|
+pub extend ApplyKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ApplyKind with fn to_json(self) {
@@ -1458,6 +1638,12 @@ pub(all) enum SignatureHelpTriggerKind {
 }
 
 ///|
+pub extend SignatureHelpTriggerKind with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureHelpTriggerKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SignatureHelpTriggerKind with fn to_json(self) {
   let n = match self {
     Invoked => 1
@@ -1491,6 +1677,12 @@ pub(all) enum CodeActionTriggerKind {
 }
 
 ///|
+pub extend CodeActionTriggerKind with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionTriggerKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeActionTriggerKind with fn to_json(self) {
   let n = match self {
     Invoked => 1
@@ -1520,6 +1712,12 @@ pub(all) enum FileOperationPatternKind {
   /// The pattern matches a folder only.
   Folder
 }
+
+///|
+pub extend FileOperationPatternKind with @json.ToJson::{to_json}
+
+///|
+pub extend FileOperationPatternKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileOperationPatternKind with fn to_json(self) {
@@ -1553,6 +1751,12 @@ pub(all) enum NotebookCellKind {
 }
 
 ///|
+pub extend NotebookCellKind with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookCellKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for NotebookCellKind with fn to_json(self) {
   let n = match self {
     Markup => 1
@@ -1583,6 +1787,12 @@ pub(all) enum ResourceOperationKind {
   /// Supports deleting existing files and folders.
   Delete
 }
+
+///|
+pub extend ResourceOperationKind with @json.ToJson::{to_json}
+
+///|
+pub extend ResourceOperationKind with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ResourceOperationKind with fn to_json(self) {
@@ -1621,6 +1831,12 @@ pub(all) enum FailureHandlingKind {
 }
 
 ///|
+pub extend FailureHandlingKind with @json.ToJson::{to_json}
+
+///|
+pub extend FailureHandlingKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for FailureHandlingKind with fn to_json(self) {
   let s = match self {
     Abort => "abort"
@@ -1653,6 +1869,12 @@ pub(all) enum PrepareSupportDefaultBehavior {
 }
 
 ///|
+pub extend PrepareSupportDefaultBehavior with @json.ToJson::{to_json}
+
+///|
+pub extend PrepareSupportDefaultBehavior with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for PrepareSupportDefaultBehavior with fn to_json(self) {
   let n = match self {
     Identifier => 1
@@ -1679,6 +1901,12 @@ pub impl @json.FromJson for PrepareSupportDefaultBehavior with fn from_json(
 pub(all) enum TokenFormat {
   Relative
 }
+
+///|
+pub extend TokenFormat with @json.ToJson::{to_json}
+
+///|
+pub extend TokenFormat with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TokenFormat with fn to_json(self) {
@@ -1716,6 +1944,12 @@ pub struct ImplementationParams {
   /// An optional token that a server can use to report partial results (e.g. streaming) to
   partial_result_token : ProgressToken?
 }
+
+///|
+pub extend ImplementationParams with @json.ToJson::{to_json}
+
+///|
+pub extend ImplementationParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ImplementationParams with fn to_json(self) {
@@ -1775,6 +2009,12 @@ pub struct ImplementationRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend ImplementationRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ImplementationRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ImplementationRegistrationOptions with fn to_json(
@@ -1851,6 +2091,12 @@ pub struct TypeDefinitionParams {
 }
 
 ///|
+pub extend TypeDefinitionParams with @json.ToJson::{to_json}
+
+///|
+pub extend TypeDefinitionParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TypeDefinitionParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -1908,6 +2154,12 @@ pub struct TypeDefinitionRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend TypeDefinitionRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TypeDefinitionRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TypeDefinitionRegistrationOptions with fn to_json(
@@ -1978,6 +2230,12 @@ pub struct WorkspaceFolder {
 }
 
 ///|
+pub extend WorkspaceFolder with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceFolder with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkspaceFolder with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("uri", @json.JsonValue::String(self.uri))
@@ -2007,7 +2265,7 @@ pub impl @json.FromJson for WorkspaceFolder with fn from_json(json) {
       }
     None => raise @json.JsonError("missing name")
   }
-  WorkspaceFolder::{ uri, name }
+  WorkspaceFolder::{ uri, name, }
 }
 
 ///|
@@ -2016,6 +2274,12 @@ pub struct DidChangeWorkspaceFoldersParams {
   /// The actual workspace folder change event.
   event : WorkspaceFoldersChangeEvent
 }
+
+///|
+pub extend DidChangeWorkspaceFoldersParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeWorkspaceFoldersParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidChangeWorkspaceFoldersParams with fn to_json(self) {
@@ -2047,6 +2311,12 @@ pub impl @json.FromJson for DidChangeWorkspaceFoldersParams with fn from_json(
 pub struct ConfigurationParams {
   items : Array[ConfigurationItem]
 }
+
+///|
+pub extend ConfigurationParams with @json.ToJson::{to_json}
+
+///|
+pub extend ConfigurationParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ConfigurationParams with fn to_json(self) {
@@ -2090,6 +2360,12 @@ pub struct DocumentColorParams {
 }
 
 ///|
+pub extend DocumentColorParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentColorParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentColorParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -2123,7 +2399,7 @@ pub impl @json.FromJson for DocumentColorParams with fn from_json(json) {
     Some(v) => TextDocumentIdentifier::from_json(v)
     None => raise @json.JsonError("missing textDocument")
   }
-  DocumentColorParams::{ work_done_token, partial_result_token, text_document }
+  DocumentColorParams::{ work_done_token, partial_result_token, text_document, }
 }
 
 ///|
@@ -2134,6 +2410,12 @@ pub struct ColorInformation {
   /// The actual color value for this color range.
   color : Color
 }
+
+///|
+pub extend ColorInformation with @json.ToJson::{to_json}
+
+///|
+pub extend ColorInformation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ColorInformation with fn to_json(self) {
@@ -2157,7 +2439,7 @@ pub impl @json.FromJson for ColorInformation with fn from_json(json) {
     Some(v) => Color::from_json(v)
     None => raise @json.JsonError("missing color")
   }
-  ColorInformation::{ range, color }
+  ColorInformation::{ range, color, }
 }
 
 ///| Extends: TextDocumentRegistrationOptions, DocumentColorOptions
@@ -2171,6 +2453,12 @@ pub struct DocumentColorRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend DocumentColorRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentColorRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentColorRegistrationOptions with fn to_json(self) {
@@ -2247,6 +2535,12 @@ pub struct ColorPresentationParams {
 }
 
 ///|
+pub extend ColorPresentationParams with @json.ToJson::{to_json}
+
+///|
+pub extend ColorPresentationParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ColorPresentationParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -2310,6 +2604,12 @@ pub struct ColorPresentation {
 }
 
 ///|
+pub extend ColorPresentation with @json.ToJson::{to_json}
+
+///|
+pub extend ColorPresentation with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ColorPresentation with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("label", @json.JsonValue::String(self.label))
@@ -2358,13 +2658,19 @@ pub impl @json.FromJson for ColorPresentation with fn from_json(json) {
       )
     _ => None
   }
-  ColorPresentation::{ label, text_edit, additional_text_edits }
+  ColorPresentation::{ label, text_edit, additional_text_edits, }
 }
 
 ///|
 pub struct WorkDoneProgressOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend WorkDoneProgressOptions with @json.ToJson::{to_json}
+
+///|
+pub extend WorkDoneProgressOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkDoneProgressOptions with fn to_json(self) {
@@ -2401,6 +2707,12 @@ pub struct TextDocumentRegistrationOptions {
   /// A document selector to identify the scope of the registration. If set to null
   document_selector : @json.JsonValue
 }
+
+///|
+pub extend TextDocumentRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentRegistrationOptions with fn to_json(self) {
@@ -2441,6 +2753,12 @@ pub struct FoldingRangeParams {
 }
 
 ///|
+pub extend FoldingRangeParams with @json.ToJson::{to_json}
+
+///|
+pub extend FoldingRangeParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for FoldingRangeParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -2474,25 +2792,31 @@ pub impl @json.FromJson for FoldingRangeParams with fn from_json(json) {
     Some(v) => TextDocumentIdentifier::from_json(v)
     None => raise @json.JsonError("missing textDocument")
   }
-  FoldingRangeParams::{ work_done_token, partial_result_token, text_document }
+  FoldingRangeParams::{ work_done_token, partial_result_token, text_document, }
 }
 
 ///|
 /// Represents a folding range. To be valid, start and end line must be bigger than zero and smaller
 pub struct FoldingRange {
   /// The zero-based start line of the range to fold. The folded area starts after the line's last charact
-  start_line : Int
+  start_line : Int32
   /// The zero-based character offset from where the folded range starts. If not defined, defaults to the 
-  start_character : Int?
+  start_character : Int32?
   /// The zero-based end line of the range to fold. The folded area ends with the line's last character.
-  end_line : Int
+  end_line : Int32
   /// The zero-based character offset before the folded range ends. If not defined, defaults to the length
-  end_character : Int?
+  end_character : Int32?
   /// Describes the kind of the folding range such as 'comment' or 'region'. The kind
   kind : FoldingRangeKind?
   /// The text that the client should show when the specified range is
   collapsed_text : String?
 }
+
+///|
+pub extend FoldingRange with @json.ToJson::{to_json}
+
+///|
+pub extend FoldingRange with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FoldingRange with fn to_json(self) {
@@ -2532,7 +2856,7 @@ pub impl @json.FromJson for FoldingRange with fn from_json(json) {
       }
     None => raise @json.JsonError("missing startLine")
   }
-  let start_character : Int? = match obj.get("startCharacter") {
+  let start_character : Int32? = match obj.get("startCharacter") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -2550,7 +2874,7 @@ pub impl @json.FromJson for FoldingRange with fn from_json(json) {
       }
     None => raise @json.JsonError("missing endLine")
   }
-  let end_character : Int? = match obj.get("endCharacter") {
+  let end_character : Int32? = match obj.get("endCharacter") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -2595,6 +2919,12 @@ pub struct FoldingRangeRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend FoldingRangeRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend FoldingRangeRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FoldingRangeRegistrationOptions with fn to_json(self) {
@@ -2646,7 +2976,11 @@ pub impl @json.FromJson for FoldingRangeRegistrationOptions with fn from_json(
       )
     _ => None
   }
-  FoldingRangeRegistrationOptions::{ document_selector, work_done_progress, id }
+  FoldingRangeRegistrationOptions::{
+    document_selector,
+    work_done_progress,
+    id,
+  }
 }
 
 ///| Extends: TextDocumentPositionParams
@@ -2663,6 +2997,12 @@ pub struct DeclarationParams {
   /// An optional token that a server can use to report partial results (e.g. streaming) to
   partial_result_token : ProgressToken?
 }
+
+///|
+pub extend DeclarationParams with @json.ToJson::{to_json}
+
+///|
+pub extend DeclarationParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DeclarationParams with fn to_json(self) {
@@ -2724,6 +3064,12 @@ pub struct DeclarationRegistrationOptions {
 }
 
 ///|
+pub extend DeclarationRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DeclarationRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DeclarationRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -2773,7 +3119,7 @@ pub impl @json.FromJson for DeclarationRegistrationOptions with fn from_json(
       )
     _ => None
   }
-  DeclarationRegistrationOptions::{ work_done_progress, document_selector, id }
+  DeclarationRegistrationOptions::{ work_done_progress, document_selector, id, }
 }
 
 ///| A parameter literal used in selection range requests.
@@ -2790,6 +3136,12 @@ pub struct SelectionRangeParams {
   /// The positions inside the text document.
   positions : Array[Position]
 }
+
+///|
+pub extend SelectionRangeParams with @json.ToJson::{to_json}
+
+///|
+pub extend SelectionRangeParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SelectionRangeParams with fn to_json(self) {
@@ -2856,6 +3208,12 @@ pub struct SelectionRange {
 }
 
 ///|
+pub extend SelectionRange with @json.ToJson::{to_json}
+
+///|
+pub extend SelectionRange with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SelectionRange with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("range", self.range.to_json())
@@ -2880,7 +3238,7 @@ pub impl @json.FromJson for SelectionRange with fn from_json(json) {
     Some(v) if !v.is_null() => Some(SelectionRange::from_json(v))
     _ => None
   }
-  SelectionRange::{ range, parent }
+  SelectionRange::{ range, parent, }
 }
 
 ///| Extends: SelectionRangeOptions, TextDocumentRegistrationOptions
@@ -2894,6 +3252,12 @@ pub struct SelectionRangeRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend SelectionRangeRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend SelectionRangeRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SelectionRangeRegistrationOptions with fn to_json(
@@ -2961,6 +3325,12 @@ pub struct WorkDoneProgressCreateParams {
 }
 
 ///|
+pub extend WorkDoneProgressCreateParams with @json.ToJson::{to_json}
+
+///|
+pub extend WorkDoneProgressCreateParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkDoneProgressCreateParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("token", self.token.to_json())
@@ -2986,6 +3356,12 @@ pub struct WorkDoneProgressCancelParams {
   /// The token to be used to report progress.
   token : ProgressToken
 }
+
+///|
+pub extend WorkDoneProgressCancelParams with @json.ToJson::{to_json}
+
+///|
+pub extend WorkDoneProgressCancelParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkDoneProgressCancelParams with fn to_json(self) {
@@ -3024,6 +3400,12 @@ pub struct CallHierarchyPrepareParams {
 }
 
 ///|
+pub extend CallHierarchyPrepareParams with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyPrepareParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CallHierarchyPrepareParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -3053,7 +3435,7 @@ pub impl @json.FromJson for CallHierarchyPrepareParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ProgressToken::from_json(v))
     _ => None
   }
-  CallHierarchyPrepareParams::{ text_document, position, work_done_token }
+  CallHierarchyPrepareParams::{ text_document, position, work_done_token, }
 }
 
 ///|
@@ -3076,6 +3458,12 @@ pub struct CallHierarchyItem {
   /// A data entry field that is preserved between a call hierarchy prepare and
   data : LSPAny?
 }
+
+///|
+pub extend CallHierarchyItem with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyItem with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CallHierarchyItem with fn to_json(self) {
@@ -3187,6 +3575,12 @@ pub struct CallHierarchyRegistrationOptions {
 }
 
 ///|
+pub extend CallHierarchyRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CallHierarchyRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("documentSelector", self.document_selector)
@@ -3256,6 +3650,12 @@ pub struct CallHierarchyIncomingCallsParams {
 }
 
 ///|
+pub extend CallHierarchyIncomingCallsParams with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyIncomingCallsParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CallHierarchyIncomingCallsParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -3311,6 +3711,12 @@ pub struct CallHierarchyIncomingCall {
 }
 
 ///|
+pub extend CallHierarchyIncomingCall with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyIncomingCall with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CallHierarchyIncomingCall with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("from", self.from.to_json())
@@ -3340,7 +3746,7 @@ pub impl @json.FromJson for CallHierarchyIncomingCall with fn from_json(json) {
       }
     None => raise @json.JsonError("missing fromRanges")
   }
-  CallHierarchyIncomingCall::{ from, from_ranges }
+  CallHierarchyIncomingCall::{ from, from_ranges, }
 }
 
 ///| The parameter of a `callHierarchy/outgoingCalls` request.
@@ -3354,6 +3760,12 @@ pub struct CallHierarchyOutgoingCallsParams {
   partial_result_token : ProgressToken?
   item : CallHierarchyItem
 }
+
+///|
+pub extend CallHierarchyOutgoingCallsParams with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyOutgoingCallsParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CallHierarchyOutgoingCallsParams with fn to_json(self) {
@@ -3411,6 +3823,12 @@ pub struct CallHierarchyOutgoingCall {
 }
 
 ///|
+pub extend CallHierarchyOutgoingCall with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyOutgoingCall with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CallHierarchyOutgoingCall with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("to", self.to.to_json())
@@ -3440,7 +3858,7 @@ pub impl @json.FromJson for CallHierarchyOutgoingCall with fn from_json(json) {
       }
     None => raise @json.JsonError("missing fromRanges")
   }
-  CallHierarchyOutgoingCall::{ to, from_ranges }
+  CallHierarchyOutgoingCall::{ to, from_ranges, }
 }
 
 ///| @since 3.16.0
@@ -3455,6 +3873,12 @@ pub struct SemanticTokensParams {
   /// The text document.
   text_document : TextDocumentIdentifier
 }
+
+///|
+pub extend SemanticTokensParams with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensParams with fn to_json(self) {
@@ -3490,7 +3914,11 @@ pub impl @json.FromJson for SemanticTokensParams with fn from_json(json) {
     Some(v) => TextDocumentIdentifier::from_json(v)
     None => raise @json.JsonError("missing textDocument")
   }
-  SemanticTokensParams::{ work_done_token, partial_result_token, text_document }
+  SemanticTokensParams::{
+    work_done_token,
+    partial_result_token,
+    text_document,
+  }
 }
 
 ///|
@@ -3499,8 +3927,14 @@ pub struct SemanticTokens {
   /// An optional result id. If provided and clients support delta updating
   result_id : String?
   /// The actual tokens.
-  data : Array[Int]
+  data : Array[Int32]
 }
+
+///|
+pub extend SemanticTokens with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokens with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokens with fn to_json(self) {
@@ -3548,14 +3982,20 @@ pub impl @json.FromJson for SemanticTokens with fn from_json(json) {
       }
     None => raise @json.JsonError("missing data")
   }
-  SemanticTokens::{ result_id, data }
+  SemanticTokens::{ result_id, data, }
 }
 
 ///|
 /// @since 3.16.0
 pub struct SemanticTokensPartialResult {
-  data : Array[Int]
+  data : Array[Int32]
 }
+
+///|
+pub extend SemanticTokensPartialResult with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensPartialResult with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensPartialResult with fn to_json(self) {
@@ -3612,6 +4052,12 @@ pub struct SemanticTokensRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend SemanticTokensRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensRegistrationOptions with fn to_json(
@@ -3706,6 +4152,12 @@ pub struct SemanticTokensDeltaParams {
 }
 
 ///|
+pub extend SemanticTokensDeltaParams with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensDeltaParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SemanticTokensDeltaParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -3765,6 +4217,12 @@ pub struct SemanticTokensDelta {
 }
 
 ///|
+pub extend SemanticTokensDelta with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensDelta with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SemanticTokensDelta with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.result_id {
@@ -3803,7 +4261,7 @@ pub impl @json.FromJson for SemanticTokensDelta with fn from_json(json) {
       }
     None => raise @json.JsonError("missing edits")
   }
-  SemanticTokensDelta::{ result_id, edits }
+  SemanticTokensDelta::{ result_id, edits, }
 }
 
 ///|
@@ -3811,6 +4269,12 @@ pub impl @json.FromJson for SemanticTokensDelta with fn from_json(json) {
 pub struct SemanticTokensDeltaPartialResult {
   edits : Array[SemanticTokensEdit]
 }
+
+///|
+pub extend SemanticTokensDeltaPartialResult with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensDeltaPartialResult with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensDeltaPartialResult with fn to_json(self) {
@@ -3859,6 +4323,12 @@ pub struct SemanticTokensRangeParams {
   /// The range the semantic tokens are requested for.
   range : Range
 }
+
+///|
+pub extend SemanticTokensRangeParams with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensRangeParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensRangeParams with fn to_json(self) {
@@ -3921,6 +4391,12 @@ pub struct ShowDocumentParams {
 }
 
 ///|
+pub extend ShowDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend ShowDocumentParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ShowDocumentParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("uri", @json.JsonValue::String(self.uri))
@@ -3977,7 +4453,7 @@ pub impl @json.FromJson for ShowDocumentParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(Range::from_json(v))
     _ => None
   }
-  ShowDocumentParams::{ uri, external, take_focus, selection }
+  ShowDocumentParams::{ uri, external, take_focus, selection, }
 }
 
 ///|
@@ -3986,6 +4462,12 @@ pub struct ShowDocumentResult {
   /// A boolean indicating if the show was successful.
   success : Bool
 }
+
+///|
+pub extend ShowDocumentResult with @json.ToJson::{to_json}
+
+///|
+pub extend ShowDocumentResult with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ShowDocumentResult with fn to_json(self) {
@@ -4025,6 +4507,12 @@ pub struct LinkedEditingRangeParams {
 }
 
 ///|
+pub extend LinkedEditingRangeParams with @json.ToJson::{to_json}
+
+///|
+pub extend LinkedEditingRangeParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for LinkedEditingRangeParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -4054,7 +4542,7 @@ pub impl @json.FromJson for LinkedEditingRangeParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ProgressToken::from_json(v))
     _ => None
   }
-  LinkedEditingRangeParams::{ text_document, position, work_done_token }
+  LinkedEditingRangeParams::{ text_document, position, work_done_token, }
 }
 
 ///|
@@ -4065,6 +4553,12 @@ pub struct LinkedEditingRanges {
   /// An optional word pattern (regular expression) that describes valid contents for
   word_pattern : String?
 }
+
+///|
+pub extend LinkedEditingRanges with @json.ToJson::{to_json}
+
+///|
+pub extend LinkedEditingRanges with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for LinkedEditingRanges with fn to_json(self) {
@@ -4105,7 +4599,7 @@ pub impl @json.FromJson for LinkedEditingRanges with fn from_json(json) {
       )
     _ => None
   }
-  LinkedEditingRanges::{ ranges, word_pattern }
+  LinkedEditingRanges::{ ranges, word_pattern, }
 }
 
 ///| Extends: TextDocumentRegistrationOptions, LinkedEditingRangeOptions
@@ -4118,6 +4612,14 @@ pub struct LinkedEditingRangeRegistrationOptions {
   work_done_progress : Bool?
   /// The id used to register the request. The id can be used to deregister
   id : String?
+}
+
+///|
+pub extend LinkedEditingRangeRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend LinkedEditingRangeRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -4187,6 +4689,12 @@ pub struct CreateFilesParams {
 }
 
 ///|
+pub extend CreateFilesParams with @json.ToJson::{to_json}
+
+///|
+pub extend CreateFilesParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CreateFilesParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -4224,6 +4732,12 @@ pub struct WorkspaceEdit {
   /// A map of change annotations that can be referenced in `AnnotatedTextEdit`s or create, rename and
   change_annotations : @json.JsonValue?
 }
+
+///|
+pub extend WorkspaceEdit with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceEdit with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceEdit with fn to_json(self) {
@@ -4266,7 +4780,7 @@ pub impl @json.FromJson for WorkspaceEdit with fn from_json(json) {
     _ => None
   }
   let change_annotations : @json.JsonValue? = obj.get("changeAnnotations")
-  WorkspaceEdit::{ changes, document_changes, change_annotations }
+  WorkspaceEdit::{ changes, document_changes, change_annotations, }
 }
 
 ///|
@@ -4275,6 +4789,12 @@ pub struct FileOperationRegistrationOptions {
   /// The actual filters.
   filters : Array[FileOperationFilter]
 }
+
+///|
+pub extend FileOperationRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend FileOperationRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileOperationRegistrationOptions with fn to_json(self) {
@@ -4317,6 +4837,12 @@ pub struct RenameFilesParams {
 }
 
 ///|
+pub extend RenameFilesParams with @json.ToJson::{to_json}
+
+///|
+pub extend RenameFilesParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for RenameFilesParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -4350,6 +4876,12 @@ pub struct DeleteFilesParams {
   /// An array of all files/folders deleted in this operation.
   files : Array[FileDelete]
 }
+
+///|
+pub extend DeleteFilesParams with @json.ToJson::{to_json}
+
+///|
+pub extend DeleteFilesParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DeleteFilesParams with fn to_json(self) {
@@ -4393,6 +4925,12 @@ pub struct MonikerParams {
   /// An optional token that a server can use to report partial results (e.g. streaming) to
   partial_result_token : ProgressToken?
 }
+
+///|
+pub extend MonikerParams with @json.ToJson::{to_json}
+
+///|
+pub extend MonikerParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MonikerParams with fn to_json(self) {
@@ -4455,6 +4993,12 @@ pub struct Moniker {
 }
 
 ///|
+pub extend Moniker with @json.ToJson::{to_json}
+
+///|
+pub extend Moniker with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for Moniker with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("scheme", @json.JsonValue::String(self.scheme))
@@ -4497,7 +5041,7 @@ pub impl @json.FromJson for Moniker with fn from_json(json) {
     Some(v) if !v.is_null() => Some(MonikerKind::from_json(v))
     _ => None
   }
-  Moniker::{ scheme, identifier, unique, kind }
+  Moniker::{ scheme, identifier, unique, kind, }
 }
 
 ///|
@@ -4507,6 +5051,12 @@ pub struct MonikerRegistrationOptions {
   document_selector : @json.JsonValue
   work_done_progress : Bool?
 }
+
+///|
+pub extend MonikerRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend MonikerRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MonikerRegistrationOptions with fn to_json(self) {
@@ -4539,7 +5089,7 @@ pub impl @json.FromJson for MonikerRegistrationOptions with fn from_json(json) {
       )
     _ => None
   }
-  MonikerRegistrationOptions::{ document_selector, work_done_progress }
+  MonikerRegistrationOptions::{ document_selector, work_done_progress, }
 }
 
 ///| The parameter of a `textDocument/prepareTypeHierarchy` request.
@@ -4556,6 +5106,12 @@ pub struct TypeHierarchyPrepareParams {
   /// An optional token that a server can use to report work done progress.
   work_done_token : ProgressToken?
 }
+
+///|
+pub extend TypeHierarchyPrepareParams with @json.ToJson::{to_json}
+
+///|
+pub extend TypeHierarchyPrepareParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TypeHierarchyPrepareParams with fn to_json(self) {
@@ -4587,7 +5143,7 @@ pub impl @json.FromJson for TypeHierarchyPrepareParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ProgressToken::from_json(v))
     _ => None
   }
-  TypeHierarchyPrepareParams::{ text_document, position, work_done_token }
+  TypeHierarchyPrepareParams::{ text_document, position, work_done_token, }
 }
 
 ///|
@@ -4610,6 +5166,12 @@ pub struct TypeHierarchyItem {
   /// A data entry field that is preserved between a type hierarchy prepare and
   data : LSPAny?
 }
+
+///|
+pub extend TypeHierarchyItem with @json.ToJson::{to_json}
+
+///|
+pub extend TypeHierarchyItem with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TypeHierarchyItem with fn to_json(self) {
@@ -4721,6 +5283,12 @@ pub struct TypeHierarchyRegistrationOptions {
 }
 
 ///|
+pub extend TypeHierarchyRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TypeHierarchyRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TypeHierarchyRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("documentSelector", self.document_selector)
@@ -4790,6 +5358,12 @@ pub struct TypeHierarchySupertypesParams {
 }
 
 ///|
+pub extend TypeHierarchySupertypesParams with @json.ToJson::{to_json}
+
+///|
+pub extend TypeHierarchySupertypesParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TypeHierarchySupertypesParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -4826,7 +5400,11 @@ pub impl @json.FromJson for TypeHierarchySupertypesParams with fn from_json(
     Some(v) => TypeHierarchyItem::from_json(v)
     None => raise @json.JsonError("missing item")
   }
-  TypeHierarchySupertypesParams::{ work_done_token, partial_result_token, item }
+  TypeHierarchySupertypesParams::{
+    work_done_token,
+    partial_result_token,
+    item,
+  }
 }
 
 ///| The parameter of a `typeHierarchy/subtypes` request.
@@ -4840,6 +5418,12 @@ pub struct TypeHierarchySubtypesParams {
   partial_result_token : ProgressToken?
   item : TypeHierarchyItem
 }
+
+///|
+pub extend TypeHierarchySubtypesParams with @json.ToJson::{to_json}
+
+///|
+pub extend TypeHierarchySubtypesParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TypeHierarchySubtypesParams with fn to_json(self) {
@@ -4876,7 +5460,7 @@ pub impl @json.FromJson for TypeHierarchySubtypesParams with fn from_json(json) 
     Some(v) => TypeHierarchyItem::from_json(v)
     None => raise @json.JsonError("missing item")
   }
-  TypeHierarchySubtypesParams::{ work_done_token, partial_result_token, item }
+  TypeHierarchySubtypesParams::{ work_done_token, partial_result_token, item, }
 }
 
 ///| A parameter literal used in inline value requests.
@@ -4893,6 +5477,12 @@ pub struct InlineValueParams {
   /// Additional information about the context in which inline values were
   context : InlineValueContext
 }
+
+///|
+pub extend InlineValueParams with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineValueParams with fn to_json(self) {
@@ -4929,7 +5519,7 @@ pub impl @json.FromJson for InlineValueParams with fn from_json(json) {
     Some(v) => InlineValueContext::from_json(v)
     None => raise @json.JsonError("missing context")
   }
-  InlineValueParams::{ work_done_token, text_document, range, context }
+  InlineValueParams::{ work_done_token, text_document, range, context, }
 }
 
 ///| Inline value options used during static or dynamic registration.
@@ -4945,6 +5535,12 @@ pub struct InlineValueRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend InlineValueRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineValueRegistrationOptions with fn to_json(self) {
@@ -4996,7 +5592,7 @@ pub impl @json.FromJson for InlineValueRegistrationOptions with fn from_json(
       )
     _ => None
   }
-  InlineValueRegistrationOptions::{ work_done_progress, document_selector, id }
+  InlineValueRegistrationOptions::{ work_done_progress, document_selector, id, }
 }
 
 ///| A parameter literal used in inlay hint requests.
@@ -5011,6 +5607,12 @@ pub struct InlayHintParams {
   /// The document range for which inlay hints should be computed.
   range : Range
 }
+
+///|
+pub extend InlayHintParams with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHintParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlayHintParams with fn to_json(self) {
@@ -5042,7 +5644,7 @@ pub impl @json.FromJson for InlayHintParams with fn from_json(json) {
     Some(v) => Range::from_json(v)
     None => raise @json.JsonError("missing range")
   }
-  InlayHintParams::{ work_done_token, text_document, range }
+  InlayHintParams::{ work_done_token, text_document, range, }
 }
 
 ///|
@@ -5065,6 +5667,12 @@ pub struct InlayHint {
   /// A data entry field that is preserved on an inlay hint between
   data : LSPAny?
 }
+
+///|
+pub extend InlayHint with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHint with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlayHint with fn to_json(self) {
@@ -5185,6 +5793,12 @@ pub struct InlayHintRegistrationOptions {
 }
 
 ///|
+pub extend InlayHintRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHintRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlayHintRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -5270,6 +5884,12 @@ pub struct DocumentDiagnosticParams {
 }
 
 ///|
+pub extend DocumentDiagnosticParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentDiagnosticParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentDiagnosticParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -5347,6 +5967,14 @@ pub struct DocumentDiagnosticReportPartialResult {
 }
 
 ///|
+pub extend DocumentDiagnosticReportPartialResult with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentDiagnosticReportPartialResult with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for DocumentDiagnosticReportPartialResult with fn to_json(
   self,
 ) {
@@ -5378,6 +6006,12 @@ pub impl @json.FromJson for DocumentDiagnosticReportPartialResult with fn from_j
 pub struct DiagnosticServerCancellationData {
   retrigger_request : Bool
 }
+
+///|
+pub extend DiagnosticServerCancellationData with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticServerCancellationData with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticServerCancellationData with fn to_json(self) {
@@ -5427,6 +6061,12 @@ pub struct DiagnosticRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend DiagnosticRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticRegistrationOptions with fn to_json(self) {
@@ -5540,6 +6180,12 @@ pub struct WorkspaceDiagnosticParams {
 }
 
 ///|
+pub extend WorkspaceDiagnosticParams with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceDiagnosticParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkspaceDiagnosticParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -5610,6 +6256,12 @@ pub struct WorkspaceDiagnosticReport {
 }
 
 ///|
+pub extend WorkspaceDiagnosticReport with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceDiagnosticReport with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkspaceDiagnosticReport with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -5641,6 +6293,14 @@ pub impl @json.FromJson for WorkspaceDiagnosticReport with fn from_json(json) {
 /// A partial result for a workspace diagnostic report.
 pub struct WorkspaceDiagnosticReportPartialResult {
   items : Array[WorkspaceDocumentDiagnosticReport]
+}
+
+///|
+pub extend WorkspaceDiagnosticReportPartialResult with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceDiagnosticReportPartialResult with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -5688,6 +6348,12 @@ pub struct DidOpenNotebookDocumentParams {
 }
 
 ///|
+pub extend DidOpenNotebookDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidOpenNotebookDocumentParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DidOpenNotebookDocumentParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("notebookDocument", self.notebook_document.to_json())
@@ -5720,7 +6386,7 @@ pub impl @json.FromJson for DidOpenNotebookDocumentParams with fn from_json(
       }
     None => raise @json.JsonError("missing cellTextDocuments")
   }
-  DidOpenNotebookDocumentParams::{ notebook_document, cell_text_documents }
+  DidOpenNotebookDocumentParams::{ notebook_document, cell_text_documents, }
 }
 
 ///| Registration options specific to a notebook.
@@ -5736,6 +6402,14 @@ pub struct NotebookDocumentSyncRegistrationOptions {
   save : Bool?
   /// The id used to register the request. The id can be used to deregister
   id : String?
+}
+
+///|
+pub extend NotebookDocumentSyncRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentSyncRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -5797,7 +6471,7 @@ pub impl @json.FromJson for NotebookDocumentSyncRegistrationOptions with fn from
       )
     _ => None
   }
-  NotebookDocumentSyncRegistrationOptions::{ notebook_selector, save, id }
+  NotebookDocumentSyncRegistrationOptions::{ notebook_selector, save, id, }
 }
 
 ///|
@@ -5808,6 +6482,12 @@ pub struct DidChangeNotebookDocumentParams {
   /// The actual changes to the notebook document.
   change : NotebookDocumentChangeEvent
 }
+
+///|
+pub extend DidChangeNotebookDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeNotebookDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidChangeNotebookDocumentParams with fn to_json(self) {
@@ -5836,7 +6516,7 @@ pub impl @json.FromJson for DidChangeNotebookDocumentParams with fn from_json(
     Some(v) => NotebookDocumentChangeEvent::from_json(v)
     None => raise @json.JsonError("missing change")
   }
-  DidChangeNotebookDocumentParams::{ notebook_document, change }
+  DidChangeNotebookDocumentParams::{ notebook_document, change, }
 }
 
 ///|
@@ -5845,6 +6525,12 @@ pub struct DidSaveNotebookDocumentParams {
   /// The notebook document that got saved.
   notebook_document : NotebookDocumentIdentifier
 }
+
+///|
+pub extend DidSaveNotebookDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidSaveNotebookDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidSaveNotebookDocumentParams with fn to_json(self) {
@@ -5877,6 +6563,12 @@ pub struct DidCloseNotebookDocumentParams {
   /// The text documents that represent the content
   cell_text_documents : Array[TextDocumentIdentifier]
 }
+
+///|
+pub extend DidCloseNotebookDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidCloseNotebookDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidCloseNotebookDocumentParams with fn to_json(self) {
@@ -5913,7 +6605,7 @@ pub impl @json.FromJson for DidCloseNotebookDocumentParams with fn from_json(
       }
     None => raise @json.JsonError("missing cellTextDocuments")
   }
-  DidCloseNotebookDocumentParams::{ notebook_document, cell_text_documents }
+  DidCloseNotebookDocumentParams::{ notebook_document, cell_text_documents, }
 }
 
 ///| A parameter literal used in inline completion requests.
@@ -5932,6 +6624,12 @@ pub struct InlineCompletionParams {
   /// Additional information about the context in which inline completions were
   context : InlineCompletionContext
 }
+
+///|
+pub extend InlineCompletionParams with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineCompletionParams with fn to_json(self) {
@@ -5968,7 +6666,7 @@ pub impl @json.FromJson for InlineCompletionParams with fn from_json(json) {
     Some(v) => InlineCompletionContext::from_json(v)
     None => raise @json.JsonError("missing context")
   }
-  InlineCompletionParams::{ text_document, position, work_done_token, context }
+  InlineCompletionParams::{ text_document, position, work_done_token, context, }
 }
 
 ///|
@@ -5977,6 +6675,12 @@ pub struct InlineCompletionList {
   /// The inline completion items
   items : Array[InlineCompletionItem]
 }
+
+///|
+pub extend InlineCompletionList with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionList with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineCompletionList with fn to_json(self) {
@@ -6018,6 +6722,12 @@ pub struct InlineCompletionItem {
   /// An optional {@link Command} that is executed *after* inserting this completion.
   command : Command?
 }
+
+///|
+pub extend InlineCompletionItem with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionItem with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineCompletionItem with fn to_json(self) {
@@ -6066,7 +6776,7 @@ pub impl @json.FromJson for InlineCompletionItem with fn from_json(json) {
     Some(v) if !v.is_null() => Some(Command::from_json(v))
     _ => None
   }
-  InlineCompletionItem::{ insert_text, filter_text, range, command }
+  InlineCompletionItem::{ insert_text, filter_text, range, command, }
 }
 
 ///| Inline completion options used during static or dynamic registration.
@@ -6082,6 +6792,12 @@ pub struct InlineCompletionRegistrationOptions {
   /// The id used to register the request. The id can be used to deregister
   id : String?
 }
+
+///|
+pub extend InlineCompletionRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineCompletionRegistrationOptions with fn to_json(
@@ -6150,6 +6866,12 @@ pub struct TextDocumentContentParams {
 }
 
 ///|
+pub extend TextDocumentContentParams with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TextDocumentContentParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("uri", @json.JsonValue::String(self.uri))
@@ -6179,6 +6901,12 @@ pub struct TextDocumentContentResult {
   /// The text content of the text document. Please note, that the content of
   text : String
 }
+
+///|
+pub extend TextDocumentContentResult with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentResult with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentContentResult with fn to_json(self) {
@@ -6215,6 +6943,14 @@ pub struct TextDocumentContentRegistrationOptions {
   schemes : Array[String]
   /// The id used to register the request. The id can be used to deregister
   id : String?
+}
+
+///|
+pub extend TextDocumentContentRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -6270,7 +7006,7 @@ pub impl @json.FromJson for TextDocumentContentRegistrationOptions with fn from_
       )
     _ => None
   }
-  TextDocumentContentRegistrationOptions::{ schemes, id }
+  TextDocumentContentRegistrationOptions::{ schemes, id, }
 }
 
 ///|
@@ -6279,6 +7015,12 @@ pub struct TextDocumentContentRefreshParams {
   /// The uri of the text document to refresh.
   uri : String
 }
+
+///|
+pub extend TextDocumentContentRefreshParams with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentRefreshParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentContentRefreshParams with fn to_json(self) {
@@ -6315,6 +7057,12 @@ pub struct RegistrationParams {
 }
 
 ///|
+pub extend RegistrationParams with @json.ToJson::{to_json}
+
+///|
+pub extend RegistrationParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for RegistrationParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -6346,6 +7094,12 @@ pub impl @json.FromJson for RegistrationParams with fn from_json(json) {
 pub struct UnregistrationParams {
   unregisterations : Array[Unregistration]
 }
+
+///|
+pub extend UnregistrationParams with @json.ToJson::{to_json}
+
+///|
+pub extend UnregistrationParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for UnregistrationParams with fn to_json(self) {
@@ -6399,6 +7153,12 @@ pub struct InitializeParams {
   /// The workspace folders configured in the client when the server starts.
   workspace_folders : @json.JsonValue?
 }
+
+///|
+pub extend InitializeParams with @json.ToJson::{to_json}
+
+///|
+pub extend InitializeParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InitializeParams with fn to_json(self) {
@@ -6508,6 +7268,12 @@ pub struct InitializeResult {
 }
 
 ///|
+pub extend InitializeResult with @json.ToJson::{to_json}
+
+///|
+pub extend InitializeResult with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InitializeResult with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("capabilities", self.capabilities.to_json())
@@ -6532,7 +7298,7 @@ pub impl @json.FromJson for InitializeResult with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ServerInfo::from_json(v))
     _ => None
   }
-  InitializeResult::{ capabilities, server_info }
+  InitializeResult::{ capabilities, server_info, }
 }
 
 ///|
@@ -6541,6 +7307,12 @@ pub struct InitializeError {
   /// Indicates whether the client execute the following retry logic:
   retry : Bool
 }
+
+///|
+pub extend InitializeError with @json.ToJson::{to_json}
+
+///|
+pub extend InitializeError with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InitializeError with fn to_json(self) {
@@ -6570,6 +7342,12 @@ pub impl @json.FromJson for InitializeError with fn from_json(json) {
 pub struct InitializedParams {}
 
 ///|
+pub extend InitializedParams with @json.ToJson::{to_json}
+
+///|
+pub extend InitializedParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InitializedParams with fn to_json(_self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   @json.JsonValue::Object(obj)
@@ -6581,7 +7359,7 @@ pub impl @json.FromJson for InitializedParams with fn from_json(json) {
     @json.JsonValue::Object(o) => o
     _ => raise @json.JsonError("expected object for InitializedParams")
   }
-  InitializedParams::{  }
+  InitializedParams::{ }
 }
 
 ///|
@@ -6590,6 +7368,12 @@ pub struct DidChangeConfigurationParams {
   /// The actual changed settings
   settings : LSPAny
 }
+
+///|
+pub extend DidChangeConfigurationParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeConfigurationParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidChangeConfigurationParams with fn to_json(self) {
@@ -6615,6 +7399,16 @@ pub impl @json.FromJson for DidChangeConfigurationParams with fn from_json(json)
 ///|
 pub struct DidChangeConfigurationRegistrationOptions {
   section : @json.JsonValue?
+}
+
+///|
+pub extend DidChangeConfigurationRegistrationOptions with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend DidChangeConfigurationRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -6654,6 +7448,12 @@ pub struct ShowMessageParams {
 }
 
 ///|
+pub extend ShowMessageParams with @json.ToJson::{to_json}
+
+///|
+pub extend ShowMessageParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ShowMessageParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("type", self.type_.to_json())
@@ -6679,7 +7479,7 @@ pub impl @json.FromJson for ShowMessageParams with fn from_json(json) {
       }
     None => raise @json.JsonError("missing message")
   }
-  ShowMessageParams::{ type_, message }
+  ShowMessageParams::{ type_, message, }
 }
 
 ///|
@@ -6691,6 +7491,12 @@ pub struct ShowMessageRequestParams {
   /// The message action items to present.
   actions : Array[MessageActionItem]?
 }
+
+///|
+pub extend ShowMessageRequestParams with @json.ToJson::{to_json}
+
+///|
+pub extend ShowMessageRequestParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ShowMessageRequestParams with fn to_json(self) {
@@ -6734,7 +7540,7 @@ pub impl @json.FromJson for ShowMessageRequestParams with fn from_json(json) {
       )
     _ => None
   }
-  ShowMessageRequestParams::{ type_, message, actions }
+  ShowMessageRequestParams::{ type_, message, actions, }
 }
 
 ///|
@@ -6742,6 +7548,12 @@ pub struct MessageActionItem {
   /// A short title like 'Retry', 'Open Log' etc.
   title : String
 }
+
+///|
+pub extend MessageActionItem with @json.ToJson::{to_json}
+
+///|
+pub extend MessageActionItem with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MessageActionItem with fn to_json(self) {
@@ -6777,6 +7589,12 @@ pub struct LogMessageParams {
 }
 
 ///|
+pub extend LogMessageParams with @json.ToJson::{to_json}
+
+///|
+pub extend LogMessageParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for LogMessageParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("type", self.type_.to_json())
@@ -6802,7 +7620,7 @@ pub impl @json.FromJson for LogMessageParams with fn from_json(json) {
       }
     None => raise @json.JsonError("missing message")
   }
-  LogMessageParams::{ type_, message }
+  LogMessageParams::{ type_, message, }
 }
 
 ///|
@@ -6811,6 +7629,12 @@ pub struct DidOpenTextDocumentParams {
   /// The document that was opened.
   text_document : TextDocumentItem
 }
+
+///|
+pub extend DidOpenTextDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidOpenTextDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidOpenTextDocumentParams with fn to_json(self) {
@@ -6840,6 +7664,12 @@ pub struct DidChangeTextDocumentParams {
   /// The actual content changes. The content changes describe single state changes
   content_changes : Array[TextDocumentContentChangeEvent]
 }
+
+///|
+pub extend DidChangeTextDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeTextDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidChangeTextDocumentParams with fn to_json(self) {
@@ -6872,7 +7702,7 @@ pub impl @json.FromJson for DidChangeTextDocumentParams with fn from_json(json) 
       }
     None => raise @json.JsonError("missing contentChanges")
   }
-  DidChangeTextDocumentParams::{ text_document, content_changes }
+  DidChangeTextDocumentParams::{ text_document, content_changes, }
 }
 
 ///| Describe options to be used when registered for text document change events.
@@ -6884,6 +7714,14 @@ pub struct TextDocumentChangeRegistrationOptions {
   document_selector : @json.JsonValue
   /// How documents are synced to the server.
   sync_kind : TextDocumentSyncKind
+}
+
+///|
+pub extend TextDocumentChangeRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentChangeRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -6915,7 +7753,7 @@ pub impl @json.FromJson for TextDocumentChangeRegistrationOptions with fn from_j
     Some(v) => TextDocumentSyncKind::from_json(v)
     None => raise @json.JsonError("missing syncKind")
   }
-  TextDocumentChangeRegistrationOptions::{ document_selector, sync_kind }
+  TextDocumentChangeRegistrationOptions::{ document_selector, sync_kind, }
 }
 
 ///|
@@ -6924,6 +7762,12 @@ pub struct DidCloseTextDocumentParams {
   /// The document that was closed.
   text_document : TextDocumentIdentifier
 }
+
+///|
+pub extend DidCloseTextDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidCloseTextDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidCloseTextDocumentParams with fn to_json(self) {
@@ -6953,6 +7797,12 @@ pub struct DidSaveTextDocumentParams {
   /// Optional the content when saved. Depends on the includeText value
   text : String?
 }
+
+///|
+pub extend DidSaveTextDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidSaveTextDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidSaveTextDocumentParams with fn to_json(self) {
@@ -6985,7 +7835,7 @@ pub impl @json.FromJson for DidSaveTextDocumentParams with fn from_json(json) {
       )
     _ => None
   }
-  DidSaveTextDocumentParams::{ text_document, text }
+  DidSaveTextDocumentParams::{ text_document, text, }
 }
 
 ///| Save registration options.
@@ -6998,6 +7848,12 @@ pub struct TextDocumentSaveRegistrationOptions {
   /// The client is supposed to include the content on save.
   include_text : Bool?
 }
+
+///|
+pub extend TextDocumentSaveRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentSaveRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentSaveRegistrationOptions with fn to_json(
@@ -7037,7 +7893,7 @@ pub impl @json.FromJson for TextDocumentSaveRegistrationOptions with fn from_jso
       )
     _ => None
   }
-  TextDocumentSaveRegistrationOptions::{ document_selector, include_text }
+  TextDocumentSaveRegistrationOptions::{ document_selector, include_text, }
 }
 
 ///|
@@ -7048,6 +7904,12 @@ pub struct WillSaveTextDocumentParams {
   /// The 'TextDocumentSaveReason'.
   reason : TextDocumentSaveReason
 }
+
+///|
+pub extend WillSaveTextDocumentParams with @json.ToJson::{to_json}
+
+///|
+pub extend WillSaveTextDocumentParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WillSaveTextDocumentParams with fn to_json(self) {
@@ -7071,7 +7933,7 @@ pub impl @json.FromJson for WillSaveTextDocumentParams with fn from_json(json) {
     Some(v) => TextDocumentSaveReason::from_json(v)
     None => raise @json.JsonError("missing reason")
   }
-  WillSaveTextDocumentParams::{ text_document, reason }
+  WillSaveTextDocumentParams::{ text_document, reason, }
 }
 
 ///|
@@ -7082,6 +7944,12 @@ pub struct TextEdit {
   /// The string to be inserted. For delete operations use an
   new_text : String
 }
+
+///|
+pub extend TextEdit with @json.ToJson::{to_json}
+
+///|
+pub extend TextEdit with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextEdit with fn to_json(self) {
@@ -7109,7 +7977,7 @@ pub impl @json.FromJson for TextEdit with fn from_json(json) {
       }
     None => raise @json.JsonError("missing newText")
   }
-  TextEdit::{ range, new_text }
+  TextEdit::{ range, new_text, }
 }
 
 ///|
@@ -7118,6 +7986,12 @@ pub struct DidChangeWatchedFilesParams {
   /// The actual file events.
   changes : Array[FileEvent]
 }
+
+///|
+pub extend DidChangeWatchedFilesParams with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeWatchedFilesParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DidChangeWatchedFilesParams with fn to_json(self) {
@@ -7153,6 +8027,14 @@ pub impl @json.FromJson for DidChangeWatchedFilesParams with fn from_json(json) 
 pub struct DidChangeWatchedFilesRegistrationOptions {
   /// The watchers to register.
   watchers : Array[FileSystemWatcher]
+}
+
+///|
+pub extend DidChangeWatchedFilesRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeWatchedFilesRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -7208,6 +8090,12 @@ pub struct CompletionParams {
   /// The completion context. This is only available it the client specifies
   context : CompletionContext?
 }
+
+///|
+pub extend CompletionParams with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionParams with fn to_json(self) {
@@ -7307,6 +8195,12 @@ pub struct CompletionItem {
   /// A data entry field that is preserved on a completion item between a
   data : LSPAny?
 }
+
+///|
+pub extend CompletionItem with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionItem with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionItem with fn to_json(self) {
@@ -7584,6 +8478,12 @@ pub struct CompletionList {
 }
 
 ///|
+pub extend CompletionList with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionList with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CompletionList with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("isIncomplete", @json.JsonValue::Bool(self.is_incomplete))
@@ -7633,7 +8533,7 @@ pub impl @json.FromJson for CompletionList with fn from_json(json) {
       }
     None => raise @json.JsonError("missing items")
   }
-  CompletionList::{ is_incomplete, item_defaults, apply_kind, items }
+  CompletionList::{ is_incomplete, item_defaults, apply_kind, items, }
 }
 
 ///| Registration options for a {@link CompletionRequest}.
@@ -7653,6 +8553,12 @@ pub struct CompletionRegistrationOptions {
   /// The server supports the following `CompletionItem` specific
   completion_item : ServerCompletionItemOptions?
 }
+
+///|
+pub extend CompletionRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionRegistrationOptions with fn to_json(self) {
@@ -7786,6 +8692,12 @@ pub struct HoverParams {
 }
 
 ///|
+pub extend HoverParams with @json.ToJson::{to_json}
+
+///|
+pub extend HoverParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for HoverParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -7815,7 +8727,7 @@ pub impl @json.FromJson for HoverParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ProgressToken::from_json(v))
     _ => None
   }
-  HoverParams::{ text_document, position, work_done_token }
+  HoverParams::{ text_document, position, work_done_token, }
 }
 
 ///|
@@ -7826,6 +8738,12 @@ pub struct Hover {
   /// An optional range inside the text document that is used to
   range : Range?
 }
+
+///|
+pub extend Hover with @json.ToJson::{to_json}
+
+///|
+pub extend Hover with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Hover with fn to_json(self) {
@@ -7852,7 +8770,7 @@ pub impl @json.FromJson for Hover with fn from_json(json) {
     Some(v) if !v.is_null() => Some(Range::from_json(v))
     _ => None
   }
-  Hover::{ contents, range }
+  Hover::{ contents, range, }
 }
 
 ///| Registration options for a {@link HoverRequest}.
@@ -7864,6 +8782,12 @@ pub struct HoverRegistrationOptions {
   document_selector : @json.JsonValue
   work_done_progress : Bool?
 }
+
+///|
+pub extend HoverRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend HoverRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for HoverRegistrationOptions with fn to_json(self) {
@@ -7896,7 +8820,7 @@ pub impl @json.FromJson for HoverRegistrationOptions with fn from_json(json) {
       )
     _ => None
   }
-  HoverRegistrationOptions::{ document_selector, work_done_progress }
+  HoverRegistrationOptions::{ document_selector, work_done_progress, }
 }
 
 ///| Parameters for a {@link SignatureHelpRequest}.
@@ -7915,6 +8839,12 @@ pub struct SignatureHelpParams {
   /// The signature help context. This is only available if the client specifies
   context : SignatureHelpContext?
 }
+
+///|
+pub extend SignatureHelpParams with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureHelpParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SignatureHelpParams with fn to_json(self) {
@@ -7954,7 +8884,7 @@ pub impl @json.FromJson for SignatureHelpParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(SignatureHelpContext::from_json(v))
     _ => None
   }
-  SignatureHelpParams::{ text_document, position, work_done_token, context }
+  SignatureHelpParams::{ text_document, position, work_done_token, context, }
 }
 
 ///|
@@ -7963,10 +8893,16 @@ pub struct SignatureHelp {
   /// One or more signatures.
   signatures : Array[SignatureInformation]
   /// The active signature. If omitted or the value lies outside the
-  active_signature : Int?
+  active_signature : Int32?
   /// The active parameter of the active signature.
   active_parameter : @json.JsonValue?
 }
+
+///|
+pub extend SignatureHelp with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureHelp with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SignatureHelp with fn to_json(self) {
@@ -8002,7 +8938,7 @@ pub impl @json.FromJson for SignatureHelp with fn from_json(json) {
       }
     None => raise @json.JsonError("missing signatures")
   }
-  let active_signature : Int? = match obj.get("activeSignature") {
+  let active_signature : Int32? = match obj.get("activeSignature") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -8013,7 +8949,7 @@ pub impl @json.FromJson for SignatureHelp with fn from_json(json) {
     _ => None
   }
   let active_parameter : @json.JsonValue? = obj.get("activeParameter")
-  SignatureHelp::{ signatures, active_signature, active_parameter }
+  SignatureHelp::{ signatures, active_signature, active_parameter, }
 }
 
 ///| Registration options for a {@link SignatureHelpRequest}.
@@ -8029,6 +8965,12 @@ pub struct SignatureHelpRegistrationOptions {
   /// List of characters that re-trigger signature help.
   retrigger_characters : Array[String]?
 }
+
+///|
+pub extend SignatureHelpRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureHelpRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SignatureHelpRegistrationOptions with fn to_json(self) {
@@ -8141,6 +9083,12 @@ pub struct DefinitionParams {
 }
 
 ///|
+pub extend DefinitionParams with @json.ToJson::{to_json}
+
+///|
+pub extend DefinitionParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DefinitionParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -8198,6 +9146,12 @@ pub struct DefinitionRegistrationOptions {
 }
 
 ///|
+pub extend DefinitionRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DefinitionRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DefinitionRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("documentSelector", self.document_selector)
@@ -8231,7 +9185,7 @@ pub impl @json.FromJson for DefinitionRegistrationOptions with fn from_json(
       )
     _ => None
   }
-  DefinitionRegistrationOptions::{ document_selector, work_done_progress }
+  DefinitionRegistrationOptions::{ document_selector, work_done_progress, }
 }
 
 ///| Parameters for a {@link ReferencesRequest}.
@@ -8251,6 +9205,12 @@ pub struct ReferenceParams {
   partial_result_token : ProgressToken?
   context : ReferenceContext
 }
+
+///|
+pub extend ReferenceParams with @json.ToJson::{to_json}
+
+///|
+pub extend ReferenceParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ReferenceParams with fn to_json(self) {
@@ -8316,6 +9276,12 @@ pub struct ReferenceRegistrationOptions {
 }
 
 ///|
+pub extend ReferenceRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ReferenceRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ReferenceRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("documentSelector", self.document_selector)
@@ -8347,7 +9313,7 @@ pub impl @json.FromJson for ReferenceRegistrationOptions with fn from_json(json)
       )
     _ => None
   }
-  ReferenceRegistrationOptions::{ document_selector, work_done_progress }
+  ReferenceRegistrationOptions::{ document_selector, work_done_progress, }
 }
 
 ///| Parameters for a {@link DocumentHighlightRequest}.
@@ -8366,6 +9332,12 @@ pub struct DocumentHighlightParams {
   /// An optional token that a server can use to report partial results (e.g. streaming) to
   partial_result_token : ProgressToken?
 }
+
+///|
+pub extend DocumentHighlightParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentHighlightParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentHighlightParams with fn to_json(self) {
@@ -8424,6 +9396,12 @@ pub struct DocumentHighlight {
 }
 
 ///|
+pub extend DocumentHighlight with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentHighlight with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentHighlight with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("range", self.range.to_json())
@@ -8448,7 +9426,7 @@ pub impl @json.FromJson for DocumentHighlight with fn from_json(json) {
     Some(v) if !v.is_null() => Some(DocumentHighlightKind::from_json(v))
     _ => None
   }
-  DocumentHighlight::{ range, kind }
+  DocumentHighlight::{ range, kind, }
 }
 
 ///| Registration options for a {@link DocumentHighlightRequest}.
@@ -8460,6 +9438,12 @@ pub struct DocumentHighlightRegistrationOptions {
   document_selector : @json.JsonValue
   work_done_progress : Bool?
 }
+
+///|
+pub extend DocumentHighlightRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentHighlightRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentHighlightRegistrationOptions with fn to_json(
@@ -8519,6 +9503,12 @@ pub struct DocumentSymbolParams {
 }
 
 ///|
+pub extend DocumentSymbolParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentSymbolParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentSymbolParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -8552,7 +9542,11 @@ pub impl @json.FromJson for DocumentSymbolParams with fn from_json(json) {
     Some(v) => TextDocumentIdentifier::from_json(v)
     None => raise @json.JsonError("missing textDocument")
   }
-  DocumentSymbolParams::{ work_done_token, partial_result_token, text_document }
+  DocumentSymbolParams::{
+    work_done_token,
+    partial_result_token,
+    text_document,
+  }
 }
 
 ///| Represents information about programming constructs like variables, classes,
@@ -8573,6 +9567,12 @@ pub struct SymbolInformation {
   /// The location of this symbol. The location's range is used by a tool
   location : Location
 }
+
+///|
+pub extend SymbolInformation with @json.ToJson::{to_json}
+
+///|
+pub extend SymbolInformation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SymbolInformation with fn to_json(self) {
@@ -8649,7 +9649,7 @@ pub impl @json.FromJson for SymbolInformation with fn from_json(json) {
     Some(v) => Location::from_json(v)
     None => raise @json.JsonError("missing location")
   }
-  SymbolInformation::{ name, kind, tags, container_name, deprecated, location }
+  SymbolInformation::{ name, kind, tags, container_name, deprecated, location, }
 }
 
 ///|
@@ -8672,6 +9672,12 @@ pub struct DocumentSymbol {
   /// Children of this symbol, e.g. properties of a class.
   children : Array[DocumentSymbol]?
 }
+
+///|
+pub extend DocumentSymbol with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentSymbol with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentSymbol with fn to_json(self) {
@@ -8794,6 +9800,12 @@ pub struct DocumentSymbolRegistrationOptions {
 }
 
 ///|
+pub extend DocumentSymbolRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentSymbolRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentSymbolRegistrationOptions with fn to_json(
   self,
 ) {
@@ -8870,6 +9882,12 @@ pub struct CodeActionParams {
 }
 
 ///|
+pub extend CodeActionParams with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeActionParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -8936,6 +9954,12 @@ pub struct Command {
 }
 
 ///|
+pub extend Command with @json.ToJson::{to_json}
+
+///|
+pub extend Command with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for Command with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("title", @json.JsonValue::String(self.title))
@@ -8998,7 +10022,7 @@ pub impl @json.FromJson for Command with fn from_json(json) {
       )
     _ => None
   }
-  Command::{ title, tooltip, command, arguments }
+  Command::{ title, tooltip, command, arguments, }
 }
 
 ///|
@@ -9023,6 +10047,12 @@ pub struct CodeAction {
   /// Tags for this code action.
   tags : Array[CodeActionTag]?
 }
+
+///|
+pub extend CodeAction with @json.ToJson::{to_json}
+
+///|
+pub extend CodeAction with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeAction with fn to_json(self) {
@@ -9164,6 +10194,12 @@ pub struct CodeActionRegistrationOptions {
 }
 
 ///|
+pub extend CodeActionRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeActionRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("documentSelector", self.document_selector)
@@ -9274,6 +10310,12 @@ pub struct WorkspaceSymbolParams {
 }
 
 ///|
+pub extend WorkspaceSymbolParams with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceSymbolParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkspaceSymbolParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -9311,7 +10353,7 @@ pub impl @json.FromJson for WorkspaceSymbolParams with fn from_json(json) {
       }
     None => raise @json.JsonError("missing query")
   }
-  WorkspaceSymbolParams::{ work_done_token, partial_result_token, query }
+  WorkspaceSymbolParams::{ work_done_token, partial_result_token, query, }
 }
 
 ///| A special workspace symbol that supports locations without a range.
@@ -9332,6 +10374,12 @@ pub struct WorkspaceSymbol {
   /// A data entry field that is preserved on a workspace symbol between a
   data : LSPAny?
 }
+
+///|
+pub extend WorkspaceSymbol with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceSymbol with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceSymbol with fn to_json(self) {
@@ -9402,7 +10450,7 @@ pub impl @json.FromJson for WorkspaceSymbol with fn from_json(json) {
     Some(v) if !v.is_null() => Some(LSPAny::from_json(v))
     _ => None
   }
-  WorkspaceSymbol::{ name, kind, tags, container_name, location, data }
+  WorkspaceSymbol::{ name, kind, tags, container_name, location, data, }
 }
 
 ///| Registration options for a {@link WorkspaceSymbolRequest}.
@@ -9414,6 +10462,12 @@ pub struct WorkspaceSymbolRegistrationOptions {
   /// The server provides support to resolve additional
   resolve_provider : Bool?
 }
+
+///|
+pub extend WorkspaceSymbolRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceSymbolRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceSymbolRegistrationOptions with fn to_json(
@@ -9462,7 +10516,7 @@ pub impl @json.FromJson for WorkspaceSymbolRegistrationOptions with fn from_json
       )
     _ => None
   }
-  WorkspaceSymbolRegistrationOptions::{ work_done_progress, resolve_provider }
+  WorkspaceSymbolRegistrationOptions::{ work_done_progress, resolve_provider, }
 }
 
 ///| The parameters of a {@link CodeLensRequest}.
@@ -9477,6 +10531,12 @@ pub struct CodeLensParams {
   /// The document to request code lens for.
   text_document : TextDocumentIdentifier
 }
+
+///|
+pub extend CodeLensParams with @json.ToJson::{to_json}
+
+///|
+pub extend CodeLensParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeLensParams with fn to_json(self) {
@@ -9512,7 +10572,7 @@ pub impl @json.FromJson for CodeLensParams with fn from_json(json) {
     Some(v) => TextDocumentIdentifier::from_json(v)
     None => raise @json.JsonError("missing textDocument")
   }
-  CodeLensParams::{ work_done_token, partial_result_token, text_document }
+  CodeLensParams::{ work_done_token, partial_result_token, text_document, }
 }
 
 ///|
@@ -9525,6 +10585,12 @@ pub struct CodeLens {
   /// A data entry field that is preserved on a code lens item between
   data : LSPAny?
 }
+
+///|
+pub extend CodeLens with @json.ToJson::{to_json}
+
+///|
+pub extend CodeLens with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeLens with fn to_json(self) {
@@ -9559,7 +10625,7 @@ pub impl @json.FromJson for CodeLens with fn from_json(json) {
     Some(v) if !v.is_null() => Some(LSPAny::from_json(v))
     _ => None
   }
-  CodeLens::{ range, command, data }
+  CodeLens::{ range, command, data, }
 }
 
 ///| Registration options for a {@link CodeLensRequest}.
@@ -9573,6 +10639,12 @@ pub struct CodeLensRegistrationOptions {
   /// Code lens has a resolve provider as well.
   resolve_provider : Bool?
 }
+
+///|
+pub extend CodeLensRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CodeLensRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeLensRegistrationOptions with fn to_json(self) {
@@ -9641,6 +10713,12 @@ pub struct DocumentLinkParams {
 }
 
 ///|
+pub extend DocumentLinkParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentLinkParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentLinkParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -9674,7 +10752,7 @@ pub impl @json.FromJson for DocumentLinkParams with fn from_json(json) {
     Some(v) => TextDocumentIdentifier::from_json(v)
     None => raise @json.JsonError("missing textDocument")
   }
-  DocumentLinkParams::{ work_done_token, partial_result_token, text_document }
+  DocumentLinkParams::{ work_done_token, partial_result_token, text_document, }
 }
 
 ///|
@@ -9689,6 +10767,12 @@ pub struct DocumentLink {
   /// A data entry field that is preserved on a document link between a
   data : LSPAny?
 }
+
+///|
+pub extend DocumentLink with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentLink with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentLink with fn to_json(self) {
@@ -9743,7 +10827,7 @@ pub impl @json.FromJson for DocumentLink with fn from_json(json) {
     Some(v) if !v.is_null() => Some(LSPAny::from_json(v))
     _ => None
   }
-  DocumentLink::{ range, target, tooltip, data }
+  DocumentLink::{ range, target, tooltip, data, }
 }
 
 ///| Registration options for a {@link DocumentLinkRequest}.
@@ -9757,6 +10841,12 @@ pub struct DocumentLinkRegistrationOptions {
   /// Document links have a resolve provider as well.
   resolve_provider : Bool?
 }
+
+///|
+pub extend DocumentLinkRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentLinkRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentLinkRegistrationOptions with fn to_json(self) {
@@ -9829,6 +10919,12 @@ pub struct DocumentFormattingParams {
 }
 
 ///|
+pub extend DocumentFormattingParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentFormattingParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentFormattingParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -9858,7 +10954,7 @@ pub impl @json.FromJson for DocumentFormattingParams with fn from_json(json) {
     Some(v) => FormattingOptions::from_json(v)
     None => raise @json.JsonError("missing options")
   }
-  DocumentFormattingParams::{ work_done_token, text_document, options }
+  DocumentFormattingParams::{ work_done_token, text_document, options, }
 }
 
 ///| Registration options for a {@link DocumentFormattingRequest}.
@@ -9869,6 +10965,14 @@ pub struct DocumentFormattingRegistrationOptions {
   /// A document selector to identify the scope of the registration. If set to null
   document_selector : @json.JsonValue
   work_done_progress : Bool?
+}
+
+///|
+pub extend DocumentFormattingRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentFormattingRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -9931,6 +11035,12 @@ pub struct DocumentRangeFormattingParams {
 }
 
 ///|
+pub extend DocumentRangeFormattingParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentRangeFormattingParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentRangeFormattingParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -9986,6 +11096,16 @@ pub struct DocumentRangeFormattingRegistrationOptions {
   work_done_progress : Bool?
   /// Whether the server supports formatting multiple ranges at once.
   ranges_support : Bool?
+}
+
+///|
+pub extend DocumentRangeFormattingRegistrationOptions with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend DocumentRangeFormattingRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -10063,6 +11183,12 @@ pub struct DocumentRangesFormattingParams {
 }
 
 ///|
+pub extend DocumentRangesFormattingParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentRangesFormattingParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentRangesFormattingParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_token {
@@ -10132,6 +11258,12 @@ pub struct DocumentOnTypeFormattingParams {
 }
 
 ///|
+pub extend DocumentOnTypeFormattingParams with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentOnTypeFormattingParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentOnTypeFormattingParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -10172,7 +11304,7 @@ pub impl @json.FromJson for DocumentOnTypeFormattingParams with fn from_json(
     Some(v) => FormattingOptions::from_json(v)
     None => raise @json.JsonError("missing options")
   }
-  DocumentOnTypeFormattingParams::{ text_document, position, ch, options }
+  DocumentOnTypeFormattingParams::{ text_document, position, ch, options, }
 }
 
 ///| Registration options for a {@link DocumentOnTypeFormattingRequest}.
@@ -10186,6 +11318,16 @@ pub struct DocumentOnTypeFormattingRegistrationOptions {
   first_trigger_character : String
   /// More trigger characters.
   more_trigger_character : Array[String]?
+}
+
+///|
+pub extend DocumentOnTypeFormattingRegistrationOptions with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend DocumentOnTypeFormattingRegistrationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -10274,6 +11416,12 @@ pub struct RenameParams {
 }
 
 ///|
+pub extend RenameParams with @json.ToJson::{to_json}
+
+///|
+pub extend RenameParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for RenameParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -10312,7 +11460,7 @@ pub impl @json.FromJson for RenameParams with fn from_json(json) {
       }
     None => raise @json.JsonError("missing newName")
   }
-  RenameParams::{ text_document, position, work_done_token, new_name }
+  RenameParams::{ text_document, position, work_done_token, new_name, }
 }
 
 ///| Registration options for a {@link RenameRequest}.
@@ -10326,6 +11474,12 @@ pub struct RenameRegistrationOptions {
   /// Renames should be checked and tested before being executed.
   prepare_provider : Bool?
 }
+
+///|
+pub extend RenameRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend RenameRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for RenameRegistrationOptions with fn to_json(self) {
@@ -10393,6 +11547,12 @@ pub struct PrepareRenameParams {
 }
 
 ///|
+pub extend PrepareRenameParams with @json.ToJson::{to_json}
+
+///|
+pub extend PrepareRenameParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for PrepareRenameParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -10422,7 +11582,7 @@ pub impl @json.FromJson for PrepareRenameParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ProgressToken::from_json(v))
     _ => None
   }
-  PrepareRenameParams::{ text_document, position, work_done_token }
+  PrepareRenameParams::{ text_document, position, work_done_token, }
 }
 
 ///| The parameters of a {@link ExecuteCommandRequest}.
@@ -10437,6 +11597,12 @@ pub struct ExecuteCommandParams {
   /// Arguments that the command should be invoked with.
   arguments : Array[LSPAny]?
 }
+
+///|
+pub extend ExecuteCommandParams with @json.ToJson::{to_json}
+
+///|
+pub extend ExecuteCommandParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ExecuteCommandParams with fn to_json(self) {
@@ -10486,7 +11652,7 @@ pub impl @json.FromJson for ExecuteCommandParams with fn from_json(json) {
       )
     _ => None
   }
-  ExecuteCommandParams::{ work_done_token, command, arguments }
+  ExecuteCommandParams::{ work_done_token, command, arguments, }
 }
 
 ///| Registration options for a {@link ExecuteCommandRequest}.
@@ -10498,6 +11664,12 @@ pub struct ExecuteCommandRegistrationOptions {
   /// The commands to be executed on the server
   commands : Array[String]
 }
+
+///|
+pub extend ExecuteCommandRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ExecuteCommandRegistrationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ExecuteCommandRegistrationOptions with fn to_json(
@@ -10552,7 +11724,7 @@ pub impl @json.FromJson for ExecuteCommandRegistrationOptions with fn from_json(
       }
     None => raise @json.JsonError("missing commands")
   }
-  ExecuteCommandRegistrationOptions::{ work_done_progress, commands }
+  ExecuteCommandRegistrationOptions::{ work_done_progress, commands, }
 }
 
 ///|
@@ -10565,6 +11737,12 @@ pub struct ApplyWorkspaceEditParams {
   /// Additional data about the edit.
   metadata : WorkspaceEditMetadata?
 }
+
+///|
+pub extend ApplyWorkspaceEditParams with @json.ToJson::{to_json}
+
+///|
+pub extend ApplyWorkspaceEditParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ApplyWorkspaceEditParams with fn to_json(self) {
@@ -10605,7 +11783,7 @@ pub impl @json.FromJson for ApplyWorkspaceEditParams with fn from_json(json) {
     Some(v) if !v.is_null() => Some(WorkspaceEditMetadata::from_json(v))
     _ => None
   }
-  ApplyWorkspaceEditParams::{ label, edit, metadata }
+  ApplyWorkspaceEditParams::{ label, edit, metadata, }
 }
 
 ///|
@@ -10616,8 +11794,14 @@ pub struct ApplyWorkspaceEditResult {
   /// An optional textual description for why the edit was not applied.
   failure_reason : String?
   /// Depending on the client's failure handling strategy `failedChange` might
-  failed_change : Int?
+  failed_change : Int32?
 }
+
+///|
+pub extend ApplyWorkspaceEditResult with @json.ToJson::{to_json}
+
+///|
+pub extend ApplyWorkspaceEditResult with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ApplyWorkspaceEditResult with fn to_json(self) {
@@ -10658,7 +11842,7 @@ pub impl @json.FromJson for ApplyWorkspaceEditResult with fn from_json(json) {
       )
     _ => None
   }
-  let failed_change : Int? = match obj.get("failedChange") {
+  let failed_change : Int32? = match obj.get("failedChange") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -10668,7 +11852,7 @@ pub impl @json.FromJson for ApplyWorkspaceEditResult with fn from_json(json) {
       )
     _ => None
   }
-  ApplyWorkspaceEditResult::{ applied, failure_reason, failed_change }
+  ApplyWorkspaceEditResult::{ applied, failure_reason, failed_change, }
 }
 
 ///|
@@ -10681,8 +11865,14 @@ pub struct WorkDoneProgressBegin {
   /// Optional, more detailed associated progress message. Contains
   message : String?
   /// Optional progress percentage to display (value 100 is considered 100%).
-  percentage : Int?
+  percentage : Int32?
 }
+
+///|
+pub extend WorkDoneProgressBegin with @json.ToJson::{to_json}
+
+///|
+pub extend WorkDoneProgressBegin with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkDoneProgressBegin with fn to_json(self) {
@@ -10746,7 +11936,7 @@ pub impl @json.FromJson for WorkDoneProgressBegin with fn from_json(json) {
       )
     _ => None
   }
-  let percentage : Int? = match obj.get("percentage") {
+  let percentage : Int32? = match obj.get("percentage") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -10756,7 +11946,7 @@ pub impl @json.FromJson for WorkDoneProgressBegin with fn from_json(json) {
       )
     _ => None
   }
-  WorkDoneProgressBegin::{ kind, title, cancellable, message, percentage }
+  WorkDoneProgressBegin::{ kind, title, cancellable, message, percentage, }
 }
 
 ///|
@@ -10767,8 +11957,14 @@ pub struct WorkDoneProgressReport {
   /// Optional, more detailed associated progress message. Contains
   message : String?
   /// Optional progress percentage to display (value 100 is considered 100%).
-  percentage : Int?
+  percentage : Int32?
 }
+
+///|
+pub extend WorkDoneProgressReport with @json.ToJson::{to_json}
+
+///|
+pub extend WorkDoneProgressReport with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkDoneProgressReport with fn to_json(self) {
@@ -10823,7 +12019,7 @@ pub impl @json.FromJson for WorkDoneProgressReport with fn from_json(json) {
       )
     _ => None
   }
-  let percentage : Int? = match obj.get("percentage") {
+  let percentage : Int32? = match obj.get("percentage") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -10833,7 +12029,7 @@ pub impl @json.FromJson for WorkDoneProgressReport with fn from_json(json) {
       )
     _ => None
   }
-  WorkDoneProgressReport::{ kind, cancellable, message, percentage }
+  WorkDoneProgressReport::{ kind, cancellable, message, percentage, }
 }
 
 ///|
@@ -10842,6 +12038,12 @@ pub struct WorkDoneProgressEnd {
   /// Optional, a final message indicating to for example indicate the outcome
   message : String?
 }
+
+///|
+pub extend WorkDoneProgressEnd with @json.ToJson::{to_json}
+
+///|
+pub extend WorkDoneProgressEnd with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkDoneProgressEnd with fn to_json(self) {
@@ -10878,13 +12080,19 @@ pub impl @json.FromJson for WorkDoneProgressEnd with fn from_json(json) {
       )
     _ => None
   }
-  WorkDoneProgressEnd::{ kind, message }
+  WorkDoneProgressEnd::{ kind, message, }
 }
 
 ///|
 pub struct SetTraceParams {
   value : TraceValue
 }
+
+///|
+pub extend SetTraceParams with @json.ToJson::{to_json}
+
+///|
+pub extend SetTraceParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SetTraceParams with fn to_json(self) {
@@ -10911,6 +12119,12 @@ pub struct LogTraceParams {
   message : String
   verbose : String?
 }
+
+///|
+pub extend LogTraceParams with @json.ToJson::{to_json}
+
+///|
+pub extend LogTraceParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for LogTraceParams with fn to_json(self) {
@@ -10947,7 +12161,7 @@ pub impl @json.FromJson for LogTraceParams with fn from_json(json) {
       )
     _ => None
   }
-  LogTraceParams::{ message, verbose }
+  LogTraceParams::{ message, verbose, }
 }
 
 ///|
@@ -10955,6 +12169,12 @@ pub struct CancelParams {
   /// The request id to cancel.
   id : @json.JsonValue
 }
+
+///|
+pub extend CancelParams with @json.ToJson::{to_json}
+
+///|
+pub extend CancelParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CancelParams with fn to_json(self) {
@@ -10985,6 +12205,12 @@ pub struct ProgressParams {
 }
 
 ///|
+pub extend ProgressParams with @json.ToJson::{to_json}
+
+///|
+pub extend ProgressParams with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ProgressParams with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("token", self.token.to_json())
@@ -11006,7 +12232,7 @@ pub impl @json.FromJson for ProgressParams with fn from_json(json) {
     Some(v) => LSPAny::from_json(v)
     None => raise @json.JsonError("missing value")
   }
-  ProgressParams::{ token, value }
+  ProgressParams::{ token, value, }
 }
 
 ///|
@@ -11014,6 +12240,12 @@ pub struct WorkDoneProgressParams {
   /// An optional token that a server can use to report work done progress.
   work_done_token : ProgressToken?
 }
+
+///|
+pub extend WorkDoneProgressParams with @json.ToJson::{to_json}
+
+///|
+pub extend WorkDoneProgressParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkDoneProgressParams with fn to_json(self) {
@@ -11043,6 +12275,12 @@ pub struct PartialResultParams {
   /// An optional token that a server can use to report partial results (e.g. streaming) to
   partial_result_token : ProgressToken?
 }
+
+///|
+pub extend PartialResultParams with @json.ToJson::{to_json}
+
+///|
+pub extend PartialResultParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for PartialResultParams with fn to_json(self) {
@@ -11080,6 +12318,12 @@ pub struct LocationLink {
   /// The range that should be selected and revealed when this link is being followed, e.g the name of a f
   target_selection_range : Range
 }
+
+///|
+pub extend LocationLink with @json.ToJson::{to_json}
+
+///|
+pub extend LocationLink with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for LocationLink with fn to_json(self) {
@@ -11135,6 +12379,12 @@ pub struct ImplementationOptions {
 }
 
 ///|
+pub extend ImplementationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ImplementationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ImplementationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -11171,6 +12421,12 @@ pub struct StaticRegistrationOptions {
 }
 
 ///|
+pub extend StaticRegistrationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend StaticRegistrationOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for StaticRegistrationOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.id {
@@ -11204,6 +12460,12 @@ pub impl @json.FromJson for StaticRegistrationOptions with fn from_json(json) {
 pub struct TypeDefinitionOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend TypeDefinitionOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TypeDefinitionOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TypeDefinitionOptions with fn to_json(self) {
@@ -11244,6 +12506,12 @@ pub struct WorkspaceFoldersChangeEvent {
 }
 
 ///|
+pub extend WorkspaceFoldersChangeEvent with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceFoldersChangeEvent with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkspaceFoldersChangeEvent with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -11282,7 +12550,7 @@ pub impl @json.FromJson for WorkspaceFoldersChangeEvent with fn from_json(json) 
       }
     None => raise @json.JsonError("missing removed")
   }
-  WorkspaceFoldersChangeEvent::{ added, removed }
+  WorkspaceFoldersChangeEvent::{ added, removed, }
 }
 
 ///|
@@ -11292,6 +12560,12 @@ pub struct ConfigurationItem {
   /// The configuration section asked for.
   section : String?
 }
+
+///|
+pub extend ConfigurationItem with @json.ToJson::{to_json}
+
+///|
+pub extend ConfigurationItem with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ConfigurationItem with fn to_json(self) {
@@ -11333,7 +12607,7 @@ pub impl @json.FromJson for ConfigurationItem with fn from_json(json) {
       )
     _ => None
   }
-  ConfigurationItem::{ scope_uri, section }
+  ConfigurationItem::{ scope_uri, section, }
 }
 
 ///|
@@ -11348,6 +12622,12 @@ pub struct Color {
   /// The alpha component of this color in the range [0-1].
   alpha : Double
 }
+
+///|
+pub extend Color with @json.ToJson::{to_json}
+
+///|
+pub extend Color with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Color with fn to_json(self) {
@@ -11397,7 +12677,7 @@ pub impl @json.FromJson for Color with fn from_json(json) {
       }
     None => raise @json.JsonError("missing alpha")
   }
-  Color::{ red, green, blue, alpha }
+  Color::{ red, green, blue, alpha, }
 }
 
 ///|
@@ -11405,6 +12685,12 @@ pub impl @json.FromJson for Color with fn from_json(json) {
 pub struct DocumentColorOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend DocumentColorOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentColorOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentColorOptions with fn to_json(self) {
@@ -11442,6 +12728,12 @@ pub struct FoldingRangeOptions {
 }
 
 ///|
+pub extend FoldingRangeOptions with @json.ToJson::{to_json}
+
+///|
+pub extend FoldingRangeOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for FoldingRangeOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -11475,6 +12767,12 @@ pub impl @json.FromJson for FoldingRangeOptions with fn from_json(json) {
 pub struct DeclarationOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend DeclarationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DeclarationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DeclarationOptions with fn to_json(self) {
@@ -11512,6 +12810,12 @@ pub struct SelectionRangeOptions {
 }
 
 ///|
+pub extend SelectionRangeOptions with @json.ToJson::{to_json}
+
+///|
+pub extend SelectionRangeOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SelectionRangeOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -11547,6 +12851,12 @@ pub impl @json.FromJson for SelectionRangeOptions with fn from_json(json) {
 pub struct CallHierarchyOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend CallHierarchyOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CallHierarchyOptions with fn to_json(self) {
@@ -11592,6 +12902,12 @@ pub struct SemanticTokensOptions {
 }
 
 ///|
+pub extend SemanticTokensOptions with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SemanticTokensOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -11632,19 +12948,25 @@ pub impl @json.FromJson for SemanticTokensOptions with fn from_json(json) {
   }
   let range : @json.JsonValue? = obj.get("range")
   let full : @json.JsonValue? = obj.get("full")
-  SemanticTokensOptions::{ work_done_progress, legend, range, full }
+  SemanticTokensOptions::{ work_done_progress, legend, range, full, }
 }
 
 ///|
 /// @since 3.16.0
 pub struct SemanticTokensEdit {
   /// The start offset of the edit.
-  start : Int
+  start : Int32
   /// The count of elements to remove.
-  delete_count : Int
+  delete_count : Int32
   /// The elements to insert.
-  data : Array[Int]?
+  data : Array[Int32]?
 }
+
+///|
+pub extend SemanticTokensEdit with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensEdit with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensEdit with fn to_json(self) {
@@ -11686,7 +13008,7 @@ pub impl @json.FromJson for SemanticTokensEdit with fn from_json(json) {
       }
     None => raise @json.JsonError("missing deleteCount")
   }
-  let data : Array[Int]? = match obj.get("data") {
+  let data : Array[Int32]? = match obj.get("data") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -11702,7 +13024,7 @@ pub impl @json.FromJson for SemanticTokensEdit with fn from_json(json) {
       )
     _ => None
   }
-  SemanticTokensEdit::{ start, delete_count, data }
+  SemanticTokensEdit::{ start, delete_count, data, }
 }
 
 ///|
@@ -11710,6 +13032,12 @@ pub impl @json.FromJson for SemanticTokensEdit with fn from_json(json) {
 pub struct LinkedEditingRangeOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend LinkedEditingRangeOptions with @json.ToJson::{to_json}
+
+///|
+pub extend LinkedEditingRangeOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for LinkedEditingRangeOptions with fn to_json(self) {
@@ -11748,6 +13076,12 @@ pub struct FileCreate {
 }
 
 ///|
+pub extend FileCreate with @json.ToJson::{to_json}
+
+///|
+pub extend FileCreate with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for FileCreate with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("uri", @json.JsonValue::String(self.uri))
@@ -11781,6 +13115,12 @@ pub struct TextDocumentEdit {
 }
 
 ///|
+pub extend TextDocumentEdit with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentEdit with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TextDocumentEdit with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("textDocument", self.text_document.to_json())
@@ -11809,7 +13149,7 @@ pub impl @json.FromJson for TextDocumentEdit with fn from_json(json) {
       }
     None => raise @json.JsonError("missing edits")
   }
-  TextDocumentEdit::{ text_document, edits }
+  TextDocumentEdit::{ text_document, edits, }
 }
 
 ///| Create file operation.
@@ -11826,6 +13166,12 @@ pub struct CreateFile {
   /// Additional options
   options : CreateFileOptions?
 }
+
+///|
+pub extend CreateFile with @json.ToJson::{to_json}
+
+///|
+pub extend CreateFile with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CreateFile with fn to_json(self) {
@@ -11880,7 +13226,7 @@ pub impl @json.FromJson for CreateFile with fn from_json(json) {
     Some(v) if !v.is_null() => Some(CreateFileOptions::from_json(v))
     _ => None
   }
-  CreateFile::{ kind, annotation_id, uri, options }
+  CreateFile::{ kind, annotation_id, uri, options, }
 }
 
 ///| Rename file operation
@@ -11899,6 +13245,12 @@ pub struct RenameFile {
   /// Rename options.
   options : RenameFileOptions?
 }
+
+///|
+pub extend RenameFile with @json.ToJson::{to_json}
+
+///|
+pub extend RenameFile with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for RenameFile with fn to_json(self) {
@@ -11962,7 +13314,7 @@ pub impl @json.FromJson for RenameFile with fn from_json(json) {
     Some(v) if !v.is_null() => Some(RenameFileOptions::from_json(v))
     _ => None
   }
-  RenameFile::{ kind, annotation_id, old_uri, new_uri, options }
+  RenameFile::{ kind, annotation_id, old_uri, new_uri, options, }
 }
 
 ///| Delete file operation
@@ -11979,6 +13331,12 @@ pub struct DeleteFile {
   /// Delete options.
   options : DeleteFileOptions?
 }
+
+///|
+pub extend DeleteFile with @json.ToJson::{to_json}
+
+///|
+pub extend DeleteFile with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DeleteFile with fn to_json(self) {
@@ -12033,7 +13391,7 @@ pub impl @json.FromJson for DeleteFile with fn from_json(json) {
     Some(v) if !v.is_null() => Some(DeleteFileOptions::from_json(v))
     _ => None
   }
-  DeleteFile::{ kind, annotation_id, uri, options }
+  DeleteFile::{ kind, annotation_id, uri, options, }
 }
 
 ///|
@@ -12046,6 +13404,12 @@ pub struct ChangeAnnotation {
   /// A human-readable string which is rendered less prominent in
   description : String?
 }
+
+///|
+pub extend ChangeAnnotation with @json.ToJson::{to_json}
+
+///|
+pub extend ChangeAnnotation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ChangeAnnotation with fn to_json(self) {
@@ -12096,7 +13460,7 @@ pub impl @json.FromJson for ChangeAnnotation with fn from_json(json) {
       )
     _ => None
   }
-  ChangeAnnotation::{ label, needs_confirmation, description }
+  ChangeAnnotation::{ label, needs_confirmation, description, }
 }
 
 ///|
@@ -12107,6 +13471,12 @@ pub struct FileOperationFilter {
   /// The actual file operation pattern.
   pattern : FileOperationPattern
 }
+
+///|
+pub extend FileOperationFilter with @json.ToJson::{to_json}
+
+///|
+pub extend FileOperationFilter with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileOperationFilter with fn to_json(self) {
@@ -12139,7 +13509,7 @@ pub impl @json.FromJson for FileOperationFilter with fn from_json(json) {
     Some(v) => FileOperationPattern::from_json(v)
     None => raise @json.JsonError("missing pattern")
   }
-  FileOperationFilter::{ scheme, pattern }
+  FileOperationFilter::{ scheme, pattern, }
 }
 
 ///|
@@ -12150,6 +13520,12 @@ pub struct FileRename {
   /// A file:// URI for the new location of the file/folder being renamed.
   new_uri : String
 }
+
+///|
+pub extend FileRename with @json.ToJson::{to_json}
+
+///|
+pub extend FileRename with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileRename with fn to_json(self) {
@@ -12181,7 +13557,7 @@ pub impl @json.FromJson for FileRename with fn from_json(json) {
       }
     None => raise @json.JsonError("missing newUri")
   }
-  FileRename::{ old_uri, new_uri }
+  FileRename::{ old_uri, new_uri, }
 }
 
 ///|
@@ -12190,6 +13566,12 @@ pub struct FileDelete {
   /// A file:// URI for the location of the file/folder being deleted.
   uri : String
 }
+
+///|
+pub extend FileDelete with @json.ToJson::{to_json}
+
+///|
+pub extend FileDelete with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileDelete with fn to_json(self) {
@@ -12220,6 +13602,12 @@ pub impl @json.FromJson for FileDelete with fn from_json(json) {
 pub struct MonikerOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend MonikerOptions with @json.ToJson::{to_json}
+
+///|
+pub extend MonikerOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MonikerOptions with fn to_json(self) {
@@ -12259,6 +13647,12 @@ pub struct TypeHierarchyOptions {
 }
 
 ///|
+pub extend TypeHierarchyOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TypeHierarchyOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TypeHierarchyOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -12291,10 +13685,16 @@ pub impl @json.FromJson for TypeHierarchyOptions with fn from_json(json) {
 /// @since 3.17.0
 pub struct InlineValueContext {
   /// The stack frame (as a DAP Id) where the execution has stopped.
-  frame_id : Int
+  frame_id : Int32
   /// The document range where execution has stopped.
   stopped_location : Range
 }
+
+///|
+pub extend InlineValueContext with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueContext with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineValueContext with fn to_json(self) {
@@ -12322,7 +13722,7 @@ pub impl @json.FromJson for InlineValueContext with fn from_json(json) {
     Some(v) => Range::from_json(v)
     None => raise @json.JsonError("missing stoppedLocation")
   }
-  InlineValueContext::{ frame_id, stopped_location }
+  InlineValueContext::{ frame_id, stopped_location, }
 }
 
 ///|
@@ -12333,6 +13733,12 @@ pub struct InlineValueText {
   /// The text of the inline value.
   text : String
 }
+
+///|
+pub extend InlineValueText with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueText with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineValueText with fn to_json(self) {
@@ -12360,7 +13766,7 @@ pub impl @json.FromJson for InlineValueText with fn from_json(json) {
       }
     None => raise @json.JsonError("missing text")
   }
-  InlineValueText::{ range, text }
+  InlineValueText::{ range, text, }
 }
 
 ///|
@@ -12373,6 +13779,12 @@ pub struct InlineValueVariableLookup {
   /// How to perform the lookup.
   case_sensitive_lookup : Bool
 }
+
+///|
+pub extend InlineValueVariableLookup with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueVariableLookup with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineValueVariableLookup with fn to_json(self) {
@@ -12417,7 +13829,7 @@ pub impl @json.FromJson for InlineValueVariableLookup with fn from_json(json) {
       }
     None => raise @json.JsonError("missing caseSensitiveLookup")
   }
-  InlineValueVariableLookup::{ range, variable_name, case_sensitive_lookup }
+  InlineValueVariableLookup::{ range, variable_name, case_sensitive_lookup, }
 }
 
 ///|
@@ -12428,6 +13840,12 @@ pub struct InlineValueEvaluatableExpression {
   /// If specified the expression overrides the extracted expression.
   expression : String?
 }
+
+///|
+pub extend InlineValueEvaluatableExpression with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueEvaluatableExpression with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineValueEvaluatableExpression with fn to_json(self) {
@@ -12465,7 +13883,7 @@ pub impl @json.FromJson for InlineValueEvaluatableExpression with fn from_json(
       )
     _ => None
   }
-  InlineValueEvaluatableExpression::{ range, expression }
+  InlineValueEvaluatableExpression::{ range, expression, }
 }
 
 ///| Inline value options used during static registration.
@@ -12475,6 +13893,12 @@ pub impl @json.FromJson for InlineValueEvaluatableExpression with fn from_json(
 pub struct InlineValueOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend InlineValueOptions with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineValueOptions with fn to_json(self) {
@@ -12519,6 +13943,12 @@ pub struct InlayHintLabelPart {
 }
 
 ///|
+pub extend InlayHintLabelPart with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHintLabelPart with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlayHintLabelPart with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("value", @json.JsonValue::String(self.value))
@@ -12560,7 +13990,7 @@ pub impl @json.FromJson for InlayHintLabelPart with fn from_json(json) {
     Some(v) if !v.is_null() => Some(Command::from_json(v))
     _ => None
   }
-  InlayHintLabelPart::{ value, tooltip, location, command }
+  InlayHintLabelPart::{ value, tooltip, location, command, }
 }
 
 ///|
@@ -12571,6 +14001,12 @@ pub struct MarkupContent {
   /// The content itself
   value : String
 }
+
+///|
+pub extend MarkupContent with @json.ToJson::{to_json}
+
+///|
+pub extend MarkupContent with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MarkupContent with fn to_json(self) {
@@ -12598,7 +14034,7 @@ pub impl @json.FromJson for MarkupContent with fn from_json(json) {
       }
     None => raise @json.JsonError("missing value")
   }
-  MarkupContent::{ kind, value }
+  MarkupContent::{ kind, value, }
 }
 
 ///| Inlay hint options used during static registration.
@@ -12610,6 +14046,12 @@ pub struct InlayHintOptions {
   /// The server provides support to resolve additional
   resolve_provider : Bool?
 }
+
+///|
+pub extend InlayHintOptions with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHintOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlayHintOptions with fn to_json(self) {
@@ -12651,7 +14093,7 @@ pub impl @json.FromJson for InlayHintOptions with fn from_json(json) {
       )
     _ => None
   }
-  InlayHintOptions::{ work_done_progress, resolve_provider }
+  InlayHintOptions::{ work_done_progress, resolve_provider, }
 }
 
 ///| A full diagnostic report with a set of related documents.
@@ -12668,6 +14110,12 @@ pub struct RelatedFullDocumentDiagnosticReport {
   /// Diagnostics of related documents. This information is useful
   related_documents : @json.JsonValue?
 }
+
+///|
+pub extend RelatedFullDocumentDiagnosticReport with @json.ToJson::{to_json}
+
+///|
+pub extend RelatedFullDocumentDiagnosticReport with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for RelatedFullDocumentDiagnosticReport with fn to_json(
@@ -12751,6 +14199,14 @@ pub struct RelatedUnchangedDocumentDiagnosticReport {
 }
 
 ///|
+pub extend RelatedUnchangedDocumentDiagnosticReport with @json.ToJson::{to_json}
+
+///|
+pub extend RelatedUnchangedDocumentDiagnosticReport with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for RelatedUnchangedDocumentDiagnosticReport with fn to_json(
   self,
 ) {
@@ -12811,6 +14267,12 @@ pub struct FullDocumentDiagnosticReport {
 }
 
 ///|
+pub extend FullDocumentDiagnosticReport with @json.ToJson::{to_json}
+
+///|
+pub extend FullDocumentDiagnosticReport with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for FullDocumentDiagnosticReport with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("kind", @json.JsonValue::String(self.kind))
@@ -12859,7 +14321,7 @@ pub impl @json.FromJson for FullDocumentDiagnosticReport with fn from_json(json)
       }
     None => raise @json.JsonError("missing items")
   }
-  FullDocumentDiagnosticReport::{ kind, result_id, items }
+  FullDocumentDiagnosticReport::{ kind, result_id, items, }
 }
 
 ///|
@@ -12870,6 +14332,12 @@ pub struct UnchangedDocumentDiagnosticReport {
   /// A result id which will be sent on the next
   result_id : String
 }
+
+///|
+pub extend UnchangedDocumentDiagnosticReport with @json.ToJson::{to_json}
+
+///|
+pub extend UnchangedDocumentDiagnosticReport with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for UnchangedDocumentDiagnosticReport with fn to_json(
@@ -12908,7 +14376,7 @@ pub impl @json.FromJson for UnchangedDocumentDiagnosticReport with fn from_json(
       }
     None => raise @json.JsonError("missing resultId")
   }
-  UnchangedDocumentDiagnosticReport::{ kind, result_id }
+  UnchangedDocumentDiagnosticReport::{ kind, result_id, }
 }
 
 ///| Diagnostic options.
@@ -12924,6 +14392,12 @@ pub struct DiagnosticOptions {
   /// The server provides support for workspace diagnostics as well.
   workspace_diagnostics : Bool
 }
+
+///|
+pub extend DiagnosticOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticOptions with fn to_json(self) {
@@ -13007,6 +14481,12 @@ pub struct PreviousResultId {
 }
 
 ///|
+pub extend PreviousResultId with @json.ToJson::{to_json}
+
+///|
+pub extend PreviousResultId with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for PreviousResultId with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("uri", @json.JsonValue::String(self.uri))
@@ -13036,7 +14516,7 @@ pub impl @json.FromJson for PreviousResultId with fn from_json(json) {
       }
     None => raise @json.JsonError("missing value")
   }
-  PreviousResultId::{ uri, value }
+  PreviousResultId::{ uri, value, }
 }
 
 ///|
@@ -13047,12 +14527,18 @@ pub struct NotebookDocument {
   /// The type of the notebook.
   notebook_type : String
   /// The version number of this document (it will increase after each
-  version : Int
+  version : Int32
   /// Additional metadata stored with the notebook
   metadata : LSPObject?
   /// The cells of a notebook.
   cells : Array[NotebookCell]
 }
+
+///|
+pub extend NotebookDocument with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocument with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocument with fn to_json(self) {
@@ -13114,7 +14600,7 @@ pub impl @json.FromJson for NotebookDocument with fn from_json(json) {
       }
     None => raise @json.JsonError("missing cells")
   }
-  NotebookDocument::{ uri, notebook_type, version, metadata, cells }
+  NotebookDocument::{ uri, notebook_type, version, metadata, cells, }
 }
 
 ///|
@@ -13125,6 +14611,12 @@ pub struct NotebookDocumentSyncOptions {
   /// Whether save notification should be forwarded to
   save : Bool?
 }
+
+///|
+pub extend NotebookDocumentSyncOptions with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentSyncOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentSyncOptions with fn to_json(self) {
@@ -13165,17 +14657,23 @@ pub impl @json.FromJson for NotebookDocumentSyncOptions with fn from_json(json) 
       )
     _ => None
   }
-  NotebookDocumentSyncOptions::{ notebook_selector, save }
+  NotebookDocumentSyncOptions::{ notebook_selector, save, }
 }
 
 ///|
 /// A versioned notebook document identifier.
 pub struct VersionedNotebookDocumentIdentifier {
   /// The version number of this notebook document.
-  version : Int
+  version : Int32
   /// The notebook document's uri.
   uri : String
 }
+
+///|
+pub extend VersionedNotebookDocumentIdentifier with @json.ToJson::{to_json}
+
+///|
+pub extend VersionedNotebookDocumentIdentifier with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for VersionedNotebookDocumentIdentifier with fn to_json(
@@ -13214,7 +14712,7 @@ pub impl @json.FromJson for VersionedNotebookDocumentIdentifier with fn from_jso
       }
     None => raise @json.JsonError("missing uri")
   }
-  VersionedNotebookDocumentIdentifier::{ version, uri }
+  VersionedNotebookDocumentIdentifier::{ version, uri, }
 }
 
 ///|
@@ -13225,6 +14723,12 @@ pub struct NotebookDocumentChangeEvent {
   /// Changes to cells
   cells : NotebookDocumentCellChanges?
 }
+
+///|
+pub extend NotebookDocumentChangeEvent with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentChangeEvent with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentChangeEvent with fn to_json(self) {
@@ -13255,7 +14759,7 @@ pub impl @json.FromJson for NotebookDocumentChangeEvent with fn from_json(json) 
     Some(v) if !v.is_null() => Some(NotebookDocumentCellChanges::from_json(v))
     _ => None
   }
-  NotebookDocumentChangeEvent::{ metadata, cells }
+  NotebookDocumentChangeEvent::{ metadata, cells, }
 }
 
 ///|
@@ -13264,6 +14768,12 @@ pub struct NotebookDocumentIdentifier {
   /// The notebook document's uri.
   uri : String
 }
+
+///|
+pub extend NotebookDocumentIdentifier with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentIdentifier with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentIdentifier with fn to_json(self) {
@@ -13299,6 +14809,12 @@ pub struct InlineCompletionContext {
 }
 
 ///|
+pub extend InlineCompletionContext with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionContext with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlineCompletionContext with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("triggerKind", self.trigger_kind.to_json())
@@ -13324,7 +14840,7 @@ pub impl @json.FromJson for InlineCompletionContext with fn from_json(json) {
     Some(v) if !v.is_null() => Some(SelectedCompletionInfo::from_json(v))
     _ => None
   }
-  InlineCompletionContext::{ trigger_kind, selected_completion_info }
+  InlineCompletionContext::{ trigger_kind, selected_completion_info, }
 }
 
 ///|
@@ -13335,6 +14851,12 @@ pub struct StringValue {
   /// The snippet string.
   value : String
 }
+
+///|
+pub extend StringValue with @json.ToJson::{to_json}
+
+///|
+pub extend StringValue with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for StringValue with fn to_json(self) {
@@ -13366,7 +14888,7 @@ pub impl @json.FromJson for StringValue with fn from_json(json) {
       }
     None => raise @json.JsonError("missing value")
   }
-  StringValue::{ kind, value }
+  StringValue::{ kind, value, }
 }
 
 ///| Inline completion options used during static registration.
@@ -13376,6 +14898,12 @@ pub impl @json.FromJson for StringValue with fn from_json(json) {
 pub struct InlineCompletionOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend InlineCompletionOptions with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InlineCompletionOptions with fn to_json(self) {
@@ -13412,6 +14940,12 @@ pub struct TextDocumentContentOptions {
   /// The schemes for which the server provides content.
   schemes : Array[String]
 }
+
+///|
+pub extend TextDocumentContentOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentContentOptions with fn to_json(self) {
@@ -13460,6 +14994,12 @@ pub struct Registration {
 }
 
 ///|
+pub extend Registration with @json.ToJson::{to_json}
+
+///|
+pub extend Registration with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for Registration with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("id", @json.JsonValue::String(self.id))
@@ -13497,7 +15037,7 @@ pub impl @json.FromJson for Registration with fn from_json(json) {
     Some(v) if !v.is_null() => Some(LSPAny::from_json(v))
     _ => None
   }
-  Registration::{ id, method_, register_options }
+  Registration::{ id, method_, register_options, }
 }
 
 ///|
@@ -13508,6 +15048,12 @@ pub struct Unregistration {
   /// The method to unregister for.
   method_ : String
 }
+
+///|
+pub extend Unregistration with @json.ToJson::{to_json}
+
+///|
+pub extend Unregistration with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Unregistration with fn to_json(self) {
@@ -13539,7 +15085,7 @@ pub impl @json.FromJson for Unregistration with fn from_json(json) {
       }
     None => raise @json.JsonError("missing method")
   }
-  Unregistration::{ id, method_ }
+  Unregistration::{ id, method_, }
 }
 
 ///|
@@ -13547,6 +15093,12 @@ pub struct WorkspaceFoldersInitializeParams {
   /// The workspace folders configured in the client when the server starts.
   workspace_folders : @json.JsonValue?
 }
+
+///|
+pub extend WorkspaceFoldersInitializeParams with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceFoldersInitializeParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceFoldersInitializeParams with fn to_json(self) {
@@ -13649,6 +15201,12 @@ pub struct ServerCapabilities {
   /// Experimental server capabilities.
   experimental : LSPAny?
 }
+
+///|
+pub extend ServerCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend ServerCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ServerCapabilities with fn to_json(self) {
@@ -13957,6 +15515,12 @@ pub struct ServerInfo {
 }
 
 ///|
+pub extend ServerInfo with @json.ToJson::{to_json}
+
+///|
+pub extend ServerInfo with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ServerInfo with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("name", @json.JsonValue::String(self.name))
@@ -13991,7 +15555,7 @@ pub impl @json.FromJson for ServerInfo with fn from_json(json) {
       )
     _ => None
   }
-  ServerInfo::{ name, version }
+  ServerInfo::{ name, version, }
 }
 
 ///|
@@ -14000,6 +15564,12 @@ pub struct SaveOptions {
   /// The client is supposed to include the content on save.
   include_text : Bool?
 }
+
+///|
+pub extend SaveOptions with @json.ToJson::{to_json}
+
+///|
+pub extend SaveOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SaveOptions with fn to_json(self) {
@@ -14040,6 +15610,12 @@ pub struct FileEvent {
 }
 
 ///|
+pub extend FileEvent with @json.ToJson::{to_json}
+
+///|
+pub extend FileEvent with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for FileEvent with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("uri", @json.JsonValue::String(self.uri))
@@ -14065,7 +15641,7 @@ pub impl @json.FromJson for FileEvent with fn from_json(json) {
     Some(v) => FileChangeType::from_json(v)
     None => raise @json.JsonError("missing type")
   }
-  FileEvent::{ uri, type_ }
+  FileEvent::{ uri, type_, }
 }
 
 ///|
@@ -14075,6 +15651,12 @@ pub struct FileSystemWatcher {
   /// The kind of events of interest. If omitted it defaults
   kind : WatchKind?
 }
+
+///|
+pub extend FileSystemWatcher with @json.ToJson::{to_json}
+
+///|
+pub extend FileSystemWatcher with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileSystemWatcher with fn to_json(self) {
@@ -14101,7 +15683,7 @@ pub impl @json.FromJson for FileSystemWatcher with fn from_json(json) {
     Some(v) if !v.is_null() => Some(WatchKind::from_json(v))
     _ => None
   }
-  FileSystemWatcher::{ glob_pattern, kind }
+  FileSystemWatcher::{ glob_pattern, kind, }
 }
 
 ///|
@@ -14112,6 +15694,12 @@ pub struct CompletionContext {
   /// The trigger character (a single character) that has trigger code complete.
   trigger_character : String?
 }
+
+///|
+pub extend CompletionContext with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionContext with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionContext with fn to_json(self) {
@@ -14144,7 +15732,7 @@ pub impl @json.FromJson for CompletionContext with fn from_json(json) {
       )
     _ => None
   }
-  CompletionContext::{ trigger_kind, trigger_character }
+  CompletionContext::{ trigger_kind, trigger_character, }
 }
 
 ///|
@@ -14155,6 +15743,12 @@ pub struct CompletionItemLabelDetails {
   /// An optional string which is rendered less prominently after {@link CompletionItem.detail}. Should be
   description : String?
 }
+
+///|
+pub extend CompletionItemLabelDetails with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionItemLabelDetails with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionItemLabelDetails with fn to_json(self) {
@@ -14196,7 +15790,7 @@ pub impl @json.FromJson for CompletionItemLabelDetails with fn from_json(json) {
       )
     _ => None
   }
-  CompletionItemLabelDetails::{ detail, description }
+  CompletionItemLabelDetails::{ detail, description, }
 }
 
 ///|
@@ -14209,6 +15803,12 @@ pub struct InsertReplaceEdit {
   /// The range if the replace is requested.
   replace : Range
 }
+
+///|
+pub extend InsertReplaceEdit with @json.ToJson::{to_json}
+
+///|
+pub extend InsertReplaceEdit with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for InsertReplaceEdit with fn to_json(self) {
@@ -14241,7 +15841,7 @@ pub impl @json.FromJson for InsertReplaceEdit with fn from_json(json) {
     Some(v) => Range::from_json(v)
     None => raise @json.JsonError("missing replace")
   }
-  InsertReplaceEdit::{ new_text, insert, replace }
+  InsertReplaceEdit::{ new_text, insert, replace, }
 }
 
 ///|
@@ -14258,6 +15858,12 @@ pub struct CompletionItemDefaults {
   /// A default data value.
   data : LSPAny?
 }
+
+///|
+pub extend CompletionItemDefaults with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionItemDefaults with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionItemDefaults with fn to_json(self) {
@@ -14344,6 +15950,12 @@ pub struct CompletionItemApplyKinds {
 }
 
 ///|
+pub extend CompletionItemApplyKinds with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionItemApplyKinds with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CompletionItemApplyKinds with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.commit_characters {
@@ -14371,7 +15983,7 @@ pub impl @json.FromJson for CompletionItemApplyKinds with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ApplyKind::from_json(v))
     _ => None
   }
-  CompletionItemApplyKinds::{ commit_characters, data }
+  CompletionItemApplyKinds::{ commit_characters, data, }
 }
 
 ///| Completion options.
@@ -14389,6 +16001,12 @@ pub struct CompletionOptions {
   /// The server supports the following `CompletionItem` specific
   completion_item : ServerCompletionItemOptions?
 }
+
+///|
+pub extend CompletionOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionOptions with fn to_json(self) {
@@ -14506,6 +16124,12 @@ pub struct HoverOptions {
 }
 
 ///|
+pub extend HoverOptions with @json.ToJson::{to_json}
+
+///|
+pub extend HoverOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for HoverOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -14546,6 +16170,12 @@ pub struct SignatureHelpContext {
   /// The currently active `SignatureHelp`.
   active_signature_help : SignatureHelp?
 }
+
+///|
+pub extend SignatureHelpContext with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureHelpContext with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SignatureHelpContext with fn to_json(self) {
@@ -14618,6 +16248,12 @@ pub struct SignatureInformation {
 }
 
 ///|
+pub extend SignatureInformation with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureInformation with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for SignatureInformation with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("label", @json.JsonValue::String(self.label))
@@ -14667,7 +16303,7 @@ pub impl @json.FromJson for SignatureInformation with fn from_json(json) {
     _ => None
   }
   let active_parameter : @json.JsonValue? = obj.get("activeParameter")
-  SignatureInformation::{ label, documentation, parameters, active_parameter }
+  SignatureInformation::{ label, documentation, parameters, active_parameter, }
 }
 
 ///| Server Capabilities for a {@link SignatureHelpRequest}.
@@ -14681,6 +16317,12 @@ pub struct SignatureHelpOptions {
   /// List of characters that re-trigger signature help.
   retrigger_characters : Array[String]?
 }
+
+///|
+pub extend SignatureHelpOptions with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureHelpOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SignatureHelpOptions with fn to_json(self) {
@@ -14773,6 +16415,12 @@ pub struct DefinitionOptions {
 }
 
 ///|
+pub extend DefinitionOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DefinitionOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DefinitionOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -14809,6 +16457,12 @@ pub struct ReferenceContext {
 }
 
 ///|
+pub extend ReferenceContext with @json.ToJson::{to_json}
+
+///|
+pub extend ReferenceContext with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ReferenceContext with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("includeDeclaration", @json.JsonValue::Bool(self.include_declaration))
@@ -14839,6 +16493,12 @@ pub impl @json.FromJson for ReferenceContext with fn from_json(json) {
 pub struct ReferenceOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend ReferenceOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ReferenceOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ReferenceOptions with fn to_json(self) {
@@ -14876,6 +16536,12 @@ pub impl @json.FromJson for ReferenceOptions with fn from_json(json) {
 pub struct DocumentHighlightOptions {
   work_done_progress : Bool?
 }
+
+///|
+pub extend DocumentHighlightOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentHighlightOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentHighlightOptions with fn to_json(self) {
@@ -14918,6 +16584,12 @@ pub struct BaseSymbolInformation {
   /// The name of the symbol containing this symbol. This information is for
   container_name : String?
 }
+
+///|
+pub extend BaseSymbolInformation with @json.ToJson::{to_json}
+
+///|
+pub extend BaseSymbolInformation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for BaseSymbolInformation with fn to_json(self) {
@@ -14975,7 +16647,7 @@ pub impl @json.FromJson for BaseSymbolInformation with fn from_json(json) {
       )
     _ => None
   }
-  BaseSymbolInformation::{ name, kind, tags, container_name }
+  BaseSymbolInformation::{ name, kind, tags, container_name, }
 }
 
 ///| Provider options for a {@link DocumentSymbolRequest}.
@@ -14987,6 +16659,12 @@ pub struct DocumentSymbolOptions {
   /// A human-readable string that is shown when multiple outlines trees
   label : String?
 }
+
+///|
+pub extend DocumentSymbolOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentSymbolOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentSymbolOptions with fn to_json(self) {
@@ -15028,7 +16706,7 @@ pub impl @json.FromJson for DocumentSymbolOptions with fn from_json(json) {
       )
     _ => None
   }
-  DocumentSymbolOptions::{ work_done_progress, label }
+  DocumentSymbolOptions::{ work_done_progress, label, }
 }
 
 ///|
@@ -15041,6 +16719,12 @@ pub struct CodeActionContext {
   /// The reason why code actions were requested.
   trigger_kind : CodeActionTriggerKind?
 }
+
+///|
+pub extend CodeActionContext with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionContext with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeActionContext with fn to_json(self) {
@@ -15091,7 +16775,7 @@ pub impl @json.FromJson for CodeActionContext with fn from_json(json) {
     Some(v) if !v.is_null() => Some(CodeActionTriggerKind::from_json(v))
     _ => None
   }
-  CodeActionContext::{ diagnostics, only, trigger_kind }
+  CodeActionContext::{ diagnostics, only, trigger_kind, }
 }
 
 ///|
@@ -15100,6 +16784,12 @@ pub struct CodeActionDisabled {
   /// Human readable description of why the code action is currently disabled.
   reason : String
 }
+
+///|
+pub extend CodeActionDisabled with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionDisabled with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeActionDisabled with fn to_json(self) {
@@ -15138,6 +16828,12 @@ pub struct CodeActionOptions {
   /// The server provides support to resolve additional
   resolve_provider : Bool?
 }
+
+///|
+pub extend CodeActionOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeActionOptions with fn to_json(self) {
@@ -15234,6 +16930,12 @@ pub struct LocationUriOnly {
 }
 
 ///|
+pub extend LocationUriOnly with @json.ToJson::{to_json}
+
+///|
+pub extend LocationUriOnly with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for LocationUriOnly with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("uri", @json.JsonValue::String(self.uri))
@@ -15266,6 +16968,12 @@ pub struct WorkspaceSymbolOptions {
   /// The server provides support to resolve additional
   resolve_provider : Bool?
 }
+
+///|
+pub extend WorkspaceSymbolOptions with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceSymbolOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceSymbolOptions with fn to_json(self) {
@@ -15307,7 +17015,7 @@ pub impl @json.FromJson for WorkspaceSymbolOptions with fn from_json(json) {
       )
     _ => None
   }
-  WorkspaceSymbolOptions::{ work_done_progress, resolve_provider }
+  WorkspaceSymbolOptions::{ work_done_progress, resolve_provider, }
 }
 
 ///| Code Lens provider options of a {@link CodeLensRequest}.
@@ -15319,6 +17027,12 @@ pub struct CodeLensOptions {
   /// Code lens has a resolve provider as well.
   resolve_provider : Bool?
 }
+
+///|
+pub extend CodeLensOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CodeLensOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeLensOptions with fn to_json(self) {
@@ -15360,7 +17074,7 @@ pub impl @json.FromJson for CodeLensOptions with fn from_json(json) {
       )
     _ => None
   }
-  CodeLensOptions::{ work_done_progress, resolve_provider }
+  CodeLensOptions::{ work_done_progress, resolve_provider, }
 }
 
 ///| Provider options for a {@link DocumentLinkRequest}.
@@ -15372,6 +17086,12 @@ pub struct DocumentLinkOptions {
   /// Document links have a resolve provider as well.
   resolve_provider : Bool?
 }
+
+///|
+pub extend DocumentLinkOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentLinkOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentLinkOptions with fn to_json(self) {
@@ -15413,14 +17133,14 @@ pub impl @json.FromJson for DocumentLinkOptions with fn from_json(json) {
       )
     _ => None
   }
-  DocumentLinkOptions::{ work_done_progress, resolve_provider }
+  DocumentLinkOptions::{ work_done_progress, resolve_provider, }
 }
 
 ///|
 /// Value-object describing what options formatting should use.
 pub struct FormattingOptions {
   /// Size of a tab in spaces.
-  tab_size : Int
+  tab_size : Int32
   /// Prefer spaces over tabs.
   insert_spaces : Bool
   /// Trim trailing whitespace on a line.
@@ -15430,6 +17150,12 @@ pub struct FormattingOptions {
   /// Trim all newlines after the final newline at the end of the file.
   trim_final_newlines : Bool?
 }
+
+///|
+pub extend FormattingOptions with @json.ToJson::{to_json}
+
+///|
+pub extend FormattingOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FormattingOptions with fn to_json(self) {
@@ -15522,6 +17248,12 @@ pub struct DocumentFormattingOptions {
 }
 
 ///|
+pub extend DocumentFormattingOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentFormattingOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DocumentFormattingOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -15559,6 +17291,12 @@ pub struct DocumentRangeFormattingOptions {
   /// Whether the server supports formatting multiple ranges at once.
   ranges_support : Bool?
 }
+
+///|
+pub extend DocumentRangeFormattingOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentRangeFormattingOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentRangeFormattingOptions with fn to_json(self) {
@@ -15605,7 +17343,7 @@ pub impl @json.FromJson for DocumentRangeFormattingOptions with fn from_json(
       )
     _ => None
   }
-  DocumentRangeFormattingOptions::{ work_done_progress, ranges_support }
+  DocumentRangeFormattingOptions::{ work_done_progress, ranges_support, }
 }
 
 ///|
@@ -15616,6 +17354,12 @@ pub struct DocumentOnTypeFormattingOptions {
   /// More trigger characters.
   more_trigger_character : Array[String]?
 }
+
+///|
+pub extend DocumentOnTypeFormattingOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentOnTypeFormattingOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentOnTypeFormattingOptions with fn to_json(self) {
@@ -15688,6 +17432,12 @@ pub struct RenameOptions {
 }
 
 ///|
+pub extend RenameOptions with @json.ToJson::{to_json}
+
+///|
+pub extend RenameOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for RenameOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.work_done_progress {
@@ -15727,7 +17477,7 @@ pub impl @json.FromJson for RenameOptions with fn from_json(json) {
       )
     _ => None
   }
-  RenameOptions::{ work_done_progress, prepare_provider }
+  RenameOptions::{ work_done_progress, prepare_provider, }
 }
 
 ///|
@@ -15736,6 +17486,12 @@ pub struct PrepareRenamePlaceholder {
   range : Range
   placeholder : String
 }
+
+///|
+pub extend PrepareRenamePlaceholder with @json.ToJson::{to_json}
+
+///|
+pub extend PrepareRenamePlaceholder with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for PrepareRenamePlaceholder with fn to_json(self) {
@@ -15763,7 +17519,7 @@ pub impl @json.FromJson for PrepareRenamePlaceholder with fn from_json(json) {
       }
     None => raise @json.JsonError("missing placeholder")
   }
-  PrepareRenamePlaceholder::{ range, placeholder }
+  PrepareRenamePlaceholder::{ range, placeholder, }
 }
 
 ///|
@@ -15771,6 +17527,12 @@ pub impl @json.FromJson for PrepareRenamePlaceholder with fn from_json(json) {
 pub struct PrepareRenameDefaultBehavior {
   default_behavior : Bool
 }
+
+///|
+pub extend PrepareRenameDefaultBehavior with @json.ToJson::{to_json}
+
+///|
+pub extend PrepareRenameDefaultBehavior with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for PrepareRenameDefaultBehavior with fn to_json(self) {
@@ -15806,6 +17568,12 @@ pub struct ExecuteCommandOptions {
   /// The commands to be executed on the server
   commands : Array[String]
 }
+
+///|
+pub extend ExecuteCommandOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ExecuteCommandOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ExecuteCommandOptions with fn to_json(self) {
@@ -15853,7 +17621,7 @@ pub impl @json.FromJson for ExecuteCommandOptions with fn from_json(json) {
       }
     None => raise @json.JsonError("missing commands")
   }
-  ExecuteCommandOptions::{ work_done_progress, commands }
+  ExecuteCommandOptions::{ work_done_progress, commands, }
 }
 
 ///|
@@ -15862,6 +17630,12 @@ pub struct WorkspaceEditMetadata {
   /// Signal to the editor that this edit is a refactoring.
   is_refactoring : Bool?
 }
+
+///|
+pub extend WorkspaceEditMetadata with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceEditMetadata with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceEditMetadata with fn to_json(self) {
@@ -15900,6 +17674,12 @@ pub struct SemanticTokensLegend {
   /// The token modifiers a server uses.
   token_modifiers : Array[String]
 }
+
+///|
+pub extend SemanticTokensLegend with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensLegend with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensLegend with fn to_json(self) {
@@ -15953,7 +17733,7 @@ pub impl @json.FromJson for SemanticTokensLegend with fn from_json(json) {
       }
     None => raise @json.JsonError("missing tokenModifiers")
   }
-  SemanticTokensLegend::{ token_types, token_modifiers }
+  SemanticTokensLegend::{ token_types, token_modifiers, }
 }
 
 ///|
@@ -15962,6 +17742,12 @@ pub struct SemanticTokensFullDelta {
   /// The server supports deltas for full documents.
   delta : Bool?
 }
+
+///|
+pub extend SemanticTokensFullDelta with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensFullDelta with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensFullDelta with fn to_json(self) {
@@ -16004,6 +17790,14 @@ pub struct OptionalVersionedTextDocumentIdentifier {
 }
 
 ///|
+pub extend OptionalVersionedTextDocumentIdentifier with @json.ToJson::{to_json}
+
+///|
+pub extend OptionalVersionedTextDocumentIdentifier with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for OptionalVersionedTextDocumentIdentifier with fn to_json(
   self,
 ) {
@@ -16036,7 +17830,7 @@ pub impl @json.FromJson for OptionalVersionedTextDocumentIdentifier with fn from
     Some(v) => v
     None => raise @json.JsonError("missing version")
   }
-  OptionalVersionedTextDocumentIdentifier::{ uri, version }
+  OptionalVersionedTextDocumentIdentifier::{ uri, version, }
 }
 
 ///| A special text edit with an additional change annotation.
@@ -16051,6 +17845,12 @@ pub struct AnnotatedTextEdit {
   /// The actual identifier of the change annotation
   annotation_id : ChangeAnnotationIdentifier
 }
+
+///|
+pub extend AnnotatedTextEdit with @json.ToJson::{to_json}
+
+///|
+pub extend AnnotatedTextEdit with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for AnnotatedTextEdit with fn to_json(self) {
@@ -16087,7 +17887,7 @@ pub impl @json.FromJson for AnnotatedTextEdit with fn from_json(json) {
       }
     None => raise @json.JsonError("missing annotationId")
   }
-  AnnotatedTextEdit::{ range, new_text, annotation_id }
+  AnnotatedTextEdit::{ range, new_text, annotation_id, }
 }
 
 ///|
@@ -16100,6 +17900,12 @@ pub struct SnippetTextEdit {
   /// The actual identifier of the snippet edit.
   annotation_id : ChangeAnnotationIdentifier?
 }
+
+///|
+pub extend SnippetTextEdit with @json.ToJson::{to_json}
+
+///|
+pub extend SnippetTextEdit with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SnippetTextEdit with fn to_json(self) {
@@ -16138,7 +17944,7 @@ pub impl @json.FromJson for SnippetTextEdit with fn from_json(json) {
       )
     _ => None
   }
-  SnippetTextEdit::{ range, snippet, annotation_id }
+  SnippetTextEdit::{ range, snippet, annotation_id, }
 }
 
 ///|
@@ -16149,6 +17955,12 @@ pub struct ResourceOperation {
   /// An optional annotation identifier describing the operation.
   annotation_id : ChangeAnnotationIdentifier?
 }
+
+///|
+pub extend ResourceOperation with @json.ToJson::{to_json}
+
+///|
+pub extend ResourceOperation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ResourceOperation with fn to_json(self) {
@@ -16186,7 +17998,7 @@ pub impl @json.FromJson for ResourceOperation with fn from_json(json) {
       )
     _ => None
   }
-  ResourceOperation::{ kind, annotation_id }
+  ResourceOperation::{ kind, annotation_id, }
 }
 
 ///|
@@ -16197,6 +18009,12 @@ pub struct CreateFileOptions {
   /// Ignore if exists.
   ignore_if_exists : Bool?
 }
+
+///|
+pub extend CreateFileOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CreateFileOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CreateFileOptions with fn to_json(self) {
@@ -16238,7 +18056,7 @@ pub impl @json.FromJson for CreateFileOptions with fn from_json(json) {
       )
     _ => None
   }
-  CreateFileOptions::{ overwrite, ignore_if_exists }
+  CreateFileOptions::{ overwrite, ignore_if_exists, }
 }
 
 ///|
@@ -16249,6 +18067,12 @@ pub struct RenameFileOptions {
   /// Ignores if target exists.
   ignore_if_exists : Bool?
 }
+
+///|
+pub extend RenameFileOptions with @json.ToJson::{to_json}
+
+///|
+pub extend RenameFileOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for RenameFileOptions with fn to_json(self) {
@@ -16290,7 +18114,7 @@ pub impl @json.FromJson for RenameFileOptions with fn from_json(json) {
       )
     _ => None
   }
-  RenameFileOptions::{ overwrite, ignore_if_exists }
+  RenameFileOptions::{ overwrite, ignore_if_exists, }
 }
 
 ///|
@@ -16301,6 +18125,12 @@ pub struct DeleteFileOptions {
   /// Ignore the operation if the file doesn't exist.
   ignore_if_not_exists : Bool?
 }
+
+///|
+pub extend DeleteFileOptions with @json.ToJson::{to_json}
+
+///|
+pub extend DeleteFileOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DeleteFileOptions with fn to_json(self) {
@@ -16342,7 +18172,7 @@ pub impl @json.FromJson for DeleteFileOptions with fn from_json(json) {
       )
     _ => None
   }
-  DeleteFileOptions::{ recursive, ignore_if_not_exists }
+  DeleteFileOptions::{ recursive, ignore_if_not_exists, }
 }
 
 ///|
@@ -16355,6 +18185,12 @@ pub struct FileOperationPattern {
   /// Additional options used during matching.
   options : FileOperationPatternOptions?
 }
+
+///|
+pub extend FileOperationPattern with @json.ToJson::{to_json}
+
+///|
+pub extend FileOperationPattern with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileOperationPattern with fn to_json(self) {
@@ -16393,7 +18229,7 @@ pub impl @json.FromJson for FileOperationPattern with fn from_json(json) {
     Some(v) if !v.is_null() => Some(FileOperationPatternOptions::from_json(v))
     _ => None
   }
-  FileOperationPattern::{ glob, matches, options }
+  FileOperationPattern::{ glob, matches, options, }
 }
 
 ///| A full document diagnostic report for a workspace diagnostic result.
@@ -16411,6 +18247,14 @@ pub struct WorkspaceFullDocumentDiagnosticReport {
   uri : String
   /// The version number for which the diagnostics are reported.
   version : @json.JsonValue
+}
+
+///|
+pub extend WorkspaceFullDocumentDiagnosticReport with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceFullDocumentDiagnosticReport with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -16507,6 +18351,16 @@ pub struct WorkspaceUnchangedDocumentDiagnosticReport {
 }
 
 ///|
+pub extend WorkspaceUnchangedDocumentDiagnosticReport with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend WorkspaceUnchangedDocumentDiagnosticReport with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for WorkspaceUnchangedDocumentDiagnosticReport with fn to_json(
   self,
 ) {
@@ -16557,7 +18411,7 @@ pub impl @json.FromJson for WorkspaceUnchangedDocumentDiagnosticReport with fn f
     Some(v) => v
     None => raise @json.JsonError("missing version")
   }
-  WorkspaceUnchangedDocumentDiagnosticReport::{ kind, result_id, uri, version }
+  WorkspaceUnchangedDocumentDiagnosticReport::{ kind, result_id, uri, version, }
 }
 
 ///|
@@ -16572,6 +18426,12 @@ pub struct NotebookCell {
   /// Additional execution summary information
   execution_summary : ExecutionSummary?
 }
+
+///|
+pub extend NotebookCell with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookCell with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookCell with fn to_json(self) {
@@ -16616,7 +18476,7 @@ pub impl @json.FromJson for NotebookCell with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ExecutionSummary::from_json(v))
     _ => None
   }
-  NotebookCell::{ kind, document, metadata, execution_summary }
+  NotebookCell::{ kind, document, metadata, execution_summary, }
 }
 
 ///|
@@ -16627,6 +18487,12 @@ pub struct NotebookDocumentFilterWithNotebook {
   /// The cells of the matching notebook to be synced.
   cells : Array[NotebookCellLanguage]?
 }
+
+///|
+pub extend NotebookDocumentFilterWithNotebook with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentFilterWithNotebook with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentFilterWithNotebook with fn to_json(
@@ -16668,7 +18534,7 @@ pub impl @json.FromJson for NotebookDocumentFilterWithNotebook with fn from_json
       )
     _ => None
   }
-  NotebookDocumentFilterWithNotebook::{ notebook, cells }
+  NotebookDocumentFilterWithNotebook::{ notebook, cells, }
 }
 
 ///|
@@ -16679,6 +18545,12 @@ pub struct NotebookDocumentFilterWithCells {
   /// The cells of the matching notebook to be synced.
   cells : Array[NotebookCellLanguage]
 }
+
+///|
+pub extend NotebookDocumentFilterWithCells with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentFilterWithCells with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentFilterWithCells with fn to_json(self) {
@@ -16715,7 +18587,7 @@ pub impl @json.FromJson for NotebookDocumentFilterWithCells with fn from_json(
       }
     None => raise @json.JsonError("missing cells")
   }
-  NotebookDocumentFilterWithCells::{ notebook, cells }
+  NotebookDocumentFilterWithCells::{ notebook, cells, }
 }
 
 ///|
@@ -16728,6 +18600,12 @@ pub struct NotebookDocumentCellChanges {
   /// Changes to the text content of notebook cells.
   text_content : Array[NotebookDocumentCellContentChanges]?
 }
+
+///|
+pub extend NotebookDocumentCellChanges with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentCellChanges with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentCellChanges with fn to_json(self) {
@@ -16790,7 +18668,7 @@ pub impl @json.FromJson for NotebookDocumentCellChanges with fn from_json(json) 
       )
     _ => None
   }
-  NotebookDocumentCellChanges::{ structure, data, text_content }
+  NotebookDocumentCellChanges::{ structure, data, text_content, }
 }
 
 ///|
@@ -16801,6 +18679,12 @@ pub struct SelectedCompletionInfo {
   /// The text the range will be replaced with if this completion is accepted.
   text : String
 }
+
+///|
+pub extend SelectedCompletionInfo with @json.ToJson::{to_json}
+
+///|
+pub extend SelectedCompletionInfo with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SelectedCompletionInfo with fn to_json(self) {
@@ -16828,7 +18712,7 @@ pub impl @json.FromJson for SelectedCompletionInfo with fn from_json(json) {
       }
     None => raise @json.JsonError("missing text")
   }
-  SelectedCompletionInfo::{ range, text }
+  SelectedCompletionInfo::{ range, text, }
 }
 
 ///|
@@ -16839,6 +18723,12 @@ pub struct ClientInfo {
   /// The client's version as defined by the client.
   version : String?
 }
+
+///|
+pub extend ClientInfo with @json.ToJson::{to_json}
+
+///|
+pub extend ClientInfo with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientInfo with fn to_json(self) {
@@ -16875,7 +18765,7 @@ pub impl @json.FromJson for ClientInfo with fn from_json(json) {
       )
     _ => None
   }
-  ClientInfo::{ name, version }
+  ClientInfo::{ name, version, }
 }
 
 ///|
@@ -16894,6 +18784,12 @@ pub struct ClientCapabilities {
   /// Experimental client capabilities.
   experimental : LSPAny?
 }
+
+///|
+pub extend ClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientCapabilities with fn to_json(self) {
@@ -16984,6 +18880,12 @@ pub struct TextDocumentSyncOptions {
 }
 
 ///|
+pub extend TextDocumentSyncOptions with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentSyncOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TextDocumentSyncOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.open_close {
@@ -17071,6 +18973,12 @@ pub struct WorkspaceOptions {
 }
 
 ///|
+pub extend WorkspaceOptions with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkspaceOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.workspace_folders {
@@ -17119,10 +19027,16 @@ pub struct TextDocumentContentChangePartial {
   /// The range of the document that changed.
   range : Range
   /// The optional length of the range that got replaced.
-  range_length : Int?
+  range_length : Int32?
   /// The new text for the provided range.
   text : String
 }
+
+///|
+pub extend TextDocumentContentChangePartial with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentChangePartial with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentContentChangePartial with fn to_json(self) {
@@ -17151,7 +19065,7 @@ pub impl @json.FromJson for TextDocumentContentChangePartial with fn from_json(
     Some(v) => Range::from_json(v)
     None => raise @json.JsonError("missing range")
   }
-  let range_length : Int? = match obj.get("rangeLength") {
+  let range_length : Int32? = match obj.get("rangeLength") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -17169,7 +19083,7 @@ pub impl @json.FromJson for TextDocumentContentChangePartial with fn from_json(
       }
     None => raise @json.JsonError("missing text")
   }
-  TextDocumentContentChangePartial::{ range, range_length, text }
+  TextDocumentContentChangePartial::{ range, range_length, text, }
 }
 
 ///|
@@ -17177,6 +19091,14 @@ pub impl @json.FromJson for TextDocumentContentChangePartial with fn from_json(
 pub struct TextDocumentContentChangeWholeDocument {
   /// The new text of the whole document.
   text : String
+}
+
+///|
+pub extend TextDocumentContentChangeWholeDocument with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentChangeWholeDocument with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -17218,6 +19140,12 @@ pub struct CodeDescription {
 }
 
 ///|
+pub extend CodeDescription with @json.ToJson::{to_json}
+
+///|
+pub extend CodeDescription with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeDescription with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("href", @json.JsonValue::String(self.href))
@@ -17249,6 +19177,12 @@ pub struct EditRangeWithInsertReplace {
 }
 
 ///|
+pub extend EditRangeWithInsertReplace with @json.ToJson::{to_json}
+
+///|
+pub extend EditRangeWithInsertReplace with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for EditRangeWithInsertReplace with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("insert", self.insert.to_json())
@@ -17270,7 +19204,7 @@ pub impl @json.FromJson for EditRangeWithInsertReplace with fn from_json(json) {
     Some(v) => Range::from_json(v)
     None => raise @json.JsonError("missing replace")
   }
-  EditRangeWithInsertReplace::{ insert, replace }
+  EditRangeWithInsertReplace::{ insert, replace, }
 }
 
 ///|
@@ -17279,6 +19213,12 @@ pub struct ServerCompletionItemOptions {
   /// The server has support for completion item label
   label_details_support : Bool?
 }
+
+///|
+pub extend ServerCompletionItemOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ServerCompletionItemOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ServerCompletionItemOptions with fn to_json(self) {
@@ -17318,6 +19258,12 @@ pub struct MarkedStringWithLanguage {
 }
 
 ///|
+pub extend MarkedStringWithLanguage with @json.ToJson::{to_json}
+
+///|
+pub extend MarkedStringWithLanguage with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for MarkedStringWithLanguage with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("language", @json.JsonValue::String(self.language))
@@ -17347,7 +19293,7 @@ pub impl @json.FromJson for MarkedStringWithLanguage with fn from_json(json) {
       }
     None => raise @json.JsonError("missing value")
   }
-  MarkedStringWithLanguage::{ language, value }
+  MarkedStringWithLanguage::{ language, value, }
 }
 
 ///|
@@ -17358,6 +19304,12 @@ pub struct ParameterInformation {
   /// The human-readable doc-comment of this parameter. Will be shown
   documentation : @json.JsonValue?
 }
+
+///|
+pub extend ParameterInformation with @json.ToJson::{to_json}
+
+///|
+pub extend ParameterInformation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ParameterInformation with fn to_json(self) {
@@ -17381,7 +19333,7 @@ pub impl @json.FromJson for ParameterInformation with fn from_json(json) {
     None => raise @json.JsonError("missing label")
   }
   let documentation : @json.JsonValue? = obj.get("documentation")
-  ParameterInformation::{ label, documentation }
+  ParameterInformation::{ label, documentation, }
 }
 
 ///|
@@ -17392,6 +19344,12 @@ pub struct CodeActionKindDocumentation {
   /// Command that is ued to display the documentation to the user.
   command : Command
 }
+
+///|
+pub extend CodeActionKindDocumentation with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionKindDocumentation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeActionKindDocumentation with fn to_json(self) {
@@ -17416,7 +19374,7 @@ pub impl @json.FromJson for CodeActionKindDocumentation with fn from_json(json) 
     Some(v) => Command::from_json(v)
     None => raise @json.JsonError("missing command")
   }
-  CodeActionKindDocumentation::{ kind, command }
+  CodeActionKindDocumentation::{ kind, command, }
 }
 
 ///|
@@ -17427,6 +19385,12 @@ pub struct NotebookCellTextDocumentFilter {
   /// A language id like `python`.
   language : String?
 }
+
+///|
+pub extend NotebookCellTextDocumentFilter with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookCellTextDocumentFilter with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookCellTextDocumentFilter with fn to_json(self) {
@@ -17464,7 +19428,7 @@ pub impl @json.FromJson for NotebookCellTextDocumentFilter with fn from_json(
       )
     _ => None
   }
-  NotebookCellTextDocumentFilter::{ notebook, language }
+  NotebookCellTextDocumentFilter::{ notebook, language, }
 }
 
 ///|
@@ -17473,6 +19437,12 @@ pub struct FileOperationPatternOptions {
   /// The pattern should be matched ignoring casing.
   ignore_case : Bool?
 }
+
+///|
+pub extend FileOperationPatternOptions with @json.ToJson::{to_json}
+
+///|
+pub extend FileOperationPatternOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileOperationPatternOptions with fn to_json(self) {
@@ -17507,10 +19477,16 @@ pub impl @json.FromJson for FileOperationPatternOptions with fn from_json(json) 
 ///|
 pub struct ExecutionSummary {
   /// A strict monotonically increasing value
-  execution_order : Int
+  execution_order : Int32
   /// Whether the execution was successful or
   success : Bool?
 }
+
+///|
+pub extend ExecutionSummary with @json.ToJson::{to_json}
+
+///|
+pub extend ExecutionSummary with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ExecutionSummary with fn to_json(self) {
@@ -17550,7 +19526,7 @@ pub impl @json.FromJson for ExecutionSummary with fn from_json(json) {
       )
     _ => None
   }
-  ExecutionSummary::{ execution_order, success }
+  ExecutionSummary::{ execution_order, success, }
 }
 
 ///|
@@ -17558,6 +19534,12 @@ pub impl @json.FromJson for ExecutionSummary with fn from_json(json) {
 pub struct NotebookCellLanguage {
   language : String
 }
+
+///|
+pub extend NotebookCellLanguage with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookCellLanguage with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookCellLanguage with fn to_json(self) {
@@ -17593,6 +19575,12 @@ pub struct NotebookDocumentCellChangeStructure {
   /// Additional closed cell text documents.
   did_close : Array[TextDocumentIdentifier]?
 }
+
+///|
+pub extend NotebookDocumentCellChangeStructure with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentCellChangeStructure with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentCellChangeStructure with fn to_json(
@@ -17650,7 +19638,7 @@ pub impl @json.FromJson for NotebookDocumentCellChangeStructure with fn from_jso
       )
     _ => None
   }
-  NotebookDocumentCellChangeStructure::{ array, did_open, did_close }
+  NotebookDocumentCellChangeStructure::{ array, did_open, did_close, }
 }
 
 ///|
@@ -17659,6 +19647,12 @@ pub struct NotebookDocumentCellContentChanges {
   document : VersionedTextDocumentIdentifier
   changes : Array[TextDocumentContentChangeEvent]
 }
+
+///|
+pub extend NotebookDocumentCellContentChanges with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentCellContentChanges with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentCellContentChanges with fn to_json(
@@ -17697,7 +19691,7 @@ pub impl @json.FromJson for NotebookDocumentCellContentChanges with fn from_json
       }
     None => raise @json.JsonError("missing changes")
   }
-  NotebookDocumentCellContentChanges::{ document, changes }
+  NotebookDocumentCellContentChanges::{ document, changes, }
 }
 
 ///|
@@ -17736,6 +19730,12 @@ pub struct WorkspaceClientCapabilities {
   /// Capabilities specific to the `workspace/textDocumentContent` request.
   text_document_content : TextDocumentContentClientCapabilities?
 }
+
+///|
+pub extend WorkspaceClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceClientCapabilities with fn to_json(self) {
@@ -18009,6 +20009,12 @@ pub struct TextDocumentClientCapabilities {
   /// Client capabilities specific to inline completions.
   inline_completion : InlineCompletionClientCapabilities?
 }
+
+///|
+pub extend TextDocumentClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentClientCapabilities with fn to_json(self) {
@@ -18370,6 +20376,12 @@ pub struct NotebookDocumentClientCapabilities {
 }
 
 ///|
+pub extend NotebookDocumentClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for NotebookDocumentClientCapabilities with fn to_json(
   self,
 ) {
@@ -18405,6 +20417,12 @@ pub struct WindowClientCapabilities {
   /// Capabilities specific to the showDocument request.
   show_document : ShowDocumentClientCapabilities?
 }
+
+///|
+pub extend WindowClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend WindowClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WindowClientCapabilities with fn to_json(self) {
@@ -18452,7 +20470,7 @@ pub impl @json.FromJson for WindowClientCapabilities with fn from_json(json) {
       Some(ShowDocumentClientCapabilities::from_json(v))
     _ => None
   }
-  WindowClientCapabilities::{ work_done_progress, show_message, show_document }
+  WindowClientCapabilities::{ work_done_progress, show_message, show_document, }
 }
 
 ///|
@@ -18467,6 +20485,12 @@ pub struct GeneralClientCapabilities {
   /// The position encodings supported by the client. Client and server
   position_encodings : Array[PositionEncodingKind]?
 }
+
+///|
+pub extend GeneralClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend GeneralClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for GeneralClientCapabilities with fn to_json(self) {
@@ -18544,6 +20568,12 @@ pub struct WorkspaceFoldersServerCapabilities {
 }
 
 ///|
+pub extend WorkspaceFoldersServerCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceFoldersServerCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for WorkspaceFoldersServerCapabilities with fn to_json(
   self,
 ) {
@@ -18581,7 +20611,7 @@ pub impl @json.FromJson for WorkspaceFoldersServerCapabilities with fn from_json
     _ => None
   }
   let change_notifications : @json.JsonValue? = obj.get("changeNotifications")
-  WorkspaceFoldersServerCapabilities::{ supported, change_notifications }
+  WorkspaceFoldersServerCapabilities::{ supported, change_notifications, }
 }
 
 ///|
@@ -18600,6 +20630,12 @@ pub struct FileOperationOptions {
   /// The server is interested in receiving willDeleteFiles file requests.
   will_delete : FileOperationRegistrationOptions?
 }
+
+///|
+pub extend FileOperationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend FileOperationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileOperationOptions with fn to_json(self) {
@@ -18693,6 +20729,12 @@ pub struct RelativePattern {
 }
 
 ///|
+pub extend RelativePattern with @json.ToJson::{to_json}
+
+///|
+pub extend RelativePattern with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for RelativePattern with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("baseUri", self.base_uri)
@@ -18718,7 +20760,7 @@ pub impl @json.FromJson for RelativePattern with fn from_json(json) {
       }
     None => raise @json.JsonError("missing pattern")
   }
-  RelativePattern::{ base_uri, pattern }
+  RelativePattern::{ base_uri, pattern, }
 }
 
 ///|
@@ -18731,6 +20773,12 @@ pub struct TextDocumentFilterLanguage {
   /// A glob pattern, like **​/*.{ts,js}. See TextDocumentFilter for examples.
   pattern : GlobPattern?
 }
+
+///|
+pub extend TextDocumentFilterLanguage with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentFilterLanguage with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentFilterLanguage with fn to_json(self) {
@@ -18775,7 +20823,7 @@ pub impl @json.FromJson for TextDocumentFilterLanguage with fn from_json(json) {
     Some(v) if !v.is_null() => Some(GlobPattern::from_json(v))
     _ => None
   }
-  TextDocumentFilterLanguage::{ language, scheme, pattern }
+  TextDocumentFilterLanguage::{ language, scheme, pattern, }
 }
 
 ///|
@@ -18788,6 +20836,12 @@ pub struct TextDocumentFilterScheme {
   /// A glob pattern, like **​/*.{ts,js}. See TextDocumentFilter for examples.
   pattern : GlobPattern?
 }
+
+///|
+pub extend TextDocumentFilterScheme with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentFilterScheme with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentFilterScheme with fn to_json(self) {
@@ -18832,7 +20886,7 @@ pub impl @json.FromJson for TextDocumentFilterScheme with fn from_json(json) {
     Some(v) if !v.is_null() => Some(GlobPattern::from_json(v))
     _ => None
   }
-  TextDocumentFilterScheme::{ language, scheme, pattern }
+  TextDocumentFilterScheme::{ language, scheme, pattern, }
 }
 
 ///|
@@ -18845,6 +20899,12 @@ pub struct TextDocumentFilterPattern {
   /// A glob pattern, like **​/*.{ts,js}. See TextDocumentFilter for examples.
   pattern : GlobPattern
 }
+
+///|
+pub extend TextDocumentFilterPattern with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentFilterPattern with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentFilterPattern with fn to_json(self) {
@@ -18891,7 +20951,7 @@ pub impl @json.FromJson for TextDocumentFilterPattern with fn from_json(json) {
     Some(v) => GlobPattern::from_json(v)
     None => raise @json.JsonError("missing pattern")
   }
-  TextDocumentFilterPattern::{ language, scheme, pattern }
+  TextDocumentFilterPattern::{ language, scheme, pattern, }
 }
 
 ///|
@@ -18904,6 +20964,12 @@ pub struct NotebookDocumentFilterNotebookType {
   /// A glob pattern.
   pattern : GlobPattern?
 }
+
+///|
+pub extend NotebookDocumentFilterNotebookType with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentFilterNotebookType with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentFilterNotebookType with fn to_json(
@@ -18955,7 +21021,7 @@ pub impl @json.FromJson for NotebookDocumentFilterNotebookType with fn from_json
     Some(v) if !v.is_null() => Some(GlobPattern::from_json(v))
     _ => None
   }
-  NotebookDocumentFilterNotebookType::{ notebook_type, scheme, pattern }
+  NotebookDocumentFilterNotebookType::{ notebook_type, scheme, pattern, }
 }
 
 ///|
@@ -18968,6 +21034,12 @@ pub struct NotebookDocumentFilterScheme {
   /// A glob pattern.
   pattern : GlobPattern?
 }
+
+///|
+pub extend NotebookDocumentFilterScheme with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentFilterScheme with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentFilterScheme with fn to_json(self) {
@@ -19013,7 +21085,7 @@ pub impl @json.FromJson for NotebookDocumentFilterScheme with fn from_json(json)
     Some(v) if !v.is_null() => Some(GlobPattern::from_json(v))
     _ => None
   }
-  NotebookDocumentFilterScheme::{ notebook_type, scheme, pattern }
+  NotebookDocumentFilterScheme::{ notebook_type, scheme, pattern, }
 }
 
 ///|
@@ -19026,6 +21098,12 @@ pub struct NotebookDocumentFilterPattern {
   /// A glob pattern.
   pattern : GlobPattern
 }
+
+///|
+pub extend NotebookDocumentFilterPattern with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentFilterPattern with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookDocumentFilterPattern with fn to_json(self) {
@@ -19075,19 +21153,25 @@ pub impl @json.FromJson for NotebookDocumentFilterPattern with fn from_json(
     Some(v) => GlobPattern::from_json(v)
     None => raise @json.JsonError("missing pattern")
   }
-  NotebookDocumentFilterPattern::{ notebook_type, scheme, pattern }
+  NotebookDocumentFilterPattern::{ notebook_type, scheme, pattern, }
 }
 
 ///|
 /// A change describing how to move a `NotebookCell`
 pub struct NotebookCellArrayChange {
   /// The start oftest of the cell that changed.
-  start : Int
+  start : Int32
   /// The deleted cells
-  delete_count : Int
+  delete_count : Int32
   /// The new cells, if any
   cells : Array[NotebookCell]?
 }
+
+///|
+pub extend NotebookCellArrayChange with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookCellArrayChange with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for NotebookCellArrayChange with fn to_json(self) {
@@ -19135,7 +21219,7 @@ pub impl @json.FromJson for NotebookCellArrayChange with fn from_json(json) {
       )
     _ => None
   }
-  NotebookCellArrayChange::{ start, delete_count, cells }
+  NotebookCellArrayChange::{ start, delete_count, cells, }
 }
 
 ///|
@@ -19155,6 +21239,12 @@ pub struct WorkspaceEditClientCapabilities {
   /// Whether the client supports snippets as text edits.
   snippet_edit_support : Bool?
 }
+
+///|
+pub extend WorkspaceEditClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceEditClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceEditClientCapabilities with fn to_json(self) {
@@ -19286,6 +21376,14 @@ pub struct DidChangeConfigurationClientCapabilities {
 }
 
 ///|
+pub extend DidChangeConfigurationClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeConfigurationClientCapabilities with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for DidChangeConfigurationClientCapabilities with fn to_json(
   self,
 ) {
@@ -19327,6 +21425,14 @@ pub struct DidChangeWatchedFilesClientCapabilities {
   dynamic_registration : Bool?
   /// Whether the client has support for {@link  RelativePattern relative pattern}
   relative_pattern_support : Bool?
+}
+
+///|
+pub extend DidChangeWatchedFilesClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DidChangeWatchedFilesClientCapabilities with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -19395,6 +21501,12 @@ pub struct WorkspaceSymbolClientCapabilities {
   /// The client support partial workspace symbols. The client will send the
   resolve_support : ClientSymbolResolveOptions?
 }
+
+///|
+pub extend WorkspaceSymbolClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend WorkspaceSymbolClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for WorkspaceSymbolClientCapabilities with fn to_json(
@@ -19470,6 +21582,12 @@ pub struct ExecuteCommandClientCapabilities {
 }
 
 ///|
+pub extend ExecuteCommandClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend ExecuteCommandClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ExecuteCommandClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -19508,6 +21626,16 @@ pub impl @json.FromJson for ExecuteCommandClientCapabilities with fn from_json(
 pub struct SemanticTokensWorkspaceClientCapabilities {
   /// Whether the client implementation supports a refresh request sent from
   refresh_support : Bool?
+}
+
+///|
+pub extend SemanticTokensWorkspaceClientCapabilities with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend SemanticTokensWorkspaceClientCapabilities with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -19552,6 +21680,12 @@ pub struct CodeLensWorkspaceClientCapabilities {
   /// Whether the client implementation supports a refresh request sent from the
   refresh_support : Bool?
 }
+
+///|
+pub extend CodeLensWorkspaceClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend CodeLensWorkspaceClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeLensWorkspaceClientCapabilities with fn to_json(
@@ -19607,6 +21741,12 @@ pub struct FileOperationClientCapabilities {
   /// The client has support for sending willDeleteFiles requests.
   will_delete : Bool?
 }
+
+///|
+pub extend FileOperationClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend FileOperationClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FileOperationClientCapabilities with fn to_json(self) {
@@ -19742,6 +21882,14 @@ pub struct InlineValueWorkspaceClientCapabilities {
 }
 
 ///|
+pub extend InlineValueWorkspaceClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueWorkspaceClientCapabilities with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for InlineValueWorkspaceClientCapabilities with fn to_json(
   self,
 ) {
@@ -19785,6 +21933,12 @@ pub struct InlayHintWorkspaceClientCapabilities {
 }
 
 ///|
+pub extend InlayHintWorkspaceClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHintWorkspaceClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlayHintWorkspaceClientCapabilities with fn to_json(
   self,
 ) {
@@ -19825,6 +21979,14 @@ pub impl @json.FromJson for InlayHintWorkspaceClientCapabilities with fn from_js
 pub struct DiagnosticWorkspaceClientCapabilities {
   /// Whether the client implementation supports a refresh request sent from
   refresh_support : Bool?
+}
+
+///|
+pub extend DiagnosticWorkspaceClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticWorkspaceClientCapabilities with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -19871,6 +22033,14 @@ pub struct FoldingRangeWorkspaceClientCapabilities {
 }
 
 ///|
+pub extend FoldingRangeWorkspaceClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend FoldingRangeWorkspaceClientCapabilities with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for FoldingRangeWorkspaceClientCapabilities with fn to_json(
   self,
 ) {
@@ -19911,6 +22081,14 @@ pub impl @json.FromJson for FoldingRangeWorkspaceClientCapabilities with fn from
 pub struct TextDocumentContentClientCapabilities {
   /// Text document content provider supports dynamic registration.
   dynamic_registration : Bool?
+}
+
+///|
+pub extend TextDocumentContentClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentContentClientCapabilities with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -19960,6 +22138,12 @@ pub struct TextDocumentSyncClientCapabilities {
   /// The client supports did save notifications.
   did_save : Bool?
 }
+
+///|
+pub extend TextDocumentSyncClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentSyncClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TextDocumentSyncClientCapabilities with fn to_json(
@@ -20051,6 +22235,12 @@ pub struct TextDocumentFilterClientCapabilities {
 }
 
 ///|
+pub extend TextDocumentFilterClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend TextDocumentFilterClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for TextDocumentFilterClientCapabilities with fn to_json(
   self,
 ) {
@@ -20102,6 +22292,12 @@ pub struct CompletionClientCapabilities {
   /// The client supports the following `CompletionList` specific
   completion_list : CompletionListCapabilities?
 }
+
+///|
+pub extend CompletionClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionClientCapabilities with fn to_json(self) {
@@ -20199,6 +22395,12 @@ pub struct HoverClientCapabilities {
 }
 
 ///|
+pub extend HoverClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend HoverClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for HoverClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -20243,7 +22445,7 @@ pub impl @json.FromJson for HoverClientCapabilities with fn from_json(json) {
       )
     _ => None
   }
-  HoverClientCapabilities::{ dynamic_registration, content_format }
+  HoverClientCapabilities::{ dynamic_registration, content_format, }
 }
 
 ///|
@@ -20256,6 +22458,12 @@ pub struct SignatureHelpClientCapabilities {
   /// The client supports to send additional context information for a
   context_support : Bool?
 }
+
+///|
+pub extend SignatureHelpClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend SignatureHelpClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SignatureHelpClientCapabilities with fn to_json(self) {
@@ -20329,6 +22537,12 @@ pub struct DeclarationClientCapabilities {
 }
 
 ///|
+pub extend DeclarationClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DeclarationClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for DeclarationClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -20371,7 +22585,7 @@ pub impl @json.FromJson for DeclarationClientCapabilities with fn from_json(
       )
     _ => None
   }
-  DeclarationClientCapabilities::{ dynamic_registration, link_support }
+  DeclarationClientCapabilities::{ dynamic_registration, link_support, }
 }
 
 ///|
@@ -20382,6 +22596,12 @@ pub struct DefinitionClientCapabilities {
   /// The client supports additional metadata in the form of definition links.
   link_support : Bool?
 }
+
+///|
+pub extend DefinitionClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DefinitionClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DefinitionClientCapabilities with fn to_json(self) {
@@ -20424,7 +22644,7 @@ pub impl @json.FromJson for DefinitionClientCapabilities with fn from_json(json)
       )
     _ => None
   }
-  DefinitionClientCapabilities::{ dynamic_registration, link_support }
+  DefinitionClientCapabilities::{ dynamic_registration, link_support, }
 }
 
 ///|
@@ -20435,6 +22655,12 @@ pub struct TypeDefinitionClientCapabilities {
   /// The client supports additional metadata in the form of definition links.
   link_support : Bool?
 }
+
+///|
+pub extend TypeDefinitionClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend TypeDefinitionClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TypeDefinitionClientCapabilities with fn to_json(self) {
@@ -20481,7 +22707,7 @@ pub impl @json.FromJson for TypeDefinitionClientCapabilities with fn from_json(
       )
     _ => None
   }
-  TypeDefinitionClientCapabilities::{ dynamic_registration, link_support }
+  TypeDefinitionClientCapabilities::{ dynamic_registration, link_support, }
 }
 
 ///|
@@ -20492,6 +22718,12 @@ pub struct ImplementationClientCapabilities {
   /// The client supports additional metadata in the form of definition links.
   link_support : Bool?
 }
+
+///|
+pub extend ImplementationClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend ImplementationClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ImplementationClientCapabilities with fn to_json(self) {
@@ -20538,7 +22770,7 @@ pub impl @json.FromJson for ImplementationClientCapabilities with fn from_json(
       )
     _ => None
   }
-  ImplementationClientCapabilities::{ dynamic_registration, link_support }
+  ImplementationClientCapabilities::{ dynamic_registration, link_support, }
 }
 
 ///|
@@ -20547,6 +22779,12 @@ pub struct ReferenceClientCapabilities {
   /// Whether references supports dynamic registration.
   dynamic_registration : Bool?
 }
+
+///|
+pub extend ReferenceClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend ReferenceClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ReferenceClientCapabilities with fn to_json(self) {
@@ -20584,6 +22822,12 @@ pub struct DocumentHighlightClientCapabilities {
   /// Whether document highlight supports dynamic registration.
   dynamic_registration : Bool?
 }
+
+///|
+pub extend DocumentHighlightClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentHighlightClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentHighlightClientCapabilities with fn to_json(
@@ -20635,6 +22879,12 @@ pub struct DocumentSymbolClientCapabilities {
   /// The client supports an additional label presented in the UI when
   label_support : Bool?
 }
+
+///|
+pub extend DocumentSymbolClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentSymbolClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentSymbolClientCapabilities with fn to_json(self) {
@@ -20744,6 +22994,12 @@ pub struct CodeActionClientCapabilities {
   /// Client supports the tag property on a code action. Clients
   tag_support : CodeActionTagOptions?
 }
+
+///|
+pub extend CodeActionClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CodeActionClientCapabilities with fn to_json(self) {
@@ -20894,6 +23150,12 @@ pub struct CodeLensClientCapabilities {
 }
 
 ///|
+pub extend CodeLensClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend CodeLensClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeLensClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -20928,7 +23190,7 @@ pub impl @json.FromJson for CodeLensClientCapabilities with fn from_json(json) {
     Some(v) if !v.is_null() => Some(ClientCodeLensResolveOptions::from_json(v))
     _ => None
   }
-  CodeLensClientCapabilities::{ dynamic_registration, resolve_support }
+  CodeLensClientCapabilities::{ dynamic_registration, resolve_support, }
 }
 
 ///|
@@ -20939,6 +23201,12 @@ pub struct DocumentLinkClientCapabilities {
   /// Whether the client supports the `tooltip` property on `DocumentLink`.
   tooltip_support : Bool?
 }
+
+///|
+pub extend DocumentLinkClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentLinkClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentLinkClientCapabilities with fn to_json(self) {
@@ -20985,7 +23253,7 @@ pub impl @json.FromJson for DocumentLinkClientCapabilities with fn from_json(
       )
     _ => None
   }
-  DocumentLinkClientCapabilities::{ dynamic_registration, tooltip_support }
+  DocumentLinkClientCapabilities::{ dynamic_registration, tooltip_support, }
 }
 
 ///|
@@ -20993,6 +23261,12 @@ pub struct DocumentColorClientCapabilities {
   /// Whether implementation supports dynamic registration. If this is set to `true`
   dynamic_registration : Bool?
 }
+
+///|
+pub extend DocumentColorClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentColorClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentColorClientCapabilities with fn to_json(self) {
@@ -21034,6 +23308,12 @@ pub struct DocumentFormattingClientCapabilities {
   /// Whether formatting supports dynamic registration.
   dynamic_registration : Bool?
 }
+
+///|
+pub extend DocumentFormattingClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DocumentFormattingClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DocumentFormattingClientCapabilities with fn to_json(
@@ -21078,6 +23358,16 @@ pub struct DocumentRangeFormattingClientCapabilities {
   dynamic_registration : Bool?
   /// Whether the client supports formatting multiple ranges at once.
   ranges_support : Bool?
+}
+
+///|
+pub extend DocumentRangeFormattingClientCapabilities with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend DocumentRangeFormattingClientCapabilities with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -21141,6 +23431,16 @@ pub struct DocumentOnTypeFormattingClientCapabilities {
 }
 
 ///|
+pub extend DocumentOnTypeFormattingClientCapabilities with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend DocumentOnTypeFormattingClientCapabilities with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for DocumentOnTypeFormattingClientCapabilities with fn to_json(
   self,
 ) {
@@ -21187,6 +23487,12 @@ pub struct RenameClientCapabilities {
   /// Whether the client honors the change annotations in
   honors_change_annotations : Bool?
 }
+
+///|
+pub extend RenameClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend RenameClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for RenameClientCapabilities with fn to_json(self) {
@@ -21265,7 +23571,7 @@ pub struct FoldingRangeClientCapabilities {
   /// Whether implementation supports dynamic registration for folding range
   dynamic_registration : Bool?
   /// The maximum number of folding ranges that the client prefers to receive
-  range_limit : Int?
+  range_limit : Int32?
   /// If set, the client signals that it only supports folding complete lines.
   line_folding_only : Bool?
   /// Specific options for the folding range kind.
@@ -21273,6 +23579,12 @@ pub struct FoldingRangeClientCapabilities {
   /// Specific options for the folding range.
   folding_range : ClientFoldingRangeOptions?
 }
+
+///|
+pub extend FoldingRangeClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend FoldingRangeClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for FoldingRangeClientCapabilities with fn to_json(self) {
@@ -21321,7 +23633,7 @@ pub impl @json.FromJson for FoldingRangeClientCapabilities with fn from_json(
       )
     _ => None
   }
-  let range_limit : Int? = match obj.get("rangeLimit") {
+  let range_limit : Int32? = match obj.get("rangeLimit") {
     Some(v) if !v.is_null() =>
       Some(
         match v {
@@ -21365,6 +23677,12 @@ pub struct SelectionRangeClientCapabilities {
   /// Whether implementation supports dynamic registration for selection range providers. If this is set t
   dynamic_registration : Bool?
 }
+
+///|
+pub extend SelectionRangeClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend SelectionRangeClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SelectionRangeClientCapabilities with fn to_json(self) {
@@ -21416,6 +23734,12 @@ pub struct PublishDiagnosticsClientCapabilities {
   /// Whether the client interprets the version property of the
   version_support : Bool?
 }
+
+///|
+pub extend PublishDiagnosticsClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend PublishDiagnosticsClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for PublishDiagnosticsClientCapabilities with fn to_json(
@@ -21518,6 +23842,12 @@ pub struct CallHierarchyClientCapabilities {
 }
 
 ///|
+pub extend CallHierarchyClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend CallHierarchyClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CallHierarchyClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -21573,6 +23903,12 @@ pub struct SemanticTokensClientCapabilities {
   /// Whether the client uses semantic tokens to augment existing
   augments_syntax_tokens : Bool?
 }
+
+///|
+pub extend SemanticTokensClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend SemanticTokensClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for SemanticTokensClientCapabilities with fn to_json(self) {
@@ -21741,6 +24077,12 @@ pub struct LinkedEditingRangeClientCapabilities {
 }
 
 ///|
+pub extend LinkedEditingRangeClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend LinkedEditingRangeClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for LinkedEditingRangeClientCapabilities with fn to_json(
   self,
 ) {
@@ -21784,6 +24126,12 @@ pub struct MonikerClientCapabilities {
 }
 
 ///|
+pub extend MonikerClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend MonikerClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for MonikerClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -21818,6 +24166,12 @@ pub struct TypeHierarchyClientCapabilities {
   /// Whether implementation supports dynamic registration. If this is set to `true`
   dynamic_registration : Bool?
 }
+
+///|
+pub extend TypeHierarchyClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend TypeHierarchyClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for TypeHierarchyClientCapabilities with fn to_json(self) {
@@ -21861,6 +24215,12 @@ pub struct InlineValueClientCapabilities {
 }
 
 ///|
+pub extend InlineValueClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend InlineValueClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlineValueClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -21902,6 +24262,12 @@ pub struct InlayHintClientCapabilities {
 }
 
 ///|
+pub extend InlayHintClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend InlayHintClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlayHintClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.dynamic_registration {
@@ -21937,7 +24303,7 @@ pub impl @json.FromJson for InlayHintClientCapabilities with fn from_json(json) 
     Some(v) if !v.is_null() => Some(ClientInlayHintResolveOptions::from_json(v))
     _ => None
   }
-  InlayHintClientCapabilities::{ dynamic_registration, resolve_support }
+  InlayHintClientCapabilities::{ dynamic_registration, resolve_support, }
 }
 
 ///| Client capabilities specific to diagnostic pull requests.
@@ -21958,6 +24324,12 @@ pub struct DiagnosticClientCapabilities {
   /// Whether the clients supports related documents for document diagnostic pulls.
   related_document_support : Bool?
 }
+
+///|
+pub extend DiagnosticClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticClientCapabilities with fn to_json(self) {
@@ -22070,6 +24442,12 @@ pub struct InlineCompletionClientCapabilities {
 }
 
 ///|
+pub extend InlineCompletionClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend InlineCompletionClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for InlineCompletionClientCapabilities with fn to_json(
   self,
 ) {
@@ -22112,6 +24490,14 @@ pub struct NotebookDocumentSyncClientCapabilities {
   dynamic_registration : Bool?
   /// The client supports sending execution summary data per cell.
   execution_summary_support : Bool?
+}
+
+///|
+pub extend NotebookDocumentSyncClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend NotebookDocumentSyncClientCapabilities with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -22176,6 +24562,12 @@ pub struct ShowMessageRequestClientCapabilities {
 }
 
 ///|
+pub extend ShowMessageRequestClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend ShowMessageRequestClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ShowMessageRequestClientCapabilities with fn to_json(
   self,
 ) {
@@ -22215,6 +24607,12 @@ pub struct ShowDocumentClientCapabilities {
 }
 
 ///|
+pub extend ShowDocumentClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend ShowDocumentClientCapabilities with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ShowDocumentClientCapabilities with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("support", @json.JsonValue::Bool(self.support))
@@ -22251,6 +24649,12 @@ pub struct StaleRequestSupportOptions {
   /// The list of requests for which the client
   retry_on_content_modified : Array[String]
 }
+
+///|
+pub extend StaleRequestSupportOptions with @json.ToJson::{to_json}
+
+///|
+pub extend StaleRequestSupportOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for StaleRequestSupportOptions with fn to_json(self) {
@@ -22293,7 +24697,7 @@ pub impl @json.FromJson for StaleRequestSupportOptions with fn from_json(json) {
       }
     None => raise @json.JsonError("missing retryOnContentModified")
   }
-  StaleRequestSupportOptions::{ cancel, retry_on_content_modified }
+  StaleRequestSupportOptions::{ cancel, retry_on_content_modified, }
 }
 
 ///|
@@ -22304,6 +24708,12 @@ pub struct RegularExpressionsClientCapabilities {
   /// The engine's version.
   version : String?
 }
+
+///|
+pub extend RegularExpressionsClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend RegularExpressionsClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for RegularExpressionsClientCapabilities with fn to_json(
@@ -22347,7 +24757,7 @@ pub impl @json.FromJson for RegularExpressionsClientCapabilities with fn from_js
       )
     _ => None
   }
-  RegularExpressionsClientCapabilities::{ engine, version }
+  RegularExpressionsClientCapabilities::{ engine, version, }
 }
 
 ///|
@@ -22360,6 +24770,12 @@ pub struct MarkdownClientCapabilities {
   /// A list of HTML tags that the client allows / supports in
   allowed_tags : Array[String]?
 }
+
+///|
+pub extend MarkdownClientCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend MarkdownClientCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for MarkdownClientCapabilities with fn to_json(self) {
@@ -22420,7 +24836,7 @@ pub impl @json.FromJson for MarkdownClientCapabilities with fn from_json(json) {
       )
     _ => None
   }
-  MarkdownClientCapabilities::{ parser, version, allowed_tags }
+  MarkdownClientCapabilities::{ parser, version, allowed_tags, }
 }
 
 ///|
@@ -22429,6 +24845,12 @@ pub struct ChangeAnnotationsSupportOptions {
   /// Whether the client groups edits with equal labels into tree nodes,
   groups_on_label : Bool?
 }
+
+///|
+pub extend ChangeAnnotationsSupportOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ChangeAnnotationsSupportOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ChangeAnnotationsSupportOptions with fn to_json(self) {
@@ -22472,6 +24894,12 @@ pub struct ClientSymbolKindOptions {
 }
 
 ///|
+pub extend ClientSymbolKindOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientSymbolKindOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientSymbolKindOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.value_set {
@@ -22510,6 +24938,12 @@ pub struct ClientSymbolTagOptions {
 }
 
 ///|
+pub extend ClientSymbolTagOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientSymbolTagOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientSymbolTagOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -22543,6 +24977,12 @@ pub struct ClientSymbolResolveOptions {
   /// The properties that a client can resolve lazily. Usually
   properties : Array[String]
 }
+
+///|
+pub extend ClientSymbolResolveOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientSymbolResolveOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientSymbolResolveOptions with fn to_json(self) {
@@ -22603,6 +25043,12 @@ pub struct ClientCompletionItemOptions {
   /// The client has support for completion item label
   label_details_support : Bool?
 }
+
+///|
+pub extend ClientCompletionItemOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCompletionItemOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientCompletionItemOptions with fn to_json(self) {
@@ -22772,6 +25218,12 @@ pub struct ClientCompletionItemOptionsKind {
 }
 
 ///|
+pub extend ClientCompletionItemOptionsKind with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCompletionItemOptionsKind with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientCompletionItemOptionsKind with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.value_set {
@@ -22815,6 +25267,12 @@ pub struct CompletionListCapabilities {
   /// Specifies whether the client supports `CompletionList.applyKind` to
   apply_kind_support : Bool?
 }
+
+///|
+pub extend CompletionListCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionListCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for CompletionListCapabilities with fn to_json(self) {
@@ -22866,7 +25324,7 @@ pub impl @json.FromJson for CompletionListCapabilities with fn from_json(json) {
       )
     _ => None
   }
-  CompletionListCapabilities::{ item_defaults, apply_kind_support }
+  CompletionListCapabilities::{ item_defaults, apply_kind_support, }
 }
 
 ///|
@@ -22881,6 +25339,12 @@ pub struct ClientSignatureInformationOptions {
   /// The client supports the `activeParameter` property on
   no_active_parameter_support : Bool?
 }
+
+///|
+pub extend ClientSignatureInformationOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientSignatureInformationOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientSignatureInformationOptions with fn to_json(
@@ -22977,6 +25441,12 @@ pub struct ClientCodeActionLiteralOptions {
 }
 
 ///|
+pub extend ClientCodeActionLiteralOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCodeActionLiteralOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientCodeActionLiteralOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set("codeActionKind", self.code_action_kind.to_json())
@@ -23007,6 +25477,12 @@ pub struct ClientCodeActionResolveOptions {
   /// The properties that a client can resolve lazily.
   properties : Array[String]
 }
+
+///|
+pub extend ClientCodeActionResolveOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCodeActionResolveOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientCodeActionResolveOptions with fn to_json(self) {
@@ -23056,6 +25532,12 @@ pub struct CodeActionTagOptions {
 }
 
 ///|
+pub extend CodeActionTagOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CodeActionTagOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CodeActionTagOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -23089,6 +25571,12 @@ pub struct ClientCodeLensResolveOptions {
   /// The properties that a client can resolve lazily.
   properties : Array[String]
 }
+
+///|
+pub extend ClientCodeLensResolveOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCodeLensResolveOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientCodeLensResolveOptions with fn to_json(self) {
@@ -23134,6 +25622,12 @@ pub struct ClientFoldingRangeKindOptions {
 }
 
 ///|
+pub extend ClientFoldingRangeKindOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientFoldingRangeKindOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientFoldingRangeKindOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   match self.value_set {
@@ -23173,6 +25667,12 @@ pub struct ClientFoldingRangeOptions {
   /// If set, the client signals that it supports setting collapsedText on
   collapsed_text : Bool?
 }
+
+///|
+pub extend ClientFoldingRangeOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientFoldingRangeOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientFoldingRangeOptions with fn to_json(self) {
@@ -23215,6 +25715,12 @@ pub struct DiagnosticsCapabilities {
   /// Whether code action supports the `data` property which is
   data_support : Bool?
 }
+
+///|
+pub extend DiagnosticsCapabilities with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticsCapabilities with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticsCapabilities with fn to_json(self) {
@@ -23297,6 +25803,12 @@ pub struct ClientSemanticTokensRequestOptions {
 }
 
 ///|
+pub extend ClientSemanticTokensRequestOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientSemanticTokensRequestOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientSemanticTokensRequestOptions with fn to_json(
   self,
 ) {
@@ -23325,7 +25837,7 @@ pub impl @json.FromJson for ClientSemanticTokensRequestOptions with fn from_json
   }
   let range : @json.JsonValue? = obj.get("range")
   let full : @json.JsonValue? = obj.get("full")
-  ClientSemanticTokensRequestOptions::{ range, full }
+  ClientSemanticTokensRequestOptions::{ range, full, }
 }
 
 ///|
@@ -23334,6 +25846,12 @@ pub struct ClientInlayHintResolveOptions {
   /// The properties that a client can resolve lazily.
   properties : Array[String]
 }
+
+///|
+pub extend ClientInlayHintResolveOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientInlayHintResolveOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientInlayHintResolveOptions with fn to_json(self) {
@@ -23381,6 +25899,12 @@ pub struct ClientShowMessageActionItemOptions {
 }
 
 ///|
+pub extend ClientShowMessageActionItemOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientShowMessageActionItemOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientShowMessageActionItemOptions with fn to_json(
   self,
 ) {
@@ -23425,6 +25949,12 @@ pub struct CompletionItemTagOptions {
 }
 
 ///|
+pub extend CompletionItemTagOptions with @json.ToJson::{to_json}
+
+///|
+pub extend CompletionItemTagOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for CompletionItemTagOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -23458,6 +25988,12 @@ pub struct ClientCompletionItemResolveOptions {
   /// The properties that a client can resolve lazily.
   properties : Array[String]
 }
+
+///|
+pub extend ClientCompletionItemResolveOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCompletionItemResolveOptions with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientCompletionItemResolveOptions with fn to_json(
@@ -23508,6 +26044,16 @@ pub struct ClientCompletionItemInsertTextModeOptions {
 }
 
 ///|
+pub extend ClientCompletionItemInsertTextModeOptions with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend ClientCompletionItemInsertTextModeOptions with @json.FromJson::{
+  from_json,
+}
+
+///|
 pub impl @json.ToJson for ClientCompletionItemInsertTextModeOptions with fn to_json(
   self,
 ) {
@@ -23547,6 +26093,16 @@ pub impl @json.FromJson for ClientCompletionItemInsertTextModeOptions with fn fr
 pub struct ClientSignatureParameterInformationOptions {
   /// The client supports processing label offsets instead of a
   label_offset_support : Bool?
+}
+
+///|
+pub extend ClientSignatureParameterInformationOptions with @json.ToJson::{
+  to_json,
+}
+
+///|
+pub extend ClientSignatureParameterInformationOptions with @json.FromJson::{
+  from_json,
 }
 
 ///|
@@ -23593,6 +26149,12 @@ pub struct ClientCodeActionKindOptions {
 }
 
 ///|
+pub extend ClientCodeActionKindOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientCodeActionKindOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientCodeActionKindOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -23629,6 +26191,12 @@ pub struct ClientDiagnosticsTagOptions {
 }
 
 ///|
+pub extend ClientDiagnosticsTagOptions with @json.ToJson::{to_json}
+
+///|
+pub extend ClientDiagnosticsTagOptions with @json.FromJson::{from_json}
+
+///|
 pub impl @json.ToJson for ClientDiagnosticsTagOptions with fn to_json(self) {
   let obj : Map[String, @json.JsonValue] = Map([])
   obj.set(
@@ -23663,6 +26231,12 @@ pub struct ClientSemanticTokensRequestFullDelta {
   /// The client will send the `textDocument/semanticTokens/full/delta` request if
   delta : Bool?
 }
+
+///|
+pub extend ClientSemanticTokensRequestFullDelta with @json.ToJson::{to_json}
+
+///|
+pub extend ClientSemanticTokensRequestFullDelta with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for ClientSemanticTokensRequestFullDelta with fn to_json(

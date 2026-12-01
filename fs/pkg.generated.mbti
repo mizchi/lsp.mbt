@@ -11,10 +11,11 @@ pub fn path_to_uri(String) -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) struct DirEntry {
   name : String
   kind : EntryKind
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for DirEntry
 
 pub struct DocumentStore[F] {
@@ -25,26 +26,28 @@ pub fn[F] DocumentStore::close(Self[F], String) -> Unit
 pub fn[F] DocumentStore::get(Self[F], String) -> TextDocument?
 pub fn[F] DocumentStore::list_open(Self[F]) -> Array[String]
 pub fn[F] DocumentStore::new(F) -> Self[F]
-pub fn[F : FileSystem] DocumentStore::open(Self[F], String, String, Int, String?) -> TextDocument?
+pub fn[F : FileSystem] DocumentStore::open(Self[F], String, String, Int32, String?) -> TextDocument?
 pub fn[F : FileSystem] DocumentStore::read_file(Self[F], String) -> FsResult[String]
 pub fn[F : FileSystem] DocumentStore::save(Self[F], String) -> FsResult[Unit]
-pub fn[F] DocumentStore::update(Self[F], String, Int, String) -> Bool
+pub fn[F] DocumentStore::update(Self[F], String, Int32, String) -> Bool
 pub fn[F : FileSystem] DocumentStore::write_file(Self[F], String, String) -> FsResult[Unit]
 
+#derive(Eq, @debug.Debug)
 pub(all) enum EntryKind {
   File
   Directory
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for EntryKind
 
 type FsNode
 
+#derive(Eq, @debug.Debug)
 pub(all) enum FsResult[T] {
   Ok(T)
   NotFound(String)
   PermissionDenied(String)
   IoError(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn[T] FsResult::is_ok(Self[T]) -> Bool
 pub fn[T] FsResult::unwrap(Self[T]) -> T
 pub impl[T : Show] Show for FsResult[T]
@@ -52,21 +55,30 @@ pub impl[T : Show] Show for FsResult[T]
 pub struct MemoryFs {
   // private fields
 }
+pub fn MemoryFs::create_dir(Self, String) -> FsResult[Unit]
+pub fn MemoryFs::exists(Self, String) -> Bool
+pub fn MemoryFs::is_directory(Self, String) -> Bool
+pub fn MemoryFs::is_file(Self, String) -> Bool
 pub fn MemoryFs::new() -> Self
+pub fn MemoryFs::read_dir(Self, String) -> FsResult[Array[DirEntry]]
+pub fn MemoryFs::read_file(Self, String) -> FsResult[String]
+pub fn MemoryFs::remove_dir(Self, String) -> FsResult[Unit]
+pub fn MemoryFs::remove_file(Self, String) -> FsResult[Unit]
+pub fn MemoryFs::write_file(Self, String, String) -> FsResult[Unit]
 pub impl FileSystem for MemoryFs
 
 pub struct TextDocument {
   uri : String
   language_id : String
-  mut version : Int
+  mut version : Int32
   mut content : String
 }
 pub fn TextDocument::get_content(Self) -> String
 pub fn TextDocument::get_language_id(Self) -> String
 pub fn TextDocument::get_uri(Self) -> String
-pub fn TextDocument::get_version(Self) -> Int
-pub fn TextDocument::new(String, String, Int, String) -> Self
-pub fn TextDocument::set_content(Self, Int, String) -> Unit
+pub fn TextDocument::get_version(Self) -> Int32
+pub fn TextDocument::new(String, String, Int32, String) -> Self
+pub fn TextDocument::set_content(Self, Int32, String) -> Unit
 
 // Type aliases
 

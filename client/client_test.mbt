@@ -1,8 +1,11 @@
 ///|
 /// Client module tests
 test "Client creation" {
-  let config = ClientConfig::{ root_uri: "file:///test", process_id: 1234 }
-  let client = Client::new(config)
+  let config = @client.ClientConfig::{
+    root_uri: "file:///test",
+    process_id: 1234,
+  }
+  let client = @client.Client::new(config)
   assert_eq(client.config.root_uri, "file:///test")
   assert_eq(client.config.process_id, 1234)
   assert_false(client.is_initialized())
@@ -10,8 +13,11 @@ test "Client creation" {
 
 ///|
 test "Client initialize request" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
   let (id, encoded) = client.create_initialize_request()
   assert_eq(id, 1)
   assert_true(encoded.contains("initialize"))
@@ -22,8 +28,11 @@ test "Client initialize request" {
 
 ///|
 test "Client initialized notification" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
   let encoded = client.create_initialized_notification()
   assert_true(encoded.contains("initialized"))
   assert_false(encoded.contains("\"id\""))
@@ -31,8 +40,11 @@ test "Client initialized notification" {
 
 ///|
 test "Client didOpen notification" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
   let encoded = client.create_did_open_notification(
     "file:///project/test.mbt", "moonbit", 1, "fn main { }",
   )
@@ -43,8 +55,11 @@ test "Client didOpen notification" {
 
 ///|
 test "Client shutdown request" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
   let (id, encoded) = client.create_shutdown_request()
   assert_eq(id, 1)
   assert_true(encoded.contains("shutdown"))
@@ -53,9 +68,12 @@ test "Client shutdown request" {
 
 ///|
 test "Client notification handler" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let received_uri : Ref[String] = { val: "" }
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let received_uri : Ref[String] = { val: "", }
 
   client.on_notification("textDocument/publishDiagnostics", fn(params) {
     match params {
@@ -78,9 +96,12 @@ test "Client notification handler" {
 
 ///|
 test "Client response handler" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let response_received : Ref[Bool] = { val: false }
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let response_received : Ref[Bool] = { val: false, }
 
   // Register pending request
   client.register_pending(1, fn(_resp) { response_received.val = true })
@@ -95,8 +116,11 @@ test "Client response handler" {
 
 ///|
 test "Client request ID increment" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
 
   let (id1, _) = client.create_initialize_request()
   let (id2, _) = client.create_shutdown_request()
@@ -107,18 +131,18 @@ test "Client request ID increment" {
 
 ///|
 test "StubTransport basic operations" {
-  let transport = StubTransport::new()
+  let transport = @client.StubTransport::new()
 
   // Initially empty
-  assert_eq(transport.read(), ReadResult::Eof)
+  assert_eq(transport.read(), @client.ReadResult::Eof)
 
   // Push input and read it back
   transport.push_input("hello")
   transport.push_input("world")
 
-  assert_eq(transport.read(), ReadResult::Data("hello"))
-  assert_eq(transport.read(), ReadResult::Data("world"))
-  assert_eq(transport.read(), ReadResult::Eof)
+  assert_eq(transport.read(), @client.ReadResult::Data("hello"))
+  assert_eq(transport.read(), @client.ReadResult::Data("world"))
+  assert_eq(transport.read(), @client.ReadResult::Eof)
 
   // Test output
   transport.write("output1")
@@ -128,10 +152,13 @@ test "StubTransport basic operations" {
 
 ///|
 test "Client with StubTransport" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let transport = StubTransport::new()
-  let init_response_received : Ref[Bool] = { val: false }
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let transport = @client.StubTransport::new()
+  let init_response_received : Ref[Bool] = { val: false, }
 
   // Send initialize request
   client.initialize(transport, fn(_resp) { init_response_received.val = true })
@@ -153,9 +180,12 @@ test "Client with StubTransport" {
 
 ///|
 test "Client open document with transport" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let transport = StubTransport::new()
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let transport = @client.StubTransport::new()
 
   client.open_document(
     transport, "file:///project/test.mbt", "moonbit", 1, "fn main { }",
@@ -169,9 +199,12 @@ test "Client open document with transport" {
 
 ///|
 test "Client close document" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let transport = StubTransport::new()
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let transport = @client.StubTransport::new()
 
   client.close_document(transport, "file:///project/test.mbt")
 
@@ -182,10 +215,13 @@ test "Client close document" {
 
 ///|
 test "Client shutdown and exit" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let transport = StubTransport::new()
-  let shutdown_received : Ref[Bool] = { val: false }
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let transport = @client.StubTransport::new()
+  let shutdown_received : Ref[Bool] = { val: false, }
 
   client.shutdown(transport, fn(_resp) { shutdown_received.val = true })
 
@@ -207,8 +243,11 @@ test "Client shutdown and exit" {
 
 ///|
 test "Client multiple notifications" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
   let notifications : Array[String] = []
 
   client.on_notification("window/logMessage", fn(params) {
@@ -235,9 +274,12 @@ test "Client multiple notifications" {
 
 ///|
 test "Client initialized state" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let transport = StubTransport::new()
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let transport = @client.StubTransport::new()
 
   assert_false(client.is_initialized())
 
@@ -248,9 +290,12 @@ test "Client initialized state" {
 
 ///|
 test "Client tick returns false on eof" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let transport = StubTransport::new()
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let transport = @client.StubTransport::new()
 
   // No input, should return false
   let result = client.tick(transport)
@@ -259,9 +304,12 @@ test "Client tick returns false on eof" {
 
 ///|
 test "Client tick returns true on data" {
-  let config = ClientConfig::{ root_uri: "file:///project", process_id: 42 }
-  let client = Client::new(config)
-  let transport = StubTransport::new()
+  let config = @client.ClientConfig::{
+    root_uri: "file:///project",
+    process_id: 42,
+  }
+  let client = @client.Client::new(config)
+  let transport = @client.StubTransport::new()
 
   let msg = "{\"jsonrpc\":\"2.0\",\"method\":\"test\"}"
   transport.push_input("Content-Length: \{msg.length()}\r\n\r\n\{msg}")

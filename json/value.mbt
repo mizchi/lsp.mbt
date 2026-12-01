@@ -2,6 +2,7 @@
 
 ///|
 /// Represents a JSON value
+#derive(Eq, Debug)
 pub(all) enum JsonValue {
   Null
   Bool(Bool)
@@ -9,7 +10,7 @@ pub(all) enum JsonValue {
   String(String)
   Array(Array[JsonValue])
   Object(Map[String, JsonValue])
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for JsonValue with fn output(self, logger) {
@@ -30,7 +31,7 @@ pub fn JsonValue::bool(b : Bool) -> JsonValue {
 
 ///|
 /// Create a number value from Int
-pub fn JsonValue::int(n : Int) -> JsonValue {
+pub fn JsonValue::int(n : Int32) -> JsonValue {
   Number(n.to_double())
 }
 
@@ -87,7 +88,7 @@ pub fn JsonValue::as_number(self : JsonValue) -> Double? {
 
 ///|
 /// Get as integer
-pub fn JsonValue::as_int(self : JsonValue) -> Int? {
+pub fn JsonValue::as_int(self : JsonValue) -> Int32? {
   match self {
     Number(n) => Some(n.to_int())
     _ => None
@@ -132,7 +133,7 @@ pub fn JsonValue::get(self : JsonValue, key : String) -> JsonValue? {
 
 ///|
 /// Get an element from an array
-pub fn JsonValue::at(self : JsonValue, index : Int) -> JsonValue? {
+pub fn JsonValue::at(self : JsonValue, index : Int32) -> JsonValue? {
   match self {
     Array(arr) =>
       if index >= 0 && index < arr.length() {

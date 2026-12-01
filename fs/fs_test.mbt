@@ -1,13 +1,13 @@
 ///|
 /// FileSystem tests
 test "MemoryFs basic file operations" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
 
   // Write file
   assert_true(fs.write_file("/test.txt", "hello").is_ok())
 
   // Read file
-  assert_eq(fs.read_file("/test.txt"), FsResult::Ok("hello"))
+  assert_eq(fs.read_file("/test.txt"), @fs.FsResult::Ok("hello"))
 
   // Check exists
   assert_true(fs.exists("/test.txt"))
@@ -16,12 +16,12 @@ test "MemoryFs basic file operations" {
 
   // Overwrite
   assert_true(fs.write_file("/test.txt", "world").is_ok())
-  assert_eq(fs.read_file("/test.txt"), FsResult::Ok("world"))
+  assert_eq(fs.read_file("/test.txt"), @fs.FsResult::Ok("world"))
 }
 
 ///|
 test "MemoryFs directory operations" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
 
   // Create directory
   assert_true(fs.create_dir("/src").is_ok())
@@ -35,19 +35,19 @@ test "MemoryFs directory operations" {
 
   // Write file in directory
   assert_true(fs.write_file("/src/main.mbt", "fn main {}").is_ok())
-  assert_eq(fs.read_file("/src/main.mbt"), FsResult::Ok("fn main {}"))
+  assert_eq(fs.read_file("/src/main.mbt"), @fs.FsResult::Ok("fn main {}"))
 }
 
 ///|
 test "MemoryFs read_dir" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
 
   fs.write_file("/a.txt", "a") |> ignore
   fs.write_file("/b.txt", "b") |> ignore
   fs.create_dir("/dir") |> ignore
 
   match fs.read_dir("/") {
-    FsResult::Ok(entries) => {
+    @fs.FsResult::Ok(entries) => {
       assert_eq(entries.length(), 3)
       // Check entries exist (order may vary)
       let names : Array[String] = entries.map(fn(e) { e.name })
@@ -61,7 +61,7 @@ test "MemoryFs read_dir" {
 
 ///|
 test "MemoryFs remove operations" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
 
   // Remove file
   fs.write_file("/test.txt", "hello") |> ignore
@@ -78,50 +78,50 @@ test "MemoryFs remove operations" {
   fs.create_dir("/nonempty") |> ignore
   fs.write_file("/nonempty/file.txt", "x") |> ignore
   match fs.remove_dir("/nonempty") {
-    FsResult::IoError(_) => () // Expected
+    @fs.FsResult::IoError(_) => () // Expected
     _ => fail("expected IoError for non-empty directory")
   }
 }
 
 ///|
 test "MemoryFs error cases" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
 
   // Read non-existent file
   match fs.read_file("/nofile.txt") {
-    FsResult::NotFound(_) => ()
+    @fs.FsResult::NotFound(_) => ()
     _ => fail("expected NotFound")
   }
 
   // Read directory as file
   fs.create_dir("/mydir") |> ignore
   match fs.read_file("/mydir") {
-    FsResult::IoError(_) => ()
+    @fs.FsResult::IoError(_) => ()
     _ => fail("expected IoError")
   }
 
   // Remove non-existent file
   match fs.remove_file("/nofile.txt") {
-    FsResult::NotFound(_) => ()
+    @fs.FsResult::NotFound(_) => ()
     _ => fail("expected NotFound")
   }
 }
 
 ///|
 test "MemoryFs auto-create parent directories" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
 
   // Write file should auto-create parent dirs
   assert_true(fs.write_file("/a/b/c/file.txt", "deep").is_ok())
   assert_true(fs.is_directory("/a"))
   assert_true(fs.is_directory("/a/b"))
   assert_true(fs.is_directory("/a/b/c"))
-  assert_eq(fs.read_file("/a/b/c/file.txt"), FsResult::Ok("deep"))
+  assert_eq(fs.read_file("/a/b/c/file.txt"), @fs.FsResult::Ok("deep"))
 }
 
 ///|
 test "MemoryFs path parsing" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
 
   // Various path formats should work
   fs.write_file("simple.txt", "a") |> ignore
@@ -135,8 +135,8 @@ test "MemoryFs path parsing" {
 
 ///|
 test "DocumentStore basic operations" {
-  let fs = MemoryFs::new()
-  let store : DocumentStore[MemoryFs] = DocumentStore::new(fs)
+  let fs = @fs.MemoryFs::new()
+  let store : @fs.DocumentStore[@fs.MemoryFs] = @fs.DocumentStore::new(fs)
 
   // Open document with content
   let doc = store.open("file:///test.mbt", "moonbit", 1, Some("fn main {}"))
@@ -170,10 +170,10 @@ test "DocumentStore basic operations" {
 
 ///|
 test "DocumentStore with filesystem" {
-  let fs = MemoryFs::new()
+  let fs = @fs.MemoryFs::new()
   fs.write_file("/project/main.mbt", "fn main {}") |> ignore
 
-  let store : DocumentStore[MemoryFs] = DocumentStore::new(fs)
+  let store : @fs.DocumentStore[@fs.MemoryFs] = @fs.DocumentStore::new(fs)
 
   // Open document from filesystem (no content provided)
   let doc = store.open("file:///project/main.mbt", "moonbit", 1, None)
@@ -190,14 +190,14 @@ test "DocumentStore with filesystem" {
   // Verify filesystem was updated
   assert_eq(
     fs.read_file("/project/main.mbt"),
-    FsResult::Ok("fn main { let x = 1 }"),
+    @fs.FsResult::Ok("fn main { let x = 1 }"),
   )
 }
 
 ///|
 test "DocumentStore list_open" {
-  let fs = MemoryFs::new()
-  let store : DocumentStore[MemoryFs] = DocumentStore::new(fs)
+  let fs = @fs.MemoryFs::new()
+  let store : @fs.DocumentStore[@fs.MemoryFs] = @fs.DocumentStore::new(fs)
 
   store.open("file:///a.mbt", "moonbit", 1, Some("a")) |> ignore
   store.open("file:///b.mbt", "moonbit", 1, Some("b")) |> ignore
@@ -209,6 +209,6 @@ test "DocumentStore list_open" {
 
 ///|
 test "path_to_uri conversion" {
-  assert_eq(path_to_uri("/project/main.mbt"), "file:///project/main.mbt")
-  assert_eq(path_to_uri("file:///already/uri"), "file:///already/uri")
+  assert_eq(@fs.path_to_uri("/project/main.mbt"), "file:///project/main.mbt")
+  assert_eq(@fs.path_to_uri("file:///already/uri"), "file:///already/uri")
 }

@@ -34,7 +34,7 @@ pub struct Dispatcher {
 
 ///|
 pub fn Dispatcher::new() -> Dispatcher {
-  Dispatcher::{ handlers: {}, notification_handlers: {} }
+  Dispatcher::{ handlers: {}, notification_handlers: {}, }
 }
 
 ///|

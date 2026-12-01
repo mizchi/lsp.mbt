@@ -20,6 +20,7 @@ pub(all) suberror JsonError {
 }
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum JsonValue {
   Null
   Bool(Bool)
@@ -27,23 +28,25 @@ pub(all) enum JsonValue {
   String(String)
   Array(Array[JsonValue])
   Object(Map[String, JsonValue])
-} derive(Eq, @debug.Debug)
+}
 pub fn JsonValue::array(Array[Self]) -> Self
 pub fn JsonValue::as_array(Self) -> Array[Self]?
 pub fn JsonValue::as_bool(Self) -> Bool?
-pub fn JsonValue::as_int(Self) -> Int?
+pub fn JsonValue::as_int(Self) -> Int32?
 pub fn JsonValue::as_number(Self) -> Double?
 pub fn JsonValue::as_object(Self) -> Map[String, Self]?
 pub fn JsonValue::as_string(Self) -> String?
-pub fn JsonValue::at(Self, Int) -> Self?
+pub fn JsonValue::at(Self, Int32) -> Self?
 pub fn JsonValue::bool(Bool) -> Self
+pub fn JsonValue::from_json(Self) -> Self raise JsonError
 pub fn JsonValue::get(Self, String) -> Self?
-pub fn JsonValue::int(Int) -> Self
+pub fn JsonValue::int(Int32) -> Self
 pub fn JsonValue::is_null(Self) -> Bool
 pub fn JsonValue::null() -> Self
 pub fn JsonValue::number(Double) -> Self
 pub fn JsonValue::object(Map[String, Self]) -> Self
 pub fn JsonValue::string(String) -> Self
+pub fn JsonValue::to_json(Self) -> Self
 pub impl FromJson for JsonValue
 pub impl ToJson for JsonValue
 pub impl Show for JsonValue
@@ -55,8 +58,8 @@ pub(open) trait FromJson {
   fn from_json(JsonValue) -> Self raise JsonError
 }
 pub impl FromJson for Bool
-pub impl FromJson for Int
-pub impl FromJson for UInt
+pub impl FromJson for Int32
+pub impl FromJson for UInt32
 pub impl FromJson for Double
 pub impl FromJson for String
 pub impl[T : FromJson] FromJson for T?
@@ -66,8 +69,8 @@ pub(open) trait ToJson {
   fn to_json(Self) -> JsonValue
 }
 pub impl ToJson for Bool
-pub impl ToJson for Int
-pub impl ToJson for UInt
+pub impl ToJson for Int32
+pub impl ToJson for UInt32
 pub impl ToJson for Double
 pub impl ToJson for String
 pub impl[T : ToJson] ToJson for T?
