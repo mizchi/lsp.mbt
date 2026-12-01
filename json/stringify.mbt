@@ -3,7 +3,7 @@
 ///|
 /// Convert JsonValue to string
 pub fn stringify(value : JsonValue) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder::StringBuilder()
   write_value(value, buf)
   buf.to_string()
 }
@@ -61,7 +61,7 @@ fn write_string(s : String, buf : StringBuilder) -> Unit {
 }
 
 ///|
-fn hex4(n : Int) -> String {
+fn hex4(n : Int32) -> String {
   let hex = "0123456789abcdef"
   let chars : Array[Char] = [
     hex[(n >> 12) & 0xF].to_int().unsafe_to_char(),
@@ -69,7 +69,7 @@ fn hex4(n : Int) -> String {
     hex[(n >> 4) & 0xF].to_int().unsafe_to_char(),
     hex[n & 0xF].to_int().unsafe_to_char(),
   ]
-  let buf = StringBuilder::new()
+  let buf = StringBuilder::StringBuilder()
   for c in chars {
     buf.write_char(c)
   }
@@ -107,7 +107,7 @@ fn write_object(obj : Map[String, JsonValue], buf : StringBuilder) -> Unit {
 ///|
 /// Pretty print JSON with indentation
 pub fn stringify_pretty(value : JsonValue) -> String {
-  let buf = StringBuilder::new()
+  let buf = StringBuilder::StringBuilder()
   write_value_pretty(value, buf, 0)
   buf.to_string()
 }
@@ -116,7 +116,7 @@ pub fn stringify_pretty(value : JsonValue) -> String {
 fn write_value_pretty(
   value : JsonValue,
   buf : StringBuilder,
-  indent : Int,
+  indent : Int32,
 ) -> Unit {
   match value {
     JsonValue::Null => buf.write_string("null")
@@ -134,7 +134,7 @@ fn write_value_pretty(
 }
 
 ///|
-fn write_indent(buf : StringBuilder, indent : Int) -> Unit {
+fn write_indent(buf : StringBuilder, indent : Int32) -> Unit {
   for i = 0; i < indent; i = i + 1 {
     buf.write_string("  ")
   }
@@ -144,7 +144,7 @@ fn write_indent(buf : StringBuilder, indent : Int) -> Unit {
 fn write_array_pretty(
   arr : Array[JsonValue],
   buf : StringBuilder,
-  indent : Int,
+  indent : Int32,
 ) -> Unit {
   if arr.is_empty() {
     buf.write_string("[]")
@@ -167,7 +167,7 @@ fn write_array_pretty(
 fn write_object_pretty(
   obj : Map[String, JsonValue],
   buf : StringBuilder,
-  indent : Int,
+  indent : Int32,
 ) -> Unit {
   if obj.is_empty() {
     buf.write_string("{}")

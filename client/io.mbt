@@ -4,11 +4,12 @@
 
 ///|
 /// Read result from LSP server
+#derive(Eq, Debug)
 pub(all) enum ReadResult {
   Data(String)
   Eof
   Error(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for ReadResult with fn output(self, logger) {
@@ -47,7 +48,7 @@ pub struct StubTransport {
 
 ///|
 pub fn StubTransport::new() -> StubTransport {
-  StubTransport::{ input_buffer: [], output_buffer: [] }
+  StubTransport::{ input_buffer: [], output_buffer: [], }
 }
 
 ///|
@@ -90,6 +91,9 @@ pub impl Transport for StubTransport with fn read(self) {
 pub impl Transport for StubTransport with fn write(self, data) {
   self.output_buffer.push(data)
 }
+
+///|
+pub extend StubTransport with Transport::{read, write}
 
 ///|
 fn[T : Show] write_show_value(value : T, logger : &Logger) -> Unit {

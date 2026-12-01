@@ -4,11 +4,12 @@
 
 ///|
 /// Read result from stdin
+#derive(Eq, Debug)
 pub(all) enum ReadResult {
   Data(String)
   Eof
   Error(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for ReadResult with fn output(self, logger) {
@@ -45,7 +46,7 @@ pub struct StubIoHandler {
 
 ///|
 pub fn StubIoHandler::new() -> StubIoHandler {
-  StubIoHandler::{ input_buffer: [], output_buffer: [], error_buffer: [] }
+  StubIoHandler::{ input_buffer: [], output_buffer: [], error_buffer: [], }
 }
 
 ///|
@@ -94,6 +95,9 @@ pub impl IoHandler for StubIoHandler with fn write(self, data) {
 pub impl IoHandler for StubIoHandler with fn write_error(self, data) {
   self.error_buffer.push(data)
 }
+
+///|
+pub extend StubIoHandler with IoHandler::{read, write, write_error}
 
 ///|
 fn[T : Show] write_show_value(value : T, logger : &Logger) -> Unit {

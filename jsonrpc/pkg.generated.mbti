@@ -13,15 +13,15 @@ pub fn encode_request(Request) -> String
 
 pub fn encode_response(Response) -> String
 
-pub fn error_internal_error() -> Int
+pub fn error_internal_error() -> Int32
 
-pub fn error_invalid_params() -> Int
+pub fn error_invalid_params() -> Int32
 
-pub fn error_invalid_request() -> Int
+pub fn error_invalid_request() -> Int32
 
-pub fn error_method_not_found() -> Int
+pub fn error_method_not_found() -> Int32
 
-pub fn error_parse_error() -> Int
+pub fn error_parse_error() -> Int32
 
 pub fn[Params : @json.FromJson, Result : @json.ToJson] make_handler((Params) -> Result raise RpcError) -> Handler
 
@@ -58,7 +58,7 @@ pub fn RpcError::to_response_error(Self) -> ResponseError
 // Types and methods
 pub struct DecodeResult {
   message : Message
-  consumed : Int
+  consumed : Int32
 }
 
 pub struct Decoder {
@@ -84,6 +84,8 @@ pub(all) enum Message {
   Request(Request)
   Response(Response)
 }
+pub fn Message::from_json(@json.JsonValue) -> Self raise @json.JsonError
+pub fn Message::to_json(Self) -> @json.JsonValue
 pub impl @json.FromJson for Message
 pub impl @json.ToJson for Message
 pub impl Show for Message
@@ -95,43 +97,55 @@ pub struct MethodDef[Params, Result] {
 }
 pub fn[Params, Result] MethodDef::new(String) -> Self[Params, Result]
 
+#derive(@debug.Debug)
 pub struct Request {
   id : RequestId?
   method_name : String
   params : @json.JsonValue?
-} derive(@debug.Debug)
+}
+pub fn Request::from_json(@json.JsonValue) -> Self raise @json.JsonError
 pub fn Request::is_notification(Self) -> Bool
 pub fn Request::new(String, params? : @json.JsonValue?, id? : RequestId?) -> Self
+pub fn Request::to_json(Self) -> @json.JsonValue
 pub impl @json.FromJson for Request
 pub impl @json.ToJson for Request
 pub impl Show for Request
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RequestId {
-  Number(Int)
+  Number(Int32)
   String(String)
-} derive(Eq, @debug.Debug)
+}
+pub fn RequestId::from_json(@json.JsonValue) -> Self raise @json.JsonError
+pub fn RequestId::to_json(Self) -> @json.JsonValue
 pub impl @json.FromJson for RequestId
 pub impl @json.ToJson for RequestId
 pub impl Show for RequestId
 
+#derive(@debug.Debug)
 pub struct Response {
   id : RequestId?
   result : @json.JsonValue?
   error : ResponseError?
-} derive(@debug.Debug)
+}
 pub fn Response::err(RequestId?, ResponseError) -> Self
+pub fn Response::from_json(@json.JsonValue) -> Self raise @json.JsonError
 pub fn Response::is_success(Self) -> Bool
 pub fn Response::ok(RequestId?, @json.JsonValue) -> Self
+pub fn Response::to_json(Self) -> @json.JsonValue
 pub impl @json.FromJson for Response
 pub impl @json.ToJson for Response
 pub impl Show for Response
 
+#derive(@debug.Debug)
 pub struct ResponseError {
-  code : Int
+  code : Int32
   message : String
   data : @json.JsonValue?
-} derive(@debug.Debug)
-pub fn ResponseError::new(Int, String, data? : @json.JsonValue?) -> Self
+}
+pub fn ResponseError::from_json(@json.JsonValue) -> Self raise @json.JsonError
+pub fn ResponseError::new(Int32, String, data? : @json.JsonValue?) -> Self
+pub fn ResponseError::to_json(Self) -> @json.JsonValue
 pub impl @json.FromJson for ResponseError
 pub impl @json.ToJson for ResponseError
 pub impl Show for ResponseError

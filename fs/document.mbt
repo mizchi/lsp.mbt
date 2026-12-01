@@ -7,7 +7,7 @@
 pub struct TextDocument {
   uri : String
   language_id : String
-  mut version : Int
+  mut version : Int32
   mut content : String
 }
 
@@ -15,10 +15,10 @@ pub struct TextDocument {
 pub fn TextDocument::new(
   uri : String,
   language_id : String,
-  version : Int,
+  version : Int32,
   content : String,
 ) -> TextDocument {
-  TextDocument::{ uri, language_id, version, content }
+  TextDocument::{ uri, language_id, version, content, }
 }
 
 ///|
@@ -32,7 +32,7 @@ pub fn TextDocument::get_language_id(self : TextDocument) -> String {
 }
 
 ///|
-pub fn TextDocument::get_version(self : TextDocument) -> Int {
+pub fn TextDocument::get_version(self : TextDocument) -> Int32 {
   self.version
 }
 
@@ -44,7 +44,7 @@ pub fn TextDocument::get_content(self : TextDocument) -> String {
 ///|
 pub fn TextDocument::set_content(
   self : TextDocument,
-  version : Int,
+  version : Int32,
   content : String,
 ) -> Unit {
   self.version = version
@@ -62,7 +62,7 @@ pub struct DocumentStore[F] {
 
 ///|
 pub fn[F] DocumentStore::new(fs : F) -> DocumentStore[F] {
-  DocumentStore::{ fs, documents: Map([]) }
+  DocumentStore::{ fs, documents: Map([]), }
 }
 
 ///|
@@ -71,7 +71,7 @@ pub fn[F : FileSystem] DocumentStore::open(
   self : DocumentStore[F],
   uri : String,
   language_id : String,
-  version : Int,
+  version : Int32,
   content : String?,
 ) -> TextDocument? {
   let text = match content {
@@ -110,7 +110,7 @@ pub fn[F] DocumentStore::close(self : DocumentStore[F], uri : String) -> Unit {
 pub fn[F] DocumentStore::update(
   self : DocumentStore[F],
   uri : String,
-  version : Int,
+  version : Int32,
   content : String,
 ) -> Bool {
   match self.documents.get(uri) {
@@ -173,7 +173,7 @@ pub fn[F : FileSystem] DocumentStore::write_file(
 fn uri_to_path(uri : String) -> String {
   if uri.has_prefix("file://") {
     // Remove "file://" prefix (7 characters)
-    let result = StringBuilder::new()
+    let result = StringBuilder::StringBuilder()
     let mut index = 0
     for c in uri {
       if index >= 7 {

@@ -40,12 +40,12 @@ pub impl FromJson for Bool with fn from_json(json) {
 }
 
 ///|
-pub impl ToJson for Int with fn to_json(self) {
+pub impl ToJson for Int32 with fn to_json(self) {
   JsonValue::Number(self.to_double())
 }
 
 ///|
-pub impl FromJson for Int with fn from_json(json) {
+pub impl FromJson for Int32 with fn from_json(json) {
   match json {
     JsonValue::Number(n) => n.to_int()
     _ => raise JsonError("expected number")
@@ -53,12 +53,12 @@ pub impl FromJson for Int with fn from_json(json) {
 }
 
 ///|
-pub impl ToJson for UInt with fn to_json(self) {
+pub impl ToJson for UInt32 with fn to_json(self) {
   JsonValue::Number(self.reinterpret_as_int().to_double())
 }
 
 ///|
-pub impl FromJson for UInt with fn from_json(json) {
+pub impl FromJson for UInt32 with fn from_json(json) {
   match json {
     JsonValue::Number(n) => n.to_int().reinterpret_as_uint()
     _ => raise JsonError("expected number")
@@ -139,3 +139,9 @@ pub impl ToJson for JsonValue with fn to_json(self) {
 pub impl FromJson for JsonValue with fn from_json(json) {
   json
 }
+
+///|
+pub extend JsonValue with ToJson::{to_json}
+
+///|
+pub extend JsonValue with FromJson::{from_json}

@@ -131,7 +131,10 @@ pub impl @server.IoHandler for MyIoHandler with fn write_error(self, data) {
 
 ///|
 fn main {
-  let config = @server.ServerConfig::{ name: "my-lsp-server", version: "0.1.0" }
+  let config = @server.ServerConfig::{
+    name: "my-lsp-server",
+    version: "0.1.0",
+  }
   let server = @server.Server::new(config)
   let io = MyIoHandler::new()
 
@@ -165,7 +168,10 @@ Both client and server provide stub implementations for testing.
 ```moonbit nocheck
 ///|
 test "client with stub transport" {
-  let config = @client.ClientConfig::{ root_uri: "file:///test", process_id: 1 }
+  let config = @client.ClientConfig::{
+    root_uri: "file:///test",
+    process_id: 1,
+  }
   let client = @client.Client::new(config)
   let transport = @client.StubTransport::new()
 
@@ -188,7 +194,7 @@ test "client with stub transport" {
 
 ///|
 test "server with stub io" {
-  let config = @server.ServerConfig::{ name: "test", version: "0.1.0" }
+  let config = @server.ServerConfig::{ name: "test", version: "0.1.0", }
   let server = @server.Server::new(config)
   let io = @server.StubIoHandler::new()
 
@@ -304,10 +310,10 @@ Auto-generated from LSP specification. See `types/generated.mbt` for all types.
 // Position, Range, Location
 
 ///|
-let pos = @types.Position::{ line: 0, character: 5 }
+let pos = @types.Position::{ line: 0, character: 5, }
 
 ///|
-let range = @types.Range::{ start: pos, end: pos }
+let range = @types.Range::{ start: pos, end: pos, }
 
 // Diagnostic
 

@@ -4,12 +4,12 @@
 /// Parser state
 priv struct Parser {
   input : String
-  mut pos : Int
+  mut pos : Int32
 }
 
 ///|
 fn Parser::new(input : String) -> Parser {
-  Parser::{ input, pos: 0 }
+  Parser::{ input, pos: 0, }
 }
 
 ///|
@@ -113,7 +113,7 @@ fn Parser::parse_false(self : Parser) -> JsonValue raise JsonError {
 ///|
 fn Parser::parse_string(self : Parser) -> JsonValue raise JsonError {
   self.expect('"')
-  let buf = StringBuilder::new()
+  let buf = StringBuilder::StringBuilder()
   while (match self.peek() {
           Some('"') => false
           Some(_) => true
@@ -145,7 +145,7 @@ fn Parser::parse_string(self : Parser) -> JsonValue raise JsonError {
 }
 
 ///|
-fn Parser::parse_hex4(self : Parser) -> Int raise JsonError {
+fn Parser::parse_hex4(self : Parser) -> Int32 raise JsonError {
   let mut result = 0
   for i = 0; i < 4; i = i + 1 {
     match self.advance() {

@@ -2,12 +2,13 @@
 
 ///|
 /// Diagnostic severity
+#derive(Eq, Debug)
 pub enum DiagnosticSeverity {
   Error // 1
   Warning // 2
   Information // 3
   Hint // 4
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for DiagnosticSeverity with fn output(self, logger) {
@@ -18,6 +19,12 @@ pub impl Show for DiagnosticSeverity with fn output(self, logger) {
     Hint => logger.write_string("Hint")
   }
 }
+
+///|
+pub extend DiagnosticSeverity with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticSeverity with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticSeverity with fn to_json(self) {
@@ -47,10 +54,11 @@ pub impl @json.FromJson for DiagnosticSeverity with fn from_json(json) {
 
 ///|
 /// Diagnostic tag
+#derive(Eq, Debug)
 pub enum DiagnosticTag {
   Unnecessary // 1
   Deprecated // 2
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for DiagnosticTag with fn output(self, logger) {
@@ -59,6 +67,12 @@ pub impl Show for DiagnosticTag with fn output(self, logger) {
     Deprecated => logger.write_string("Deprecated")
   }
 }
+
+///|
+pub extend DiagnosticTag with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticTag with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticTag with fn to_json(self) {
@@ -84,10 +98,11 @@ pub impl @json.FromJson for DiagnosticTag with fn from_json(json) {
 
 ///|
 /// Related diagnostic information
+#derive(Eq, Debug)
 pub struct DiagnosticRelatedInformation {
   location : Location
   message : String
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for DiagnosticRelatedInformation with fn output(self, logger) {
@@ -97,6 +112,12 @@ pub impl Show for DiagnosticRelatedInformation with fn output(self, logger) {
   write_show_value(self.message, logger)
   logger.write_string("}")
 }
+
+///|
+pub extend DiagnosticRelatedInformation with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticRelatedInformation with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticRelatedInformation with fn to_json(self) {
@@ -121,15 +142,16 @@ pub impl @json.FromJson for DiagnosticRelatedInformation with fn from_json(json)
     Some(@json.JsonValue::String(s)) => s
     _ => raise @json.JsonError("missing or invalid message")
   }
-  DiagnosticRelatedInformation::{ location, message }
+  DiagnosticRelatedInformation::{ location, message, }
 }
 
 ///|
 /// Diagnostic code (can be string or number)
+#derive(Eq, Debug)
 pub enum DiagnosticCode {
-  Number(Int)
+  Number(Int32)
   String(String)
-} derive(Eq, Debug)
+}
 
 ///|
 pub impl Show for DiagnosticCode with fn output(self, logger) {
@@ -146,6 +168,12 @@ pub impl Show for DiagnosticCode with fn output(self, logger) {
     }
   }
 }
+
+///|
+pub extend DiagnosticCode with @json.ToJson::{to_json}
+
+///|
+pub extend DiagnosticCode with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for DiagnosticCode with fn to_json(self) {
@@ -166,6 +194,7 @@ pub impl @json.FromJson for DiagnosticCode with fn from_json(json) {
 
 ///|
 /// A diagnostic message
+#derive(Debug)
 pub struct Diagnostic {
   range : Range
   severity : DiagnosticSeverity?
@@ -174,7 +203,7 @@ pub struct Diagnostic {
   message : String
   tags : Array[DiagnosticTag]?
   related_information : Array[DiagnosticRelatedInformation]?
-} derive(Debug)
+}
 
 ///|
 pub impl Show for Diagnostic with fn output(self, logger) {
@@ -199,11 +228,11 @@ pub impl Show for Diagnostic with fn output(self, logger) {
 pub fn Diagnostic::new(
   range : Range,
   message : String,
-  severity? : DiagnosticSeverity? = None,
-  code? : DiagnosticCode? = None,
-  source? : String? = None,
-  tags? : Array[DiagnosticTag]? = None,
-  related_information? : Array[DiagnosticRelatedInformation]? = None,
+  severity~ : DiagnosticSeverity? = None,
+  code~ : DiagnosticCode? = None,
+  source~ : String? = None,
+  tags~ : Array[DiagnosticTag]? = None,
+  related_information~ : Array[DiagnosticRelatedInformation]? = None,
 ) -> Diagnostic {
   Diagnostic::{
     range,
@@ -215,6 +244,12 @@ pub fn Diagnostic::new(
     related_information,
   }
 }
+
+///|
+pub extend Diagnostic with @json.ToJson::{to_json}
+
+///|
+pub extend Diagnostic with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for Diagnostic with fn to_json(self) {
@@ -316,11 +351,12 @@ pub impl @json.FromJson for Diagnostic with fn from_json(json) {
 
 ///|
 /// Publish diagnostics params
+#derive(Debug)
 pub struct PublishDiagnosticsParams {
   uri : DocumentUri
-  version : Int?
+  version : Int32?
   diagnostics : Array[Diagnostic]
-} derive(Debug)
+}
 
 ///|
 pub impl Show for PublishDiagnosticsParams with fn output(self, logger) {
@@ -332,6 +368,12 @@ pub impl Show for PublishDiagnosticsParams with fn output(self, logger) {
   write_debug_value(self.diagnostics, logger)
   logger.write_string("}")
 }
+
+///|
+pub extend PublishDiagnosticsParams with @json.ToJson::{to_json}
+
+///|
+pub extend PublishDiagnosticsParams with @json.FromJson::{from_json}
 
 ///|
 pub impl @json.ToJson for PublishDiagnosticsParams with fn to_json(self) {
@@ -359,7 +401,7 @@ pub impl @json.FromJson for PublishDiagnosticsParams with fn from_json(json) {
     Some(v) => DocumentUri::from_json(v)
     None => raise @json.JsonError("missing uri")
   }
-  let version : Int? = match obj.get("version") {
+  let version : Int32? = match obj.get("version") {
     Some(@json.JsonValue::Number(n)) => Some(n.to_int())
     _ => None
   }
@@ -373,5 +415,5 @@ pub impl @json.FromJson for PublishDiagnosticsParams with fn from_json(json) {
     }
     _ => raise @json.JsonError("missing diagnostics")
   }
-  PublishDiagnosticsParams::{ uri, version, diagnostics }
+  PublishDiagnosticsParams::{ uri, version, diagnostics, }
 }

@@ -11,11 +11,12 @@ import {
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum ReadResult {
   Data(String)
   Eof
   Error(String)
-} derive(Eq, @debug.Debug)
+}
 pub impl Show for ReadResult
 
 pub struct Server {
@@ -44,6 +45,9 @@ pub fn StubIoHandler::get_errors(Self) -> Array[String]
 pub fn StubIoHandler::get_output(Self) -> Array[String]
 pub fn StubIoHandler::new() -> Self
 pub fn StubIoHandler::push_input(Self, String) -> Unit
+pub fn StubIoHandler::read(Self) -> ReadResult
+pub fn StubIoHandler::write(Self, String) -> Unit
+pub fn StubIoHandler::write_error(Self, String) -> Unit
 pub impl IoHandler for StubIoHandler
 
 // Type aliases

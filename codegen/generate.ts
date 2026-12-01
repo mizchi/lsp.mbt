@@ -217,6 +217,15 @@ class MoonBitGenerator {
     this.output.push(line);
   }
 
+  private emitJsonExtensions(name: string) {
+    this.emit('///|');
+    this.emit(`pub extend ${name} with @json.ToJson::{to_json}`);
+    this.emit('');
+    this.emit('///|');
+    this.emit(`pub extend ${name} with @json.FromJson::{from_json}`);
+    this.emit('');
+  }
+
   private generateEnumeration(enumDef: Enumeration) {
     const name = this.sanitizeName(enumDef.name);
     if (this.generatedTypes.has(name)) return;
@@ -243,8 +252,9 @@ class MoonBitGenerator {
       this.emit('');
 
       // Generate ToJson
+      this.emitJsonExtensions(name);
       this.emit(`///|`);
-      this.emit(`pub impl @json.ToJson for ${name} with to_json(self) {`);
+      this.emit(`pub impl @json.ToJson for ${name} with fn to_json(self) {`);
       this.emit(`  let s = match self {`);
       for (const val of enumDef.values) {
         const variantName = this.sanitizeEnumVariant(val.name);
@@ -258,7 +268,7 @@ class MoonBitGenerator {
       // Generate FromJson - filter duplicates to avoid unreachable code
       const seenValues = new Set<string>();
       this.emit(`///|`);
-      this.emit(`pub impl @json.FromJson for ${name} with from_json(json) {`);
+      this.emit(`pub impl @json.FromJson for ${name} with fn from_json(json) {`);
       this.emit(`  match json {`);
       this.emit(`    @json.JsonValue::String(s) => {`);
       this.emit(`      match s {`);
@@ -289,8 +299,9 @@ class MoonBitGenerator {
       this.emit('');
 
       // Generate ToJson
+      this.emitJsonExtensions(name);
       this.emit(`///|`);
-      this.emit(`pub impl @json.ToJson for ${name} with to_json(self) {`);
+      this.emit(`pub impl @json.ToJson for ${name} with fn to_json(self) {`);
       this.emit(`  let n = match self {`);
       for (const val of enumDef.values) {
         const variantName = this.sanitizeEnumVariant(val.name);
@@ -303,7 +314,7 @@ class MoonBitGenerator {
 
       // Generate FromJson
       this.emit(`///|`);
-      this.emit(`pub impl @json.FromJson for ${name} with from_json(json) {`);
+      this.emit(`pub impl @json.FromJson for ${name} with fn from_json(json) {`);
       this.emit(`  match json {`);
       this.emit(`    @json.JsonValue::Number(n) => {`);
       this.emit(`      match n.to_int() {`);
@@ -355,10 +366,11 @@ class MoonBitGenerator {
     this.emit('');
 
     // Generate ToJson
+    this.emitJsonExtensions(name);
     this.emit(`///|`);
     // Use _self if no properties to avoid unused variable warning
     const selfParam = allProperties.length === 0 ? '_self' : 'self';
-    this.emit(`pub impl @json.ToJson for ${name} with to_json(${selfParam}) {`);
+    this.emit(`pub impl @json.ToJson for ${name} with fn to_json(${selfParam}) {`);
     this.emit(`  let obj : Map[String, @json.JsonValue] = Map([])`);
     for (const prop of allProperties) {
       const propName = this.sanitizeFieldName(prop.name);
@@ -379,7 +391,7 @@ class MoonBitGenerator {
 
     // Generate FromJson
     this.emit(`///|`);
-    this.emit(`pub impl @json.FromJson for ${name} with from_json(json) {`);
+    this.emit(`pub impl @json.FromJson for ${name} with fn from_json(json) {`);
     // Use _ if no properties to avoid unused variable warning
     const objVar = allProperties.length === 0 ? '_' : 'obj';
     this.emit(`  let ${objVar} = match json {`);
